@@ -1,0 +1,48 @@
+{
+  "vin": "RIQCAP000CUP863YC",
+  "model": "Capreolus",
+  "serial_number": "CUP863YC",
+  "status": "PASS",
+  "inspection_date": "2025-02-02",
+  "pass_date": "2025-02-03",
+  "technician": "Technician 04",
+  "technical_parameters": {
+    "powertrain": {
+      "engine_compression_bar": 13.67,
+      "idle_rpm": 786,
+      "throttle_response_ms": 116,
+      "exhaust_co_ppm": 427
+    },
+    "electrical": {
+      "battery_voltage_v": 12.76,
+      "battery_soh_pct": 96,
+      "alternator_output_v": 13.95,
+      "can_bus_error_count": 0
+    },
+    "chassis": {
+      "brake_pressure_bar": 119,
+      "brake_balance_pct": 63.3,
+      "steering_play_deg": 3.91,
+      "suspension_drop_mm": 4.8
+    },
+    "adas": {
+      "headlight_alignment_mrad": 5.35,
+      "abs_response_ms": 55,
+      "ecu_fault_codes": 0,
+      "adas_calibration_score": 96
+    }
+  },
+  "diagnostic_notes": "All parameters within nominal range. Vehicle approved.",
+  "intervention_history": [
+    {
+      "date": "2025-02-03",
+      "primary_area": "adas",
+      "actions_taken": [
+        "Update ADAS firmware",
+        "Recalibrate ADAS camera"
+      ],
+      "outcome": "PASS",
+      "technician_notes": "Low ADAS calibration score."
+    }
+  ]
+}

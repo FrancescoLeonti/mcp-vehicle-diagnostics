@@ -1,0 +1,47 @@
+{
+  "vin": "RIQSCI000PMU967AX",
+  "model": "Sciurus",
+  "serial_number": "PMU967AX",
+  "status": "PASS",
+  "inspection_date": "2025-11-21",
+  "pass_date": "2025-11-25",
+  "technician": "Technician 02",
+  "technical_parameters": {
+    "powertrain": {
+      "engine_compression_bar": 13.09,
+      "idle_rpm": 821,
+      "throttle_response_ms": 88,
+      "exhaust_co_ppm": 402
+    },
+    "electrical": {
+      "battery_voltage_v": 12.6,
+      "battery_soh_pct": 95,
+      "alternator_output_v": 13.99,
+      "can_bus_error_count": 0
+    },
+    "chassis": {
+      "brake_pressure_bar": 104,
+      "brake_balance_pct": 61.1,
+      "steering_play_deg": 2.39,
+      "suspension_drop_mm": 4.45
+    },
+    "adas": {
+      "headlight_alignment_mrad": 7.67,
+      "abs_response_ms": 59,
+      "ecu_fault_codes": 0,
+      "adas_calibration_score": 99
+    }
+  },
+  "diagnostic_notes": "All parameters within nominal range. Vehicle approved.",
+  "intervention_history": [
+    {
+      "date": "2025-11-25",
+      "primary_area": "chassis",
+      "actions_taken": [
+        "Replace dampers"
+      ],
+      "outcome": "PASS",
+      "technician_notes": "Excessive suspension drop and some steering play."
+    }
+  ]
+}

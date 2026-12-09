@@ -1,0 +1,36 @@
+{
+  "vin": "RIQLEP000WDL553JM",
+  "model": "Lepus",
+  "serial_number": "WDL553JM",
+  "status": "FAIL",
+  "inspection_date": "2026-02-11",
+  "technician": "Technician 04",
+  "technical_parameters": {
+    "powertrain": {
+      "engine_compression_bar": 12.82,
+      "idle_rpm": 793,
+      "throttle_response_ms": 89,
+      "exhaust_co_ppm": 347
+    },
+    "electrical": {
+      "battery_voltage_v": 11.77,
+      "battery_soh_pct": 51,
+      "alternator_output_v": 13.88,
+      "can_bus_error_count": 0
+    },
+    "chassis": {
+      "brake_pressure_bar": 112,
+      "brake_balance_pct": 63.2,
+      "steering_play_deg": 2.56,
+      "suspension_drop_mm": 2.52
+    },
+    "adas": {
+      "headlight_alignment_mrad": 2.92,
+      "abs_response_ms": 56,
+      "ecu_fault_codes": 0,
+      "adas_calibration_score": 97
+    }
+  },
+  "diagnostic_notes": "Low battery voltage and health, alternator normal.",
+  "intervention_history": []
+}

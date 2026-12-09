@@ -1,0 +1,39 @@
+{
+  "serial_number": "CUP863YC",
+  "model": "Capreolus",
+  "resolved_date": "2025-02-03",
+  "technician": "Technician 03",
+  "primary_area": "adas",
+  "root_cause": "adas_decalibration",
+  "actions_taken": [
+    "Update ADAS firmware",
+    "Recalibrate ADAS camera"
+  ],
+  "outcome": "PASS",
+  "technical_parameters_at_failure": {
+    "powertrain": {
+      "engine_compression_bar": 12.37,
+      "idle_rpm": 834,
+      "throttle_response_ms": 122,
+      "exhaust_co_ppm": 456
+    },
+    "electrical": {
+      "battery_voltage_v": 12.79,
+      "battery_soh_pct": 94,
+      "alternator_output_v": 14.12,
+      "can_bus_error_count": 0
+    },
+    "chassis": {
+      "brake_pressure_bar": 108,
+      "brake_balance_pct": 64.0,
+      "steering_play_deg": 1.56,
+      "suspension_drop_mm": 1.62
+    },
+    "adas": {
+      "headlight_alignment_mrad": 4.93,
+      "abs_response_ms": 54,
+      "ecu_fault_codes": 0,
+      "adas_calibration_score": 79
+    }
+  }
+}

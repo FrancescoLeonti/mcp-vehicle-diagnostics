@@ -1,0 +1,47 @@
+{
+  "vin": "RIQLEP000UFD391VS",
+  "model": "Lepus",
+  "serial_number": "UFD391VS",
+  "status": "PASS",
+  "inspection_date": "2025-10-11",
+  "pass_date": "2025-10-19",
+  "technician": "Technician 01",
+  "technical_parameters": {
+    "powertrain": {
+      "engine_compression_bar": 13.16,
+      "idle_rpm": 766,
+      "throttle_response_ms": 122,
+      "exhaust_co_ppm": 467
+    },
+    "electrical": {
+      "battery_voltage_v": 12.51,
+      "battery_soh_pct": 93,
+      "alternator_output_v": 14.17,
+      "can_bus_error_count": 0
+    },
+    "chassis": {
+      "brake_pressure_bar": 108,
+      "brake_balance_pct": 61.2,
+      "steering_play_deg": 4.36,
+      "suspension_drop_mm": 1.56
+    },
+    "adas": {
+      "headlight_alignment_mrad": 4.62,
+      "abs_response_ms": 71,
+      "ecu_fault_codes": 0,
+      "adas_calibration_score": 100
+    }
+  },
+  "diagnostic_notes": "All parameters within nominal range. Vehicle approved.",
+  "intervention_history": [
+    {
+      "date": "2025-10-19",
+      "primary_area": "electrical",
+      "actions_taken": [
+        "Replace battery"
+      ],
+      "outcome": "PASS",
+      "technician_notes": "Low battery voltage and health, alternator normal."
+    }
+  ]
+}

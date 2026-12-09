@@ -1,0 +1,17 @@
+{
+  "failure_area_heatmap": {
+    "adas_failures": 3,
+    "chassis_failures": 4,
+    "electrical_failures": 5,
+    "powertrain_failures": 4,
+    "total_history_entries": 16
+  },
+  "fleet_stats": {
+    "avg_days_to_pass": 5.1,
+    "in_diagnostic": 10,
+    "manufactured": 20,
+    "most_common_fail_area": "electrical",
+    "pass_rate_pct": 66.7,
+    "total_vehicles": 30
+  }
+}

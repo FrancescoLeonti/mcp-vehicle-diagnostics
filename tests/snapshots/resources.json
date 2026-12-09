@@ -1,0 +1,302 @@
+{
+  "diagnostics://config/benchmarks": {
+    "adas": {
+      "abs_response_ms": "≤ 79",
+      "adas_calibration_score": "≥ 95",
+      "ecu_fault_codes": "0",
+      "headlight_alignment_mrad": "≤ 9.99"
+    },
+    "chassis": {
+      "brake_balance_pct": "60 – 65",
+      "brake_pressure_bar": "≥ 100",
+      "steering_play_deg": "≤ 4.99",
+      "suspension_drop_mm": "≤ 7.99"
+    },
+    "electrical": {
+      "alternator_output_v": "13.8 – 14.4",
+      "battery_soh_pct": "≥ 85",
+      "battery_voltage_v": "≥ 12.4",
+      "can_bus_error_count": "0"
+    },
+    "powertrain": {
+      "engine_compression_bar": "≥ 12",
+      "exhaust_co_ppm": "≤ 499",
+      "idle_rpm": "750 – 850",
+      "throttle_response_ms": "≤ 150"
+    }
+  },
+  "diagnostics://config/thresholds": {
+    "abs_response_ms": [
+      0,
+      79,
+      0,
+      100
+    ],
+    "adas_calibration_score": [
+      95,
+      100,
+      85,
+      100
+    ],
+    "alternator_output_v": [
+      13.8,
+      14.4,
+      13.4,
+      14.8
+    ],
+    "battery_soh_pct": [
+      85,
+      100,
+      70,
+      100
+    ],
+    "battery_voltage_v": [
+      12.4,
+      99,
+      12.0,
+      99
+    ],
+    "brake_balance_pct": [
+      60,
+      65,
+      55,
+      70
+    ],
+    "brake_pressure_bar": [
+      100,
+      999,
+      85,
+      999
+    ],
+    "can_bus_error_count": [
+      0,
+      0,
+      0,
+      2
+    ],
+    "ecu_fault_codes": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "engine_compression_bar": [
+      12.0,
+      99,
+      10.0,
+      99
+    ],
+    "exhaust_co_ppm": [
+      0,
+      499,
+      0,
+      700
+    ],
+    "headlight_alignment_mrad": [
+      0,
+      9.99,
+      0,
+      15
+    ],
+    "idle_rpm": [
+      750,
+      850,
+      700,
+      950
+    ],
+    "steering_play_deg": [
+      0,
+      4.99,
+      0,
+      8
+    ],
+    "suspension_drop_mm": [
+      0,
+      7.99,
+      0,
+      12
+    ],
+    "throttle_response_ms": [
+      0,
+      150,
+      0,
+      200
+    ]
+  },
+  "diagnostics://notes/": "(No notes available)",
+  "diagnostics://notes/missing": "Note 'missing' not found.",
+  "diagnostics://vehicles/diagnostic": [
+    {
+      "inspection_date": "2026-02-11",
+      "model": "Lepus",
+      "serial_number": "WDL553JM",
+      "status": "FAIL",
+      "technician": "Technician 04"
+    },
+    {
+      "inspection_date": "2026-02-12",
+      "model": "Sciurus",
+      "serial_number": "YTE779WF",
+      "status": "FAIL",
+      "technician": "Technician 05"
+    },
+    {
+      "inspection_date": "2026-02-13",
+      "model": "Martes",
+      "serial_number": "MUW438RM",
+      "status": "FAIL",
+      "technician": "Technician 04"
+    },
+    {
+      "inspection_date": "2026-02-14",
+      "model": "Lutra",
+      "serial_number": "ZCU758LW",
+      "status": "FAIL",
+      "technician": "Technician 05"
+    },
+    {
+      "inspection_date": "2026-02-15",
+      "model": "Capreolus",
+      "serial_number": "LAE448LW",
+      "status": "FAIL",
+      "technician": "Technician 05"
+    },
+    {
+      "inspection_date": "2026-02-16",
+      "model": "Lepus",
+      "serial_number": "HHC159MR",
+      "status": "FAIL",
+      "technician": "Technician 02"
+    },
+    {
+      "inspection_date": "2026-02-17",
+      "model": "Sciurus",
+      "serial_number": "VZU774YW",
+      "status": "FAIL",
+      "technician": "Technician 02"
+    },
+    {
+      "inspection_date": "2026-02-18",
+      "model": "Martes",
+      "serial_number": "CGG481BS",
+      "status": "FAIL",
+      "technician": "Technician 05"
+    },
+    {
+      "inspection_date": "2026-02-21",
+      "model": "Lepus",
+      "serial_number": "GRN001AA",
+      "status": "FAIL",
+      "technician": "Technician 02"
+    },
+    {
+      "inspection_date": "2026-02-21",
+      "model": "Sciurus",
+      "serial_number": "YLW002BB",
+      "status": "FAIL",
+      "technician": "Technician 04"
+    }
+  ],
+  "diagnostics://vehicles/manufactured": [
+    {
+      "inspection_date": "2025-02-02",
+      "model": "Capreolus",
+      "serial_number": "CUP863YC"
+    },
+    {
+      "inspection_date": "2025-02-09",
+      "model": "Lepus",
+      "serial_number": "MZV555HX"
+    },
+    {
+      "inspection_date": "2025-03-09",
+      "model": "Lepus",
+      "serial_number": "GPG071HG"
+    },
+    {
+      "inspection_date": "2025-03-12",
+      "model": "Martes",
+      "serial_number": "AUY013US"
+    },
+    {
+      "inspection_date": "2025-04-02",
+      "model": "Lutra",
+      "serial_number": "DLZ221TA"
+    },
+    {
+      "inspection_date": "2025-04-14",
+      "model": "Sciurus",
+      "serial_number": "XVX595DK"
+    },
+    {
+      "inspection_date": "2025-05-05",
+      "model": "Lepus",
+      "serial_number": "VTA892LP"
+    },
+    {
+      "inspection_date": "2025-05-19",
+      "model": "Lutra",
+      "serial_number": "WAW498NS"
+    },
+    {
+      "inspection_date": "2025-05-21",
+      "model": "Sciurus",
+      "serial_number": "JMJ383CW"
+    },
+    {
+      "inspection_date": "2025-07-13",
+      "model": "Capreolus",
+      "serial_number": "BEG620VW"
+    },
+    {
+      "inspection_date": "2025-08-05",
+      "model": "Sciurus",
+      "serial_number": "CRF228KV"
+    },
+    {
+      "inspection_date": "2025-08-07",
+      "model": "Capreolus",
+      "serial_number": "HUC949UZ"
+    },
+    {
+      "inspection_date": "2025-08-17",
+      "model": "Capreolus",
+      "serial_number": "AAE932ZJ"
+    },
+    {
+      "inspection_date": "2025-09-22",
+      "model": "Martes",
+      "serial_number": "HBL058XD"
+    },
+    {
+      "inspection_date": "2025-10-11",
+      "model": "Lepus",
+      "serial_number": "UFD391VS"
+    },
+    {
+      "inspection_date": "2025-11-21",
+      "model": "Sciurus",
+      "serial_number": "PMU967AX"
+    },
+    {
+      "inspection_date": "2025-12-19",
+      "model": "Lutra",
+      "serial_number": "SXE939GE"
+    },
+    {
+      "inspection_date": "2026-01-15",
+      "model": "Martes",
+      "serial_number": "YPX450HY"
+    },
+    {
+      "inspection_date": "2026-01-20",
+      "model": "Lutra",
+      "serial_number": "LNW992RD"
+    },
+    {
+      "inspection_date": "2026-02-01",
+      "model": "Martes",
+      "serial_number": "ETA004FV"
+    }
+  ]
+}

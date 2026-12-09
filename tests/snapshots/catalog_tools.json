@@ -1,0 +1,1302 @@
+[
+  {
+    "annotations": null,
+    "description": "Average days from the inspection (inspection_date) to the promotion to\nPASS (pass_date), for each model. Vehicles without a recorded\npromotion date are left out.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "model_filter": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Filter by model (e.g., ‘Lepus’). Omit to include all."
+        }
+      },
+      "type": "object"
+    },
+    "name": "avg_time_to_pass",
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "annotations": null,
+    "description": "Tell how far the traffic light can be trusted. Every reading has a\nmeasurement error, so a value read just inside a limit may truly lie\njust outside it, and the other way round. For each of the 16 parameters\nthis tool gives the probability that the true value is GREEN, YELLOW or\nRED, on the mean of its readings, a verdict (GREEN, YELLOW or RED with\nat least 95% probability, otherwise UNCERTAIN) and what the promotion\ndoes with it:\n\n- pass: a GREEN reading that is GREEN with at least 95% probability.\n- measure: a GREEN reading that is uncertain. Measure it again and\n  record it with record_repeat_reading, up to 3 readings in all; the\n  verdict is then taken on their mean.\n- person: a YELLOW reading, or a GREEN one still uncertain after 3\n  readings. The operator or the department head confirms: a healthy\n  vehicle must never be blocked by a doubt.\n- block: a RED reading. A healthy vehicle cannot read RED, because\n  YELLOW lies between GREEN and RED.\n\nUncertainties are not measured on real instruments: each follows the\n4:1 test uncertainty ratio from the thresholds. Error and fault-code\ncounters are exact, so their verdict is their traffic light.\n\nExamples of natural language requests:\n- “Can vehicle ABC123DE be declared GREEN with confidence?”\n- “Which measurements of vehicle XYZ789AB should be repeated?”\n- “Is the brake pressure of vehicle ABC123DE really GREEN?”",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "serial_number": {
+          "description": "Vehicle serial number.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "serial_number"
+      ],
+      "type": "object"
+    },
+    "name": "check_conformity",
+    "outputSchema": {
+      "properties": {
+        "advice": {
+          "type": "string"
+        },
+        "confidence_level": {
+          "type": "number"
+        },
+        "confirmed_green": {
+          "type": "integer"
+        },
+        "needs_attention": {
+          "items": {
+            "properties": {
+              "area": {
+                "type": "string"
+              },
+              "parameter": {
+                "type": "string"
+              },
+              "probability_green": {
+                "type": "number"
+              },
+              "probability_red": {
+                "type": "number"
+              },
+              "probability_yellow": {
+                "type": "number"
+              },
+              "promotion": {
+                "enum": [
+                  "pass",
+                  "measure",
+                  "person",
+                  "block"
+                ],
+                "type": "string"
+              },
+              "readings": {
+                "type": "integer"
+              },
+              "traffic_light": {
+                "enum": [
+                  "GREEN",
+                  "YELLOW",
+                  "RED"
+                ],
+                "type": "string"
+              },
+              "uncertainty": {
+                "type": "number"
+              },
+              "value": {
+                "type": "number"
+              },
+              "verdict": {
+                "enum": [
+                  "GREEN",
+                  "YELLOW",
+                  "RED",
+                  "UNCERTAIN"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "area",
+              "parameter",
+              "value",
+              "readings",
+              "traffic_light",
+              "uncertainty",
+              "probability_green",
+              "probability_yellow",
+              "probability_red",
+              "verdict",
+              "promotion"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "serial_number": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "serial_number",
+        "confidence_level",
+        "confirmed_green",
+        "needs_attention",
+        "advice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "annotations": null,
+    "description": "Parameter-by-parameter comparison between two vehicles.\nFor each parameter: value A, value B, delta, which is worse.\n\"worse\" is the vehicle with the worse colour; with the same colour, the\none further outside the GREEN band; null when neither is worse.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "serial_a": {
+          "description": "Serial number of the first vehicle.",
+          "type": "string"
+        },
+        "serial_b": {
+          "description": "Serial number of the second vehicle.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "serial_a",
+        "serial_b"
+      ],
+      "type": "object"
+    },
+    "name": "compare_vehicles",
+    "outputSchema": {
+      "properties": {
+        "differences": {
+          "additionalProperties": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "object"
+        },
+        "serial_a": {
+          "type": "string"
+        },
+        "serial_b": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "serial_a",
+        "serial_b",
+        "differences"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "annotations": null,
+    "description": "Attempts to promote a vehicle from FAIL to PASS by moving it to\nManufactured Vehicles. Before promotion, it automatically checks\nthe status of all 4 functional areas:\n  - At least one RED -> blocks the process and suggests log_intervention.\n  - A GREEN reading that is not GREEN with 95% probability, given the\n    measurement uncertainty -> the promotion pauses and lists what to\n    measure again. Record each new reading with record_repeat_reading\n    (up to 3 readings in all), then try again: the verdict is taken on\n    their mean. The vehicle is not blocked.\n  - One or more YELLOW, or a GREEN reading still uncertain after 3\n    readings -> the server asks the person directly, through a\n    confirmation form shown by the client (MCP elicitation). Only the\n    person can answer it. If the client cannot show the form, the\n    promotion is suspended: such a vehicle cannot be promoted from\n    this client.\n  - Everything GREEN with confidence -> immediate promotion.\n\nExamples of natural requests:\n- \"Promote vehicle ABC123DE\"\n- \"Vehicle XYZ789AB is ready; move it to the tested vehicles\"\n- \"Move vehicle ABC123DE to the vehicles that have passed diagnostics\"",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "performed_action": {
+          "default": "",
+          "description": "Optional description of the last action performed,\nup to 1,000 characters.",
+          "maxLength": 1000,
+          "type": "string"
+        },
+        "serial_number": {
+          "description": "Serial number of the vehicle to be promoted.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "serial_number"
+      ],
+      "type": "object"
+    },
+    "name": "confirm_repair_and_promote",
+    "outputSchema": {
+      "properties": {
+        "current_status": {
+          "description": "New status of the vehicle",
+          "type": "string"
+        },
+        "message": {
+          "description": "Technical details of the operation",
+          "type": "string"
+        },
+        "previous_status": {
+          "description": "Previous status of the vehicle",
+          "type": "string"
+        },
+        "success": {
+          "description": "True if the vehicle was promoted to PASS",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "success",
+        "previous_status",
+        "current_status",
+        "message"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "annotations": null,
+    "description": "Distribution of failures by functional area based on historical\nmaintenance records. Identifies the most problematic area in the production process.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "name": "failure_area_heatmap",
+    "outputSchema": {
+      "properties": {
+        "adas_failures": {
+          "type": "integer"
+        },
+        "chassis_failures": {
+          "type": "integer"
+        },
+        "electrical_failures": {
+          "type": "integer"
+        },
+        "powertrain_failures": {
+          "type": "integer"
+        },
+        "total_history_entries": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "powertrain_failures",
+        "electrical_failures",
+        "chassis_failures",
+        "adas_failures",
+        "total_history_entries"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "annotations": null,
+    "description": "Compare the vehicle's abnormal parameters with all previously resolved\ncases. Each of the 16 parameters counts by how far it lies outside its\nGREEN band, so values in the norm are ignored; the score is the cosine\nsimilarity of these deviations. Returns the most similar cases along\nwith the corrective actions that worked.\nUse this tool to understand how to resolve a known anomaly.\n\nA score of 1 means the same parameters are out of range in the same\ndirection. Only cases with a score above 0 are returned, so the list\ncan be shorter than top_k or empty. On simulated faults of known\ncause, about 2 pairs of different causes in 10,000 scored 0.85 or\nmore: when a mild fault shows a single abnormal value, faults that\nshare that value look alike. Check the case's area and actions.\n\nExamples of natural language queries:\n- “Are there any cases similar to vehicle ABC123DE in the history?”\n- “How was a similar problem resolved in the past?”\n- “Find the cases closest to vehicle XYZ789AB”",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "serial_number": {
+          "description": "Serial number of the FAIL vehicle to analyze.",
+          "type": "string"
+        },
+        "top_k": {
+          "default": 3,
+          "description": "How many similar cases to return, at least 1 (default 3).",
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "serial_number"
+      ],
+      "type": "object"
+    },
+    "name": "find_similar_cases",
+    "outputSchema": {
+      "properties": {
+        "result": {
+          "items": {
+            "properties": {
+              "actions_taken": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "model": {
+                "type": "string"
+              },
+              "primary_area": {
+                "type": "string"
+              },
+              "resolved_date": {
+                "type": "string"
+              },
+              "serial_number": {
+                "type": "string"
+              },
+              "similarity_score": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "serial_number",
+              "model",
+              "similarity_score",
+              "primary_area",
+              "actions_taken",
+              "resolved_date"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "result"
+      ],
+      "type": "object",
+      "x-fastmcp-wrap-result": true
+    }
+  },
+  {
+    "annotations": null,
+    "description": "Complete overview of the fleet: total number of vehicles,\nnumber in diagnostics, number tested, success rate,\naverage days from inspection to PASS, and which area causes the most issues.\n\nExamples of natural language queries:\n- “How's production going?”\n- “Give me the fleet statistics”\n- “How many vehicles do we have in total, and how many have passed diagnostics?”",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "name": "fleet_stats",
+    "outputSchema": {
+      "properties": {
+        "avg_days_to_pass": {
+          "type": "number"
+        },
+        "in_diagnostic": {
+          "type": "integer"
+        },
+        "manufactured": {
+          "type": "integer"
+        },
+        "most_common_fail_area": {
+          "type": "string"
+        },
+        "pass_rate_pct": {
+          "type": "number"
+        },
+        "total_vehicles": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "total_vehicles",
+        "in_diagnostic",
+        "manufactured",
+        "pass_rate_pct",
+        "avg_days_to_pass",
+        "most_common_fail_area"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "annotations": null,
+    "description": "Generate a formal repair report.\nIncludes identification data, fault analysis by area, service history,\nand a final recommendation based on the current status.\n\nBy default the server writes the report from a fixed template: the\nsame data always gives the same text. With use_sampling=True the\nserver asks the client's language model to rewrite that report as\nprose (MCP sampling); if the client cannot, the template report is\nreturned with a note saying why.\n\nExamples of natural language requests:\n- “Generate the repair report for vehicle ABC123DE”\n- “I want the formal report for vehicle XYZ789AB”\n- “Write the repair report of ABC123DE in your own words” (use_sampling=True)",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "serial_number": {
+          "description": "Vehicle serial number.",
+          "type": "string"
+        },
+        "use_sampling": {
+          "default": false,
+          "description": "Ask the client's language model to write the report.\nDefault False: template report only.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "serial_number"
+      ],
+      "type": "object"
+    },
+    "name": "generate_repair_report",
+    "outputSchema": {
+      "properties": {
+        "result": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "result"
+      ],
+      "type": "object",
+      "x-fastmcp-wrap-result": true
+    }
+  },
+  {
+    "annotations": null,
+    "description": "Analyze the vehicle's four functional areas (powertrain, electrical,\nchassis, ADAS) and assign each a GREEN/YELLOW/RED status.\nShow exactly which parameters are outside the threshold and by how much.\nUse this tool to determine where to intervene on a vehicle that has failed.\n\nExamples of natural language requests:\n- “Analyze the areas of vehicle ABC123DE”\n- “Where does vehicle XYZ789AB have problems?”\n- “What is the status of vehicle ABC123DE area by area?”",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "serial_number": {
+          "description": "Vehicle serial number.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "serial_number"
+      ],
+      "type": "object"
+    },
+    "name": "get_area_breakdown",
+    "outputSchema": {
+      "properties": {
+        "areas": {
+          "items": {
+            "properties": {
+              "anomalies": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "area": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "GREEN",
+                  "YELLOW",
+                  "RED"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "area",
+              "status"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "model": {
+          "type": "string"
+        },
+        "overall_status": {
+          "enum": [
+            "GREEN",
+            "YELLOW",
+            "RED"
+          ],
+          "type": "string"
+        },
+        "serial_number": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "serial_number",
+        "model",
+        "overall_status",
+        "areas"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "annotations": null,
+    "description": "Returns a complete diagnostic report for a vehicle, including\nall 16 technical parameters grouped by category (powertrain, electrical,\nchassis, ADAS), the current status, and service history.\n\nExamples of natural language requests:\n- “Tell me everything about vehicle ABC123DE”\n- “Show me the technical parameters of vehicle XYZ789AB”\n- “How is vehicle ABC123DE doing?”",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "serial_number": {
+          "description": "Vehicle serial number (e.g., ‘FKZ125HZ’).",
+          "type": "string"
+        }
+      },
+      "required": [
+        "serial_number"
+      ],
+      "type": "object"
+    },
+    "name": "get_diagnostic_details",
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "annotations": null,
+    "description": "List every vehicle in diagnostics (FAIL), most severe first: most RED\nparameters, then most YELLOW parameters. For each vehicle, how many of\nits 16 parameters and of its 4 areas are RED or YELLOW, and its worst\narea (null when all are GREEN). A vehicle with none is listed too: it\nis waiting for its promotion. Useful for prioritizing repairs.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "name": "get_fleet_anomalies",
+    "outputSchema": {
+      "properties": {
+        "result": {
+          "items": {
+            "properties": {
+              "inspection_date": {
+                "type": "string"
+              },
+              "model": {
+                "type": "string"
+              },
+              "red_areas": {
+                "type": "integer"
+              },
+              "red_parameters": {
+                "type": "integer"
+              },
+              "serial_number": {
+                "type": "string"
+              },
+              "worst_area": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "yellow_areas": {
+                "type": "integer"
+              },
+              "yellow_parameters": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "serial_number",
+              "model",
+              "inspection_date",
+              "red_parameters",
+              "yellow_parameters",
+              "red_areas",
+              "yellow_areas",
+              "worst_area"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "result"
+      ],
+      "type": "object",
+      "x-fastmcp-wrap-result": true
+    }
+  },
+  {
+    "annotations": null,
+    "description": "Vehicle summary: model, status, inspection date, technician.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "serial_number": {
+          "description": "Vehicle serial number.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "serial_number"
+      ],
+      "type": "object"
+    },
+    "name": "get_vehicle_status",
+    "outputSchema": {
+      "properties": {
+        "inspection_date": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "serial_number": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL"
+          ],
+          "type": "string"
+        },
+        "technician": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "serial_number",
+        "model",
+        "status",
+        "inspection_date",
+        "technician"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "annotations": null,
+    "description": "List vehicles by category.\n- diagnostic: FAIL vehicles currently being processed\n- manufactured: PASS vehicles that have already been tested",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "default": "diagnostic",
+          "description": "‘diagnostic’ or ‘manufactured’.",
+          "enum": [
+            "diagnostic",
+            "manufactured"
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "list_vehicles",
+    "outputSchema": {
+      "properties": {
+        "result": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "result"
+      ],
+      "type": "object",
+      "x-fastmcp-wrap-result": true
+    }
+  },
+  {
+    "annotations": null,
+    "description": "Record a technical service call on a vehicle undergoing diagnostics.\nUse this tool when a technician has performed or needs to perform\nwork on one of the four functional areas (powertrain, electrical,\nchassis, ADAS). The tool automatically verifies whether the area\nactually requires service — it blocks the entry if the area is already GREEN.\nThe first intervention on an area opens a case with the parameters\nmeasured now; when the vehicle is promoted to PASS, each open case\nbecomes a resolved case for future similarity searches.\n\nExamples of natural language requests:\n- “Record a service on the electrical system of vehicle ABC123DE”\n- “I replaced the battery on vehicle ABC123DE, electrical system, partial result”\n- “Note that I repaired the brakes on vehicle XYZ789AB”",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "actions_taken": {
+          "anyOf": [
+            {
+              "items": {
+                "maxLength": 200,
+                "type": "string"
+              },
+              "maxItems": 20,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Actions performed (e.g., [‘Battery replacement’]), at most\n20 of up to 200 characters each. Default empty."
+        },
+        "outcome": {
+          "default": "OPEN",
+          "description": "Result: PASS (resolved), PARTIAL (partial), OPEN (open). Default is OPEN.",
+          "enum": [
+            "PASS",
+            "PARTIAL",
+            "OPEN"
+          ],
+          "type": "string"
+        },
+        "primary_area": {
+          "description": "Affected system: powertrain, electrical, chassis, or ADAS.",
+          "enum": [
+            "powertrain",
+            "electrical",
+            "chassis",
+            "adas"
+          ],
+          "type": "string"
+        },
+        "serial_number": {
+          "description": "Vehicle serial number (e.g., ‘FKZ125HZ’).",
+          "type": "string"
+        },
+        "technician_notes": {
+          "default": "",
+          "description": "Additional notes from the technician, up to 1,000\ncharacters. Default is empty.",
+          "maxLength": 1000,
+          "type": "string"
+        }
+      },
+      "required": [
+        "serial_number",
+        "primary_area"
+      ],
+      "type": "object"
+    },
+    "name": "log_intervention",
+    "outputSchema": {
+      "properties": {
+        "actions_taken": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "area_status": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "outcome": {
+          "type": "string"
+        },
+        "primary_area": {
+          "type": "string"
+        },
+        "serial_number": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "serial_number",
+        "primary_area",
+        "area_status",
+        "outcome",
+        "actions_taken",
+        "date",
+        "message"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "annotations": null,
+    "description": "Save a persistent technical note to a JSON file.\nAccessible via the resource diagnostics://notes/{title}.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "content": {
+          "description": "Note content, up to 10,000 characters.",
+          "maxLength": 10000,
+          "type": "string"
+        },
+        "serial_number": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional vehicle serial number to associate."
+        },
+        "title": {
+          "description": "Note title, also its file name: 1 to 100 letters A-Z or a-z,\ndigits, '-' and '_' (e.g. WDL553JM_battery).",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "content"
+      ],
+      "type": "object"
+    },
+    "name": "log_technical_note",
+    "outputSchema": {
+      "properties": {
+        "associated_serial": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "associated_serial",
+        "message"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "annotations": null,
+    "description": "Record a repeat reading of a parameter whose GREEN reading is uncertain,\nwhen confirm_repair_and_promote or check_conformity asks to measure it\nagain. The verdict is then taken on the mean of the readings, which has\na smaller uncertainty. Up to 3 readings in all, counting the stored one;\nif the doubt remains, the person decides at the promotion.\n\nBefore saving, the server shows the value to the person in a\nconfirmation form (MCP elicitation), and saves it only if the person\nconfirms that it was just measured again on the vehicle, with no repair\nin between. If the client cannot show the form, nothing is saved.\n\nWhen to use this tool:\n- ONLY for a parameter the promotion or check_conformity says to\n  measure again, with a value the user has just read on the vehicle.\n- NEVER after a repair: use update_diagnostic_parameters, which\n  replaces the reading.\n\nExamples of natural language requests:\n- \"I measured the alternator of ABC123DE again: 13.90 V.\"\n- \"Second reading of the ADAS calibration score for XYZ789AB: 97.\"",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "parameter": {
+          "description": "Parameter measured again, e.g. alternator_output_v.",
+          "type": "string"
+        },
+        "serial_number": {
+          "description": "Vehicle serial number.",
+          "type": "string"
+        },
+        "value": {
+          "description": "The new reading, a number inside the parameter's measurement\nrange (listed in update_diagnostic_parameters).",
+          "type": "number"
+        }
+      },
+      "required": [
+        "serial_number",
+        "parameter",
+        "value"
+      ],
+      "type": "object"
+    },
+    "name": "record_repeat_reading",
+    "outputSchema": {
+      "properties": {
+        "area": {
+          "type": "string"
+        },
+        "parameter": {
+          "type": "string"
+        },
+        "probability_green": {
+          "type": "number"
+        },
+        "probability_red": {
+          "type": "number"
+        },
+        "probability_yellow": {
+          "type": "number"
+        },
+        "promotion": {
+          "enum": [
+            "pass",
+            "measure",
+            "person",
+            "block"
+          ],
+          "type": "string"
+        },
+        "readings": {
+          "type": "integer"
+        },
+        "traffic_light": {
+          "enum": [
+            "GREEN",
+            "YELLOW",
+            "RED"
+          ],
+          "type": "string"
+        },
+        "uncertainty": {
+          "type": "number"
+        },
+        "value": {
+          "type": "number"
+        },
+        "verdict": {
+          "enum": [
+            "GREEN",
+            "YELLOW",
+            "RED",
+            "UNCERTAIN"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "area",
+        "parameter",
+        "value",
+        "readings",
+        "traffic_light",
+        "uncertainty",
+        "probability_green",
+        "probability_yellow",
+        "probability_red",
+        "verdict",
+        "promotion"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "annotations": null,
+    "description": "Register the sale of a vehicle that has passed diagnostics.\nUpdates the sales_record.json file in Manufactured Vehicles and\nnotifies the manufactured resource. Only works on PASS vehicles\nthat have not yet been sold.\n\nExamples of natural language requests:\n- \"Register the sale of vehicle ABC123DE to Mario Rossi for 18500 euros\"\n- \"Vehicle XYZ789AB was sold to customer CUST-042 at dealer Ferus Rome North\"\n- \"Mark vehicle ABC123DE as sold\"",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "customer_id": {
+          "description": "Customer ID (e.g., 'CUST-042'), 1–100 characters.",
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "customer_name": {
+          "description": "Full name of the buyer, 1–100 characters.",
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "dealer": {
+          "description": "Name of the dealership handling the sale, 1–100 characters.",
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "sale_price_eur": {
+          "description": "Sale price in euros: a number above 0 and at most\n1,000,000.",
+          "exclusiveMinimum": 0,
+          "maximum": 1000000,
+          "type": "number"
+        },
+        "serial_number": {
+          "description": "Serial number of the vehicle to sell.",
+          "type": "string"
+        },
+        "warranty_years": {
+          "default": 3,
+          "description": "Warranty duration in whole years, 0–10 (default 3).",
+          "maximum": 10,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "serial_number",
+        "customer_name",
+        "customer_id",
+        "sale_price_eur",
+        "dealer"
+      ],
+      "type": "object"
+    },
+    "name": "register_sale",
+    "outputSchema": {
+      "properties": {
+        "customer_id": {
+          "type": "string"
+        },
+        "customer_name": {
+          "type": "string"
+        },
+        "dealer": {
+          "type": "string"
+        },
+        "sale_date": {
+          "type": "string"
+        },
+        "sale_price_eur": {
+          "type": "number"
+        },
+        "serial_number": {
+          "type": "string"
+        },
+        "sold": {
+          "type": "boolean"
+        },
+        "warranty_years": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "serial_number",
+        "sold",
+        "sale_date",
+        "customer_name",
+        "customer_id",
+        "sale_price_eur",
+        "dealer",
+        "warranty_years"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "annotations": null,
+    "description": "Breakdown of revenue by vehicle model, sorted by descending revenue.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "name": "revenue_by_model",
+    "outputSchema": {
+      "properties": {
+        "result": {
+          "items": {
+            "properties": {
+              "avg_price_eur": {
+                "type": "number"
+              },
+              "model": {
+                "type": "string"
+              },
+              "total_revenue_eur": {
+                "type": "number"
+              },
+              "units_sold": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "model",
+              "units_sold",
+              "total_revenue_eur",
+              "avg_price_eur"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "result"
+      ],
+      "type": "object",
+      "x-fastmcp-wrap-result": true
+    }
+  },
+  {
+    "annotations": null,
+    "description": "Sales Summary: How many vehicles were sold, how many are\nstill available, total revenue, and average price per vehicle.\n\nExamples of natural queries:\n- “How many sales did we make?”\n- “What is the total revenue?”\n- “Tell me the sales status”",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "name": "sales_summary",
+    "outputSchema": {
+      "properties": {
+        "avg_price_eur": {
+          "type": "number"
+        },
+        "total_revenue_eur": {
+          "type": "number"
+        },
+        "total_sold": {
+          "type": "integer"
+        },
+        "total_unsold": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "total_sold",
+        "total_unsold",
+        "total_revenue_eur",
+        "avg_price_eur"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "annotations": null,
+    "description": "Sort customers by number of purchases and total spending.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "top_k": {
+          "default": 5,
+          "description": "Number of customers to return, at least 1 (default 5).",
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "name": "top_customers",
+    "outputSchema": {
+      "properties": {
+        "result": {
+          "items": {
+            "properties": {
+              "customer_id": {
+                "type": "string"
+              },
+              "customer_name": {
+                "type": "string"
+              },
+              "purchases": {
+                "type": "integer"
+              },
+              "total_spent_eur": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "customer_name",
+              "customer_id",
+              "purchases",
+              "total_spent_eur"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "result"
+      ],
+      "type": "object",
+      "x-fastmcp-wrap-result": true
+    }
+  },
+  {
+    "annotations": null,
+    "description": "List PASS vehicles that have not been sold within the given number\nof days since their promotion to PASS (pass_date), when they became\nready to sell. Useful for identifying stagnant stock that may require\na commercial push or price revision.\n\nExamples of natural language requests:\n- \"Which vehicles have been sitting unsold for more than 30 days?\"\n- \"Show me the stagnant stock\"\n- \"Are there vehicles that passed diagnostics but haven't been sold yet?\"",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "days_threshold": {
+          "default": 30,
+          "description": "Minimum days since the promotion to flag a vehicle,\n0 or more (default 30).",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "name": "unsold_vehicles",
+    "outputSchema": {
+      "properties": {
+        "result": {
+          "items": {
+            "properties": {
+              "days_since_pass": {
+                "type": "integer"
+              },
+              "model": {
+                "type": "string"
+              },
+              "pass_date": {
+                "type": "string"
+              },
+              "serial_number": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "serial_number",
+              "model",
+              "pass_date",
+              "days_since_pass"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "result"
+      ],
+      "type": "object",
+      "x-fastmcp-wrap-result": true
+    }
+  },
+  {
+    "annotations": null,
+    "description": "Update a vehicle's technical parameters after a physical repair\nperformed by the technician, then immediately recalculate the\narea traffic-light status with the new measured values.\n\nBefore saving, the server shows the old and new values to the person in a\nconfirmation form (MCP elicitation), and saves them only if the person\nconfirms. If the client cannot show the form, nothing is saved.\n\nWhen to use this tool:\n- ONLY when the user states they physically repaired something and gives\n  the new sensor readings.\n- NEVER to get past a YELLOW or RED promotion gate. On YELLOW the promotion\n  itself asks the user through a confirmation form. On RED, tell the user\n  which areas need repair and suggest log_intervention.\n- NEVER for a repeat reading with no repair in between: use\n  record_repeat_reading. A new value saved here replaces the old reading\n  and clears its repeat readings.\n\nParameters by area:\n- powertrain: engine_compression_bar, idle_rpm, throttle_response_ms, exhaust_co_ppm\n- electrical: battery_voltage_v, battery_soh_pct, alternator_output_v, can_bus_error_count\n- chassis: brake_pressure_bar, brake_balance_pct, steering_play_deg, suspension_drop_mm\n- adas: headlight_alignment_mrad, abs_response_ms, ecu_fault_codes, adas_calibration_score\n\nExamples of correct natural language requests:\n- \"I physically replaced the battery; voltage now reads 12.6V, SOH is 92%.\"\n- \"After the repair the brake pressure is now 108 bar. Update chassis for XYZ789AB.\"",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "area": {
+          "description": "Functional area that was physically repaired.",
+          "enum": [
+            "powertrain",
+            "electrical",
+            "chassis",
+            "adas"
+          ],
+          "type": "string"
+        },
+        "new_values": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "description": "Dictionary of new measured values for the repaired area.\nEach value is a number inside the parameter's measurement range\n(below); the counters can_bus_error_count and ecu_fault_codes are\nwhole numbers. A value outside the range is refused before the\nperson is asked.",
+          "type": "object"
+        },
+        "serial_number": {
+          "description": "Vehicle serial number.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "serial_number",
+        "area",
+        "new_values"
+      ],
+      "type": "object"
+    },
+    "name": "update_diagnostic_parameters",
+    "outputSchema": {
+      "properties": {
+        "areas": {
+          "items": {
+            "properties": {
+              "anomalies": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "area": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "GREEN",
+                  "YELLOW",
+                  "RED"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "area",
+              "status"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "model": {
+          "type": "string"
+        },
+        "overall_status": {
+          "enum": [
+            "GREEN",
+            "YELLOW",
+            "RED"
+          ],
+          "type": "string"
+        },
+        "serial_number": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "serial_number",
+        "model",
+        "overall_status",
+        "areas"
+      ],
+      "type": "object"
+    }
+  }
+]

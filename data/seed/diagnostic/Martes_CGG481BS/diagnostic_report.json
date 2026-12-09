@@ -1,0 +1,36 @@
+{
+  "vin": "RIQMAR000CGG481BS",
+  "model": "Martes",
+  "serial_number": "CGG481BS",
+  "status": "FAIL",
+  "inspection_date": "2026-02-18",
+  "technician": "Technician 05",
+  "technical_parameters": {
+    "powertrain": {
+      "engine_compression_bar": 12.41,
+      "idle_rpm": 816,
+      "throttle_response_ms": 140,
+      "exhaust_co_ppm": 392
+    },
+    "electrical": {
+      "battery_voltage_v": 12.64,
+      "battery_soh_pct": 95,
+      "alternator_output_v": 14.12,
+      "can_bus_error_count": 0
+    },
+    "chassis": {
+      "brake_pressure_bar": 108,
+      "brake_balance_pct": 61.6,
+      "steering_play_deg": 1.82,
+      "suspension_drop_mm": 4.34
+    },
+    "adas": {
+      "headlight_alignment_mrad": 7.85,
+      "abs_response_ms": 52,
+      "ecu_fault_codes": 0,
+      "adas_calibration_score": 60
+    }
+  },
+  "diagnostic_notes": "Low ADAS calibration score.",
+  "intervention_history": []
+}

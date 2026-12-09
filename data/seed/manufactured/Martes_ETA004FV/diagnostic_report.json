@@ -1,0 +1,48 @@
+{
+  "vin": "RIQMAR000ETA004FV",
+  "model": "Martes",
+  "serial_number": "ETA004FV",
+  "status": "PASS",
+  "inspection_date": "2026-02-01",
+  "pass_date": "2026-02-10",
+  "technician": "Technician 03",
+  "technical_parameters": {
+    "powertrain": {
+      "engine_compression_bar": 12.47,
+      "idle_rpm": 778,
+      "throttle_response_ms": 113,
+      "exhaust_co_ppm": 467
+    },
+    "electrical": {
+      "battery_voltage_v": 12.54,
+      "battery_soh_pct": 91,
+      "alternator_output_v": 13.85,
+      "can_bus_error_count": 0
+    },
+    "chassis": {
+      "brake_pressure_bar": 105,
+      "brake_balance_pct": 62.5,
+      "steering_play_deg": 3.43,
+      "suspension_drop_mm": 3.64
+    },
+    "adas": {
+      "headlight_alignment_mrad": 4.89,
+      "abs_response_ms": 59,
+      "ecu_fault_codes": 0,
+      "adas_calibration_score": 100
+    }
+  },
+  "diagnostic_notes": "All parameters within nominal range. Vehicle approved.",
+  "intervention_history": [
+    {
+      "date": "2026-02-10",
+      "primary_area": "electrical",
+      "actions_taken": [
+        "Repair CAN bus wiring",
+        "Clear error counters"
+      ],
+      "outcome": "PASS",
+      "technician_notes": "Repeated CAN bus errors."
+    }
+  ]
+}

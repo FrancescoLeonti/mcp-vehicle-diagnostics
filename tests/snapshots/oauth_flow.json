@@ -1,0 +1,105 @@
+{
+  "auth_enabled": true,
+  "auth_status": {
+    "mcp_auth_enabled": true
+  },
+  "authorize_redirect": "http://localhost:8001/oauth/consent",
+  "blank_scope_client": [
+    201,
+    302,
+    "http://localhost:9999/callback",
+    [
+      "invalid_scope"
+    ],
+    [
+      "xyz"
+    ]
+  ],
+  "cancelled_key": 400,
+  "consent_page_client_name": {
+    "escaped": true,
+    "raw": false
+  },
+  "consent_page_status": 200,
+  "consent_unknown_key": 400,
+  "deny": [
+    302,
+    [
+      "access_denied"
+    ],
+    [
+      "xyz"
+    ]
+  ],
+  "global_limit": [
+    [
+      401,
+      401,
+      401,
+      401
+    ],
+    429,
+    true
+  ],
+  "health": {
+    "auth_enabled": true,
+    "status": "ok",
+    "version": "0.1.0"
+  },
+  "mcp_with_token": true,
+  "mcp_without_token": 401,
+  "per_request_limit": [
+    [
+      401,
+      401,
+      401,
+      401,
+      302
+    ],
+    [
+      "access_denied"
+    ],
+    [
+      "Too many wrong passwords"
+    ]
+  ],
+  "register_grant_types": [
+    "authorization_code",
+    "refresh_token"
+  ],
+  "register_status": 201,
+  "reused_key": 400,
+  "right_password": [
+    302,
+    [
+      "code",
+      "state"
+    ],
+    "xyz"
+  ],
+  "state_file": {
+    "access_to_refresh": 2,
+    "access_tokens": 2,
+    "clients": 2,
+    "refresh_to_access": 2,
+    "refresh_tokens": 2,
+    "version": 1
+  },
+  "token_fields": [
+    "access_token",
+    "expires_in",
+    "refresh_token",
+    "scope",
+    "token_type"
+  ],
+  "token_status": 200,
+  "without_scope": {
+    "mcp_status_refused": false,
+    "page_shows_mcp_full": true,
+    "token_scope": "mcp:full"
+  },
+  "wrong_password": [
+    401,
+    true
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "resources": [
+    {
+      "description": "Factory default settings for the 4 functional systems: the GREEN band\nof each parameter, written from the thresholds so the two always agree.",
+      "mimeType": "text/plain",
+      "name": "get_benchmarks",
+      "uri": "diagnostics://config/benchmarks"
+    },
+    {
+      "description": "GREEN/YELLOW/RED thresholds for all 16 technical parameters.",
+      "mimeType": "text/plain",
+      "name": "get_thresholds",
+      "uri": "diagnostics://config/thresholds"
+    },
+    {
+      "description": "Index of technical notes saved to a file.",
+      "mimeType": "text/plain",
+      "name": "get_notes_index",
+      "uri": "diagnostics://notes/"
+    },
+    {
+      "description": "Updated list of vehicles undergoing diagnostics (FAIL).",
+      "mimeType": "text/plain",
+      "name": "get_diagnostic_list",
+      "uri": "diagnostics://vehicles/diagnostic"
+    },
+    {
+      "description": "List of vehicles that have passed the diagnostic test (PASS).",
+      "mimeType": "text/plain",
+      "name": "get_manufactured_list",
+      "uri": "diagnostics://vehicles/manufactured"
+    }
+  ],
+  "templates": [
+    {
+      "description": "Contents of a specific technical note.",
+      "mimeType": "text/plain",
+      "name": "get_note_content",
+      "uriTemplate": "diagnostics://notes/{title}"
+    }
+  ]
+}

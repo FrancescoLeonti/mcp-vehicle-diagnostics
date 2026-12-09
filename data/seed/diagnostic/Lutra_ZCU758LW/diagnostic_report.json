@@ -1,0 +1,36 @@
+{
+  "vin": "RIQLUT000ZCU758LW",
+  "model": "Lutra",
+  "serial_number": "ZCU758LW",
+  "status": "FAIL",
+  "inspection_date": "2026-02-14",
+  "technician": "Technician 05",
+  "technical_parameters": {
+    "powertrain": {
+      "engine_compression_bar": 13.35,
+      "idle_rpm": 797,
+      "throttle_response_ms": 89,
+      "exhaust_co_ppm": 456
+    },
+    "electrical": {
+      "battery_voltage_v": 12.72,
+      "battery_soh_pct": 88,
+      "alternator_output_v": 13.87,
+      "can_bus_error_count": 0
+    },
+    "chassis": {
+      "brake_pressure_bar": 105,
+      "brake_balance_pct": 61.1,
+      "steering_play_deg": 1.54,
+      "suspension_drop_mm": 1.6
+    },
+    "adas": {
+      "headlight_alignment_mrad": 1.39,
+      "abs_response_ms": 107,
+      "ecu_fault_codes": 2,
+      "adas_calibration_score": 100
+    }
+  },
+  "diagnostic_notes": "Slow ABS response with fault codes.",
+  "intervention_history": []
+}

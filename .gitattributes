@@ -1,0 +1,2 @@
+# Same line endings on every system, so the dataset check works everywhere.
+* text=auto eol=lf

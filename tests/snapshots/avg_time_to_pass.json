@@ -1,0 +1,31 @@
+{
+  "Lepus": {
+    "Lepus": {
+      "avg_days": 6.8,
+      "count": 4
+    }
+  },
+  "all": {
+    "Capreolus": {
+      "avg_days": 1.5,
+      "count": 4
+    },
+    "Lepus": {
+      "avg_days": 6.8,
+      "count": 4
+    },
+    "Lutra": {
+      "avg_days": 5.5,
+      "count": 4
+    },
+    "Martes": {
+      "avg_days": 5.0,
+      "count": 4
+    },
+    "Sciurus": {
+      "avg_days": 6.8,
+      "count": 4
+    }
+  },
+  "unknown_model": {}
+}

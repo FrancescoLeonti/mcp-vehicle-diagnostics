@@ -1,0 +1,138 @@
+{
+  "revenue_by_model": [
+    {
+      "avg_price_eur": 17150.0,
+      "model": "Lepus",
+      "total_revenue_eur": 34300.0,
+      "units_sold": 2
+    },
+    {
+      "avg_price_eur": 19175.0,
+      "model": "Sciurus",
+      "total_revenue_eur": 76700.0,
+      "units_sold": 4
+    },
+    {
+      "avg_price_eur": 23900.0,
+      "model": "Martes",
+      "total_revenue_eur": 71700.0,
+      "units_sold": 3
+    },
+    {
+      "avg_price_eur": 28425.0,
+      "model": "Lutra",
+      "total_revenue_eur": 113700.0,
+      "units_sold": 4
+    },
+    {
+      "avg_price_eur": 32566.67,
+      "model": "Capreolus",
+      "total_revenue_eur": 97700.0,
+      "units_sold": 3
+    }
+  ],
+  "sales_summary": {
+    "avg_price_eur": 24631.25,
+    "total_revenue_eur": 394100.0,
+    "total_sold": 16,
+    "total_unsold": 4
+  },
+  "top_customers": [
+    {
+      "customer_id": "CUST-001",
+      "customer_name": "Customer 001",
+      "purchases": 2,
+      "total_spent_eur": 37800.0
+    },
+    {
+      "customer_id": "CUST-002",
+      "customer_name": "Customer 002",
+      "purchases": 1,
+      "total_spent_eur": 22700.0
+    },
+    {
+      "customer_id": "CUST-004",
+      "customer_name": "Customer 004",
+      "purchases": 1,
+      "total_spent_eur": 17100.0
+    },
+    {
+      "customer_id": "CUST-005",
+      "customer_name": "Customer 005",
+      "purchases": 2,
+      "total_spent_eur": 61300.0
+    },
+    {
+      "customer_id": "CUST-008",
+      "customer_name": "Customer 008",
+      "purchases": 2,
+      "total_spent_eur": 61400.0
+    },
+    {
+      "customer_id": "CUST-009",
+      "customer_name": "Customer 009",
+      "purchases": 6,
+      "total_spent_eur": 141100.0
+    },
+    {
+      "customer_id": "CUST-010",
+      "customer_name": "Customer 010",
+      "purchases": 2,
+      "total_spent_eur": 52700.0
+    }
+  ],
+  "unsold_vehicles": {
+    "0": [
+      {
+        "days_since_pass": 321,
+        "model": "Martes",
+        "pass_date": "2026-01-18",
+        "serial_number": "YPX450HY"
+      },
+      {
+        "days_since_pass": 475,
+        "model": "Capreolus",
+        "pass_date": "2025-08-17",
+        "serial_number": "AAE932ZJ"
+      },
+      {
+        "days_since_pass": 568,
+        "model": "Lepus",
+        "pass_date": "2025-05-16",
+        "serial_number": "VTA892LP"
+      },
+      {
+        "days_since_pass": 636,
+        "model": "Lepus",
+        "pass_date": "2025-03-09",
+        "serial_number": "GPG071HG"
+      }
+    ],
+    "30": [
+      {
+        "days_since_pass": 321,
+        "model": "Martes",
+        "pass_date": "2026-01-18",
+        "serial_number": "YPX450HY"
+      },
+      {
+        "days_since_pass": 475,
+        "model": "Capreolus",
+        "pass_date": "2025-08-17",
+        "serial_number": "AAE932ZJ"
+      },
+      {
+        "days_since_pass": 568,
+        "model": "Lepus",
+        "pass_date": "2025-05-16",
+        "serial_number": "VTA892LP"
+      },
+      {
+        "days_since_pass": 636,
+        "model": "Lepus",
+        "pass_date": "2025-03-09",
+        "serial_number": "GPG071HG"
+      }
+    ]
+  }
+}

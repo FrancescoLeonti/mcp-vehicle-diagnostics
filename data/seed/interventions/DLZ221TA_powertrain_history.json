@@ -1,0 +1,38 @@
+{
+  "serial_number": "DLZ221TA",
+  "model": "Lutra",
+  "resolved_date": "2025-04-12",
+  "technician": "Technician 02",
+  "primary_area": "powertrain",
+  "root_cause": "worn_injectors",
+  "actions_taken": [
+    "Replace injectors"
+  ],
+  "outcome": "PASS",
+  "technical_parameters_at_failure": {
+    "powertrain": {
+      "engine_compression_bar": 12.52,
+      "idle_rpm": 792,
+      "throttle_response_ms": 247,
+      "exhaust_co_ppm": 888
+    },
+    "electrical": {
+      "battery_voltage_v": 12.55,
+      "battery_soh_pct": 98,
+      "alternator_output_v": 14.06,
+      "can_bus_error_count": 0
+    },
+    "chassis": {
+      "brake_pressure_bar": 115,
+      "brake_balance_pct": 61.5,
+      "steering_play_deg": 2.85,
+      "suspension_drop_mm": 5.48
+    },
+    "adas": {
+      "headlight_alignment_mrad": 1.09,
+      "abs_response_ms": 69,
+      "ecu_fault_codes": 0,
+      "adas_calibration_score": 98
+    }
+  }
+}

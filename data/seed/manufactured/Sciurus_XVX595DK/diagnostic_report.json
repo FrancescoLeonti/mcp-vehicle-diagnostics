@@ -1,0 +1,47 @@
+{
+  "vin": "RIQSCI000XVX595DK",
+  "model": "Sciurus",
+  "serial_number": "XVX595DK",
+  "status": "PASS",
+  "inspection_date": "2025-04-14",
+  "pass_date": "2025-04-21",
+  "technician": "Technician 05",
+  "technical_parameters": {
+    "powertrain": {
+      "engine_compression_bar": 12.86,
+      "idle_rpm": 833,
+      "throttle_response_ms": 110,
+      "exhaust_co_ppm": 433
+    },
+    "electrical": {
+      "battery_voltage_v": 12.47,
+      "battery_soh_pct": 91,
+      "alternator_output_v": 14.0,
+      "can_bus_error_count": 0
+    },
+    "chassis": {
+      "brake_pressure_bar": 115,
+      "brake_balance_pct": 60.8,
+      "steering_play_deg": 2.56,
+      "suspension_drop_mm": 3.32
+    },
+    "adas": {
+      "headlight_alignment_mrad": 5.96,
+      "abs_response_ms": 67,
+      "ecu_fault_codes": 0,
+      "adas_calibration_score": 97
+    }
+  },
+  "diagnostic_notes": "All parameters within nominal range. Vehicle approved.",
+  "intervention_history": [
+    {
+      "date": "2025-04-21",
+      "primary_area": "electrical",
+      "actions_taken": [
+        "Replace battery"
+      ],
+      "outcome": "PASS",
+      "technician_notes": "Low battery voltage and health, alternator normal."
+    }
+  ]
+}

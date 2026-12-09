@@ -1,0 +1,38 @@
+{
+  "serial_number": "HBL058XD",
+  "model": "Martes",
+  "resolved_date": "2025-09-27",
+  "technician": "Technician 04",
+  "primary_area": "electrical",
+  "root_cause": "alternator_failure",
+  "actions_taken": [
+    "Replace alternator"
+  ],
+  "outcome": "PASS",
+  "technical_parameters_at_failure": {
+    "powertrain": {
+      "engine_compression_bar": 12.93,
+      "idle_rpm": 797,
+      "throttle_response_ms": 119,
+      "exhaust_co_ppm": 304
+    },
+    "electrical": {
+      "battery_voltage_v": 11.88,
+      "battery_soh_pct": 95,
+      "alternator_output_v": 12.99,
+      "can_bus_error_count": 0
+    },
+    "chassis": {
+      "brake_pressure_bar": 109,
+      "brake_balance_pct": 61.8,
+      "steering_play_deg": 2.95,
+      "suspension_drop_mm": 4.71
+    },
+    "adas": {
+      "headlight_alignment_mrad": 5.58,
+      "abs_response_ms": 58,
+      "ecu_fault_codes": 0,
+      "adas_calibration_score": 97
+    }
+  }
+}

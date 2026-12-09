@@ -1,0 +1,39 @@
+{
+  "serial_number": "MZV555HX",
+  "model": "Lepus",
+  "resolved_date": "2025-02-17",
+  "technician": "Technician 01",
+  "primary_area": "chassis",
+  "root_cause": "brake_fluid_leak",
+  "actions_taken": [
+    "Replace brake hose",
+    "Bleed brake circuit"
+  ],
+  "outcome": "PASS",
+  "technical_parameters_at_failure": {
+    "powertrain": {
+      "engine_compression_bar": 12.61,
+      "idle_rpm": 787,
+      "throttle_response_ms": 134,
+      "exhaust_co_ppm": 408
+    },
+    "electrical": {
+      "battery_voltage_v": 12.68,
+      "battery_soh_pct": 93,
+      "alternator_output_v": 14.02,
+      "can_bus_error_count": 0
+    },
+    "chassis": {
+      "brake_pressure_bar": 80,
+      "brake_balance_pct": 58.9,
+      "steering_play_deg": 1.99,
+      "suspension_drop_mm": 3.31
+    },
+    "adas": {
+      "headlight_alignment_mrad": 1.03,
+      "abs_response_ms": 54,
+      "ecu_fault_codes": 0,
+      "adas_calibration_score": 98
+    }
+  }
+}

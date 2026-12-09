@@ -1,0 +1,36 @@
+{
+  "vin": "RIQMAR000MUW438RM",
+  "model": "Martes",
+  "serial_number": "MUW438RM",
+  "status": "FAIL",
+  "inspection_date": "2026-02-13",
+  "technician": "Technician 04",
+  "technical_parameters": {
+    "powertrain": {
+      "engine_compression_bar": 12.33,
+      "idle_rpm": 770,
+      "throttle_response_ms": 208,
+      "exhaust_co_ppm": 893
+    },
+    "electrical": {
+      "battery_voltage_v": 12.67,
+      "battery_soh_pct": 87,
+      "alternator_output_v": 13.85,
+      "can_bus_error_count": 0
+    },
+    "chassis": {
+      "brake_pressure_bar": 119,
+      "brake_balance_pct": 60.9,
+      "steering_play_deg": 3.52,
+      "suspension_drop_mm": 6.05
+    },
+    "adas": {
+      "headlight_alignment_mrad": 2.4,
+      "abs_response_ms": 55,
+      "ecu_fault_codes": 0,
+      "adas_calibration_score": 98
+    }
+  },
+  "diagnostic_notes": "Slow throttle response and high CO.",
+  "intervention_history": []
+}

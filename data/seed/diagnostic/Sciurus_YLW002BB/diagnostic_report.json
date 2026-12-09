@@ -1,0 +1,36 @@
+{
+  "vin": "RIQSCI000YLW002BB",
+  "model": "Sciurus",
+  "serial_number": "YLW002BB",
+  "status": "FAIL",
+  "inspection_date": "2026-02-21",
+  "technician": "Technician 04",
+  "technical_parameters": {
+    "powertrain": {
+      "engine_compression_bar": 12.99,
+      "idle_rpm": 769,
+      "throttle_response_ms": 101,
+      "exhaust_co_ppm": 428
+    },
+    "electrical": {
+      "battery_voltage_v": 12.54,
+      "battery_soh_pct": 96,
+      "alternator_output_v": 13.94,
+      "can_bus_error_count": 0
+    },
+    "chassis": {
+      "brake_pressure_bar": 92,
+      "brake_balance_pct": 57.0,
+      "steering_play_deg": 4.12,
+      "suspension_drop_mm": 1.68
+    },
+    "adas": {
+      "headlight_alignment_mrad": 5.37,
+      "abs_response_ms": 62,
+      "ecu_fault_codes": 0,
+      "adas_calibration_score": 98
+    }
+  },
+  "diagnostic_notes": "Brake pressure and balance YELLOW, everything else nominal.",
+  "intervention_history": []
+}

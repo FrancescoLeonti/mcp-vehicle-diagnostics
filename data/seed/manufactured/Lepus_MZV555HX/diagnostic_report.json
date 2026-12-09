@@ -1,0 +1,48 @@
+{
+  "vin": "RIQLEP000MZV555HX",
+  "model": "Lepus",
+  "serial_number": "MZV555HX",
+  "status": "PASS",
+  "inspection_date": "2025-02-09",
+  "pass_date": "2025-02-17",
+  "technician": "Technician 02",
+  "technical_parameters": {
+    "powertrain": {
+      "engine_compression_bar": 12.71,
+      "idle_rpm": 831,
+      "throttle_response_ms": 101,
+      "exhaust_co_ppm": 452
+    },
+    "electrical": {
+      "battery_voltage_v": 12.79,
+      "battery_soh_pct": 97,
+      "alternator_output_v": 14.13,
+      "can_bus_error_count": 0
+    },
+    "chassis": {
+      "brake_pressure_bar": 118,
+      "brake_balance_pct": 60.6,
+      "steering_play_deg": 2.5,
+      "suspension_drop_mm": 6.96
+    },
+    "adas": {
+      "headlight_alignment_mrad": 5.18,
+      "abs_response_ms": 41,
+      "ecu_fault_codes": 0,
+      "adas_calibration_score": 97
+    }
+  },
+  "diagnostic_notes": "All parameters within nominal range. Vehicle approved.",
+  "intervention_history": [
+    {
+      "date": "2025-02-17",
+      "primary_area": "chassis",
+      "actions_taken": [
+        "Replace brake hose",
+        "Bleed brake circuit"
+      ],
+      "outcome": "PASS",
+      "technician_notes": "Low brake pressure, balance shifted."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "all": [
+    {
+      "actions_taken": [
+        "Replace alternator"
+      ],
+      "model": "Martes",
+      "primary_area": "electrical",
+      "resolved_date": "2025-09-27",
+      "serial_number": "HBL058XD",
+      "similarity_score": 0.3083
+    },
+    {
+      "actions_taken": [
+        "Replace battery"
+      ],
+      "model": "Capreolus",
+      "primary_area": "electrical",
+      "resolved_date": "2025-07-18",
+      "serial_number": "BEG620VW",
+      "similarity_score": 0.9771
+    },
+    {
+      "actions_taken": [
+        "Replace battery"
+      ],
+      "model": "Lepus",
+      "primary_area": "electrical",
+      "resolved_date": "2025-10-19",
+      "serial_number": "UFD391VS",
+      "similarity_score": 0.9189
+    },
+    {
+      "actions_taken": [
+        "Replace battery"
+      ],
+      "model": "Sciurus",
+      "primary_area": "electrical",
+      "resolved_date": "2025-04-21",
+      "serial_number": "XVX595DK",
+      "similarity_score": 0.9907
+    }
+  ],
+  "can_bus_fault": {
+    "result": [
+      {
+        "actions_taken": [
+          "Repair CAN bus wiring",
+          "Clear error counters"
+        ],
+        "model": "Martes",
+        "primary_area": "electrical",
+        "resolved_date": "2026-02-10",
+        "serial_number": "ETA004FV",
+        "similarity_score": 1.0
+      }
+    ]
+  },
+  "every_value_green": {
+    "error": "Vehicle GRN001AA has every parameter inside its GREEN band: there is no anomaly to compare with past cases."
+  },
+  "on_pass_vehicle": {
+    "error": "Vehicle AAE932ZJ is already PASS — similarity search is only for FAIL."
+  }
+}

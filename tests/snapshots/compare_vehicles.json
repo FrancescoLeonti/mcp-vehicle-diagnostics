@@ -1,0 +1,134 @@
+{
+  "differences": {
+    "abs_response_ms": {
+      "delta": 8,
+      "status_a": "GREEN",
+      "status_b": "GREEN",
+      "value_a": 64,
+      "value_b": 56,
+      "worse": null
+    },
+    "adas_calibration_score": {
+      "delta": 2,
+      "status_a": "GREEN",
+      "status_b": "GREEN",
+      "value_a": 98,
+      "value_b": 96,
+      "worse": null
+    },
+    "alternator_output_v": {
+      "delta": 0.04,
+      "status_a": "GREEN",
+      "status_b": "GREEN",
+      "value_a": 14.18,
+      "value_b": 14.22,
+      "worse": null
+    },
+    "battery_soh_pct": {
+      "delta": 1,
+      "status_a": "GREEN",
+      "status_b": "GREEN",
+      "value_a": 90,
+      "value_b": 91,
+      "worse": null
+    },
+    "battery_voltage_v": {
+      "delta": 0.08,
+      "status_a": "GREEN",
+      "status_b": "GREEN",
+      "value_a": 12.54,
+      "value_b": 12.62,
+      "worse": null
+    },
+    "brake_balance_pct": {
+      "delta": 0.1,
+      "status_a": "GREEN",
+      "status_b": "GREEN",
+      "value_a": 61.6,
+      "value_b": 61.7,
+      "worse": null
+    },
+    "brake_pressure_bar": {
+      "delta": 12,
+      "status_a": "GREEN",
+      "status_b": "GREEN",
+      "value_a": 105,
+      "value_b": 117,
+      "worse": null
+    },
+    "can_bus_error_count": {
+      "delta": 3,
+      "status_a": "GREEN",
+      "status_b": "RED",
+      "value_a": 0,
+      "value_b": 3,
+      "worse": "LAE448LW"
+    },
+    "ecu_fault_codes": {
+      "delta": 0,
+      "status_a": "GREEN",
+      "status_b": "GREEN",
+      "value_a": 0,
+      "value_b": 0,
+      "worse": null
+    },
+    "engine_compression_bar": {
+      "delta": 0.41,
+      "status_a": "GREEN",
+      "status_b": "GREEN",
+      "value_a": 12.4,
+      "value_b": 12.81,
+      "worse": null
+    },
+    "exhaust_co_ppm": {
+      "delta": 129,
+      "status_a": "GREEN",
+      "status_b": "GREEN",
+      "value_a": 457,
+      "value_b": 328,
+      "worse": null
+    },
+    "headlight_alignment_mrad": {
+      "delta": 2.93,
+      "status_a": "GREEN",
+      "status_b": "GREEN",
+      "value_a": 8.28,
+      "value_b": 5.35,
+      "worse": null
+    },
+    "idle_rpm": {
+      "delta": 20,
+      "status_a": "GREEN",
+      "status_b": "GREEN",
+      "value_a": 779,
+      "value_b": 799,
+      "worse": null
+    },
+    "steering_play_deg": {
+      "delta": 0.29,
+      "status_a": "GREEN",
+      "status_b": "GREEN",
+      "value_a": 3.3,
+      "value_b": 3.59,
+      "worse": null
+    },
+    "suspension_drop_mm": {
+      "delta": 1.83,
+      "status_a": "GREEN",
+      "status_b": "GREEN",
+      "value_a": 4.57,
+      "value_b": 6.4,
+      "worse": null
+    },
+    "throttle_response_ms": {
+      "delta": 3,
+      "status_a": "GREEN",
+      "status_b": "GREEN",
+      "value_a": 114,
+      "value_b": 111,
+      "worse": null
+    }
+  },
+  "serial_a": "GRN001AA",
+  "serial_b": "LAE448LW"
+}

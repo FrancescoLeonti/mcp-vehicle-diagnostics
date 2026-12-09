@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ferus-diagnostics": {
+      "type": "http",
+      "url": "http://localhost:8001/mcp"
+    }
+  }
+}

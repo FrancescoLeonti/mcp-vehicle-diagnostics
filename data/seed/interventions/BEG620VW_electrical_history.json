@@ -1,0 +1,38 @@
+{
+  "serial_number": "BEG620VW",
+  "model": "Capreolus",
+  "resolved_date": "2025-07-18",
+  "technician": "Technician 03",
+  "primary_area": "electrical",
+  "root_cause": "weak_battery",
+  "actions_taken": [
+    "Replace battery"
+  ],
+  "outcome": "PASS",
+  "technical_parameters_at_failure": {
+    "powertrain": {
+      "engine_compression_bar": 13.32,
+      "idle_rpm": 829,
+      "throttle_response_ms": 103,
+      "exhaust_co_ppm": 324
+    },
+    "electrical": {
+      "battery_voltage_v": 11.31,
+      "battery_soh_pct": 47,
+      "alternator_output_v": 14.3,
+      "can_bus_error_count": 0
+    },
+    "chassis": {
+      "brake_pressure_bar": 118,
+      "brake_balance_pct": 61.3,
+      "steering_play_deg": 2.98,
+      "suspension_drop_mm": 6.09
+    },
+    "adas": {
+      "headlight_alignment_mrad": 4.3,
+      "abs_response_ms": 69,
+      "ecu_fault_codes": 0,
+      "adas_calibration_score": 99
+    }
+  }
+}

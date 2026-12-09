@@ -1,0 +1,36 @@
+{
+  "vin": "RIQLEP000HHC159MR",
+  "model": "Lepus",
+  "serial_number": "HHC159MR",
+  "status": "FAIL",
+  "inspection_date": "2026-02-16",
+  "technician": "Technician 02",
+  "technical_parameters": {
+    "powertrain": {
+      "engine_compression_bar": 13.14,
+      "idle_rpm": 829,
+      "throttle_response_ms": 122,
+      "exhaust_co_ppm": 435
+    },
+    "electrical": {
+      "battery_voltage_v": 12.67,
+      "battery_soh_pct": 93,
+      "alternator_output_v": 14.04,
+      "can_bus_error_count": 0
+    },
+    "chassis": {
+      "brake_pressure_bar": 104,
+      "brake_balance_pct": 63.6,
+      "steering_play_deg": 5.6,
+      "suspension_drop_mm": 18.15
+    },
+    "adas": {
+      "headlight_alignment_mrad": 8.07,
+      "abs_response_ms": 60,
+      "ecu_fault_codes": 0,
+      "adas_calibration_score": 99
+    }
+  },
+  "diagnostic_notes": "Excessive suspension drop and some steering play.",
+  "intervention_history": []
+}

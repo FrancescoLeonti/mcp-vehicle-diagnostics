@@ -1,0 +1,37 @@
+{
+  "vin": "RIQCAP000HUC949UZ",
+  "model": "Capreolus",
+  "serial_number": "HUC949UZ",
+  "status": "PASS",
+  "inspection_date": "2025-08-07",
+  "pass_date": "2025-08-07",
+  "technician": "Technician 01",
+  "technical_parameters": {
+    "powertrain": {
+      "engine_compression_bar": 13.44,
+      "idle_rpm": 828,
+      "throttle_response_ms": 125,
+      "exhaust_co_ppm": 313
+    },
+    "electrical": {
+      "battery_voltage_v": 12.66,
+      "battery_soh_pct": 97,
+      "alternator_output_v": 14.13,
+      "can_bus_error_count": 0
+    },
+    "chassis": {
+      "brake_pressure_bar": 106,
+      "brake_balance_pct": 61.3,
+      "steering_play_deg": 1.87,
+      "suspension_drop_mm": 2.82
+    },
+    "adas": {
+      "headlight_alignment_mrad": 2.16,
+      "abs_response_ms": 51,
+      "ecu_fault_codes": 0,
+      "adas_calibration_score": 98
+    }
+  },
+  "diagnostic_notes": "All parameters within nominal range. Vehicle approved.",
+  "intervention_history": []
+}

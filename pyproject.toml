@@ -1,0 +1,45 @@
+[project]
+name = "mcp-vehicle-diagnostics"
+version = "0.1.0"
+description = "MCP server for vehicle diagnostics on a fictional car brand, built with FastMCP."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "fastmcp>=3.2.4,<4",
+    "uvicorn>=0.34.3",
+    "click>=8.1.8",
+    "python-dotenv>=1.0.0",
+]
+
+[project.scripts]
+mcp-server = "vehicle_diagnostics.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["vehicle_diagnostics"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = [
+    # Raised by anyio's pytest plugin, not by this project; anyio will update it.
+    "ignore:_pytest.python.CallSpec2 has been renamed:pytest.PytestRemovedIn10Warning",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+
+[tool.ruff.lint.isort]
+known-first-party = ["vehicle_diagnostics", "helpers"]
+
+[dependency-groups]
+dev = [
+    "matplotlib>=3.11.2",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]

@@ -1,0 +1,38 @@
+{
+  "serial_number": "PMU967AX",
+  "model": "Sciurus",
+  "resolved_date": "2025-11-25",
+  "technician": "Technician 01",
+  "primary_area": "chassis",
+  "root_cause": "worn_dampers",
+  "actions_taken": [
+    "Replace dampers"
+  ],
+  "outcome": "PASS",
+  "technical_parameters_at_failure": {
+    "powertrain": {
+      "engine_compression_bar": 13.76,
+      "idle_rpm": 768,
+      "throttle_response_ms": 125,
+      "exhaust_co_ppm": 429
+    },
+    "electrical": {
+      "battery_voltage_v": 12.7,
+      "battery_soh_pct": 98,
+      "alternator_output_v": 14.29,
+      "can_bus_error_count": 0
+    },
+    "chassis": {
+      "brake_pressure_bar": 108,
+      "brake_balance_pct": 64.1,
+      "steering_play_deg": 6.6,
+      "suspension_drop_mm": 16.72
+    },
+    "adas": {
+      "headlight_alignment_mrad": 2.97,
+      "abs_response_ms": 50,
+      "ecu_fault_codes": 0,
+      "adas_calibration_score": 98
+    }
+  }
+}

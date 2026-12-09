@@ -1,0 +1,39 @@
+{
+  "serial_number": "ETA004FV",
+  "model": "Martes",
+  "resolved_date": "2026-02-10",
+  "technician": "Technician 01",
+  "primary_area": "electrical",
+  "root_cause": "can_bus_fault",
+  "actions_taken": [
+    "Repair CAN bus wiring",
+    "Clear error counters"
+  ],
+  "outcome": "PASS",
+  "technical_parameters_at_failure": {
+    "powertrain": {
+      "engine_compression_bar": 12.44,
+      "idle_rpm": 814,
+      "throttle_response_ms": 128,
+      "exhaust_co_ppm": 429
+    },
+    "electrical": {
+      "battery_voltage_v": 12.49,
+      "battery_soh_pct": 92,
+      "alternator_output_v": 14.25,
+      "can_bus_error_count": 5
+    },
+    "chassis": {
+      "brake_pressure_bar": 113,
+      "brake_balance_pct": 61.3,
+      "steering_play_deg": 3.49,
+      "suspension_drop_mm": 5.73
+    },
+    "adas": {
+      "headlight_alignment_mrad": 7.11,
+      "abs_response_ms": 45,
+      "ecu_fault_codes": 0,
+      "adas_calibration_score": 99
+    }
+  }
+}

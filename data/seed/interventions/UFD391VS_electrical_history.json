@@ -1,0 +1,38 @@
+{
+  "serial_number": "UFD391VS",
+  "model": "Lepus",
+  "resolved_date": "2025-10-19",
+  "technician": "Technician 01",
+  "primary_area": "electrical",
+  "root_cause": "weak_battery",
+  "actions_taken": [
+    "Replace battery"
+  ],
+  "outcome": "PASS",
+  "technical_parameters_at_failure": {
+    "powertrain": {
+      "engine_compression_bar": 12.58,
+      "idle_rpm": 823,
+      "throttle_response_ms": 95,
+      "exhaust_co_ppm": 362
+    },
+    "electrical": {
+      "battery_voltage_v": 11.46,
+      "battery_soh_pct": 63,
+      "alternator_output_v": 14.05,
+      "can_bus_error_count": 0
+    },
+    "chassis": {
+      "brake_pressure_bar": 119,
+      "brake_balance_pct": 61.9,
+      "steering_play_deg": 3.3,
+      "suspension_drop_mm": 5.73
+    },
+    "adas": {
+      "headlight_alignment_mrad": 1.58,
+      "abs_response_ms": 62,
+      "ecu_fault_codes": 0,
+      "adas_calibration_score": 97
+    }
+  }
+}

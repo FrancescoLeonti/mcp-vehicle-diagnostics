@@ -1,0 +1,216 @@
+{
+  "diagnostic": [
+    {
+      "inspection_date": "2026-02-11",
+      "model": "Lepus",
+      "serial_number": "WDL553JM",
+      "status": "FAIL",
+      "technician": "Technician 04"
+    },
+    {
+      "inspection_date": "2026-02-12",
+      "model": "Sciurus",
+      "serial_number": "YTE779WF",
+      "status": "FAIL",
+      "technician": "Technician 05"
+    },
+    {
+      "inspection_date": "2026-02-13",
+      "model": "Martes",
+      "serial_number": "MUW438RM",
+      "status": "FAIL",
+      "technician": "Technician 04"
+    },
+    {
+      "inspection_date": "2026-02-14",
+      "model": "Lutra",
+      "serial_number": "ZCU758LW",
+      "status": "FAIL",
+      "technician": "Technician 05"
+    },
+    {
+      "inspection_date": "2026-02-15",
+      "model": "Capreolus",
+      "serial_number": "LAE448LW",
+      "status": "FAIL",
+      "technician": "Technician 05"
+    },
+    {
+      "inspection_date": "2026-02-16",
+      "model": "Lepus",
+      "serial_number": "HHC159MR",
+      "status": "FAIL",
+      "technician": "Technician 02"
+    },
+    {
+      "inspection_date": "2026-02-17",
+      "model": "Sciurus",
+      "serial_number": "VZU774YW",
+      "status": "FAIL",
+      "technician": "Technician 02"
+    },
+    {
+      "inspection_date": "2026-02-18",
+      "model": "Martes",
+      "serial_number": "CGG481BS",
+      "status": "FAIL",
+      "technician": "Technician 05"
+    },
+    {
+      "inspection_date": "2026-02-21",
+      "model": "Lepus",
+      "serial_number": "GRN001AA",
+      "status": "FAIL",
+      "technician": "Technician 02"
+    },
+    {
+      "inspection_date": "2026-02-21",
+      "model": "Sciurus",
+      "serial_number": "YLW002BB",
+      "status": "FAIL",
+      "technician": "Technician 04"
+    }
+  ],
+  "manufactured": [
+    {
+      "inspection_date": "2025-02-02",
+      "model": "Capreolus",
+      "serial_number": "CUP863YC",
+      "status": "PASS",
+      "technician": "Technician 04"
+    },
+    {
+      "inspection_date": "2025-02-09",
+      "model": "Lepus",
+      "serial_number": "MZV555HX",
+      "status": "PASS",
+      "technician": "Technician 02"
+    },
+    {
+      "inspection_date": "2025-03-09",
+      "model": "Lepus",
+      "serial_number": "GPG071HG",
+      "status": "PASS",
+      "technician": "Technician 04"
+    },
+    {
+      "inspection_date": "2025-03-12",
+      "model": "Martes",
+      "serial_number": "AUY013US",
+      "status": "PASS",
+      "technician": "Technician 04"
+    },
+    {
+      "inspection_date": "2025-04-02",
+      "model": "Lutra",
+      "serial_number": "DLZ221TA",
+      "status": "PASS",
+      "technician": "Technician 05"
+    },
+    {
+      "inspection_date": "2025-04-14",
+      "model": "Sciurus",
+      "serial_number": "XVX595DK",
+      "status": "PASS",
+      "technician": "Technician 05"
+    },
+    {
+      "inspection_date": "2025-05-05",
+      "model": "Lepus",
+      "serial_number": "VTA892LP",
+      "status": "PASS",
+      "technician": "Technician 03"
+    },
+    {
+      "inspection_date": "2025-05-19",
+      "model": "Lutra",
+      "serial_number": "WAW498NS",
+      "status": "PASS",
+      "technician": "Technician 04"
+    },
+    {
+      "inspection_date": "2025-05-21",
+      "model": "Sciurus",
+      "serial_number": "JMJ383CW",
+      "status": "PASS",
+      "technician": "Technician 02"
+    },
+    {
+      "inspection_date": "2025-07-13",
+      "model": "Capreolus",
+      "serial_number": "BEG620VW",
+      "status": "PASS",
+      "technician": "Technician 04"
+    },
+    {
+      "inspection_date": "2025-08-05",
+      "model": "Sciurus",
+      "serial_number": "CRF228KV",
+      "status": "PASS",
+      "technician": "Technician 05"
+    },
+    {
+      "inspection_date": "2025-08-07",
+      "model": "Capreolus",
+      "serial_number": "HUC949UZ",
+      "status": "PASS",
+      "technician": "Technician 01"
+    },
+    {
+      "inspection_date": "2025-08-17",
+      "model": "Capreolus",
+      "serial_number": "AAE932ZJ",
+      "status": "PASS",
+      "technician": "Technician 05"
+    },
+    {
+      "inspection_date": "2025-09-22",
+      "model": "Martes",
+      "serial_number": "HBL058XD",
+      "status": "PASS",
+      "technician": "Technician 05"
+    },
+    {
+      "inspection_date": "2025-10-11",
+      "model": "Lepus",
+      "serial_number": "UFD391VS",
+      "status": "PASS",
+      "technician": "Technician 01"
+    },
+    {
+      "inspection_date": "2025-11-21",
+      "model": "Sciurus",
+      "serial_number": "PMU967AX",
+      "status": "PASS",
+      "technician": "Technician 02"
+    },
+    {
+      "inspection_date": "2025-12-19",
+      "model": "Lutra",
+      "serial_number": "SXE939GE",
+      "status": "PASS",
+      "technician": "Technician 05"
+    },
+    {
+      "inspection_date": "2026-01-15",
+      "model": "Martes",
+      "serial_number": "YPX450HY",
+      "status": "PASS",
+      "technician": "Technician 01"
+    },
+    {
+      "inspection_date": "2026-01-20",
+      "model": "Lutra",
+      "serial_number": "LNW992RD",
+      "status": "PASS",
+      "technician": "Technician 03"
+    },
+    {
+      "inspection_date": "2026-02-01",
+      "model": "Martes",
+      "serial_number": "ETA004FV",
+      "status": "PASS",
+      "technician": "Technician 03"
+    }
+  ]
+}

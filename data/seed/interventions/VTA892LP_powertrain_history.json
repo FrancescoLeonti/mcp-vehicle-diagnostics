@@ -1,0 +1,38 @@
+{
+  "serial_number": "VTA892LP",
+  "model": "Lepus",
+  "resolved_date": "2025-05-16",
+  "technician": "Technician 03",
+  "primary_area": "powertrain",
+  "root_cause": "worn_injectors",
+  "actions_taken": [
+    "Replace injectors"
+  ],
+  "outcome": "PASS",
+  "technical_parameters_at_failure": {
+    "powertrain": {
+      "engine_compression_bar": 12.67,
+      "idle_rpm": 772,
+      "throttle_response_ms": 267,
+      "exhaust_co_ppm": 726
+    },
+    "electrical": {
+      "battery_voltage_v": 12.76,
+      "battery_soh_pct": 92,
+      "alternator_output_v": 14.1,
+      "can_bus_error_count": 0
+    },
+    "chassis": {
+      "brake_pressure_bar": 108,
+      "brake_balance_pct": 61.2,
+      "steering_play_deg": 3.92,
+      "suspension_drop_mm": 4.72
+    },
+    "adas": {
+      "headlight_alignment_mrad": 7.95,
+      "abs_response_ms": 46,
+      "ecu_fault_codes": 0,
+      "adas_calibration_score": 97
+    }
+  }
+}

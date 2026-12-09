@@ -1,0 +1,29 @@
+{
+  "complete_diagnosis": [
+    {
+      "content": {
+        "text": "Perform a complete diagnosis of the vehicle LAE448LW:\n\n1. get_diagnostic_details('LAE448LW') — technical parameters\n2. get_area_breakdown('LAE448LW') — traffic light by area\n3. find_similar_cases('LAE448LW', top_k=3) — similar historical cases\n4. If cases score above 0.85 and all suggest the same actions, propose them.\n   If they suggest different actions, present them all: the cause is ambiguous.\n   Otherwise, analyze the RED anomalies and formulate a recommendation.\n5. If requested, call generate_repair_report('LAE448LW').\n",
+        "type": "text"
+      },
+      "role": "user"
+    }
+  ],
+  "report_fleet": [
+    {
+      "content": {
+        "text": "Generate a complete executive report:\n\n1. fleet_stats() — general overview\n2. failure_area_heatmap() — failure distribution by area\n3. sales_summary() — sales and revenue summary\n4. revenue_by_model() — revenue by model\n5. top_customers(top_k=5) — top customers\n\nStructure: Executive Summary, Production Quality, Commercial Performance, Recommendations.",
+        "type": "text"
+      },
+      "role": "user"
+    }
+  ],
+  "vehicle_comparison": [
+    {
+      "content": {
+        "text": "Compare vehicles GRN001AA and LAE448LW:\n\n1. compare_vehicles('GRN001AA', 'LAE448LW') — parameter delta\n2. get_area_breakdown('GRN001AA') and get_area_breakdown('LAE448LW')\n3. Identify: parameters with the largest delta, most problematic area for each vehicle.\n",
+        "type": "text"
+      },
+      "role": "user"
+    }
+  ]
+}

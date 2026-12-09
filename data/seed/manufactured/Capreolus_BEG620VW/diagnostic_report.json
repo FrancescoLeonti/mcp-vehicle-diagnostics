@@ -1,0 +1,47 @@
+{
+  "vin": "RIQCAP000BEG620VW",
+  "model": "Capreolus",
+  "serial_number": "BEG620VW",
+  "status": "PASS",
+  "inspection_date": "2025-07-13",
+  "pass_date": "2025-07-18",
+  "technician": "Technician 04",
+  "technical_parameters": {
+    "powertrain": {
+      "engine_compression_bar": 13.04,
+      "idle_rpm": 770,
+      "throttle_response_ms": 139,
+      "exhaust_co_ppm": 462
+    },
+    "electrical": {
+      "battery_voltage_v": 12.53,
+      "battery_soh_pct": 87,
+      "alternator_output_v": 14.11,
+      "can_bus_error_count": 0
+    },
+    "chassis": {
+      "brake_pressure_bar": 105,
+      "brake_balance_pct": 64.1,
+      "steering_play_deg": 2.88,
+      "suspension_drop_mm": 2.26
+    },
+    "adas": {
+      "headlight_alignment_mrad": 4.0,
+      "abs_response_ms": 57,
+      "ecu_fault_codes": 0,
+      "adas_calibration_score": 99
+    }
+  },
+  "diagnostic_notes": "All parameters within nominal range. Vehicle approved.",
+  "intervention_history": [
+    {
+      "date": "2025-07-18",
+      "primary_area": "electrical",
+      "actions_taken": [
+        "Replace battery"
+      ],
+      "outcome": "PASS",
+      "technician_notes": "Low battery voltage and health, alternator normal."
+    }
+  ]
+}

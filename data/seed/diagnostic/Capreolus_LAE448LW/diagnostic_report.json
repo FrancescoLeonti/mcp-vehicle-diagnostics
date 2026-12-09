@@ -1,0 +1,36 @@
+{
+  "vin": "RIQCAP000LAE448LW",
+  "model": "Capreolus",
+  "serial_number": "LAE448LW",
+  "status": "FAIL",
+  "inspection_date": "2026-02-15",
+  "technician": "Technician 05",
+  "technical_parameters": {
+    "powertrain": {
+      "engine_compression_bar": 12.81,
+      "idle_rpm": 799,
+      "throttle_response_ms": 111,
+      "exhaust_co_ppm": 328
+    },
+    "electrical": {
+      "battery_voltage_v": 12.62,
+      "battery_soh_pct": 91,
+      "alternator_output_v": 14.22,
+      "can_bus_error_count": 3
+    },
+    "chassis": {
+      "brake_pressure_bar": 117,
+      "brake_balance_pct": 61.7,
+      "steering_play_deg": 3.59,
+      "suspension_drop_mm": 6.4
+    },
+    "adas": {
+      "headlight_alignment_mrad": 5.35,
+      "abs_response_ms": 56,
+      "ecu_fault_codes": 0,
+      "adas_calibration_score": 96
+    }
+  },
+  "diagnostic_notes": "Repeated CAN bus errors.",
+  "intervention_history": []
+}

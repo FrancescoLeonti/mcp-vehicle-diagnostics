@@ -1,0 +1,48 @@
+{
+  "vin": "RIQMAR000AUY013US",
+  "model": "Martes",
+  "serial_number": "AUY013US",
+  "status": "PASS",
+  "inspection_date": "2025-03-12",
+  "pass_date": "2025-03-15",
+  "technician": "Technician 04",
+  "technical_parameters": {
+    "powertrain": {
+      "engine_compression_bar": 13.33,
+      "idle_rpm": 808,
+      "throttle_response_ms": 106,
+      "exhaust_co_ppm": 386
+    },
+    "electrical": {
+      "battery_voltage_v": 12.78,
+      "battery_soh_pct": 89,
+      "alternator_output_v": 13.88,
+      "can_bus_error_count": 0
+    },
+    "chassis": {
+      "brake_pressure_bar": 116,
+      "brake_balance_pct": 62.3,
+      "steering_play_deg": 1.63,
+      "suspension_drop_mm": 4.34
+    },
+    "adas": {
+      "headlight_alignment_mrad": 6.57,
+      "abs_response_ms": 46,
+      "ecu_fault_codes": 0,
+      "adas_calibration_score": 98
+    }
+  },
+  "diagnostic_notes": "All parameters within nominal range. Vehicle approved.",
+  "intervention_history": [
+    {
+      "date": "2025-03-15",
+      "primary_area": "adas",
+      "actions_taken": [
+        "Replace ABS sensor",
+        "Clear ECU fault codes"
+      ],
+      "outcome": "PASS",
+      "technician_notes": "Slow ABS response with fault codes."
+    }
+  ]
+}

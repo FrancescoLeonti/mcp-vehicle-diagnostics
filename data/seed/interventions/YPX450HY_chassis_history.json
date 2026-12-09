@@ -1,0 +1,38 @@
+{
+  "serial_number": "YPX450HY",
+  "model": "Martes",
+  "resolved_date": "2026-01-18",
+  "technician": "Technician 02",
+  "primary_area": "chassis",
+  "root_cause": "steering_rack_wear",
+  "actions_taken": [
+    "Replace steering rack"
+  ],
+  "outcome": "PASS",
+  "technical_parameters_at_failure": {
+    "powertrain": {
+      "engine_compression_bar": 13.31,
+      "idle_rpm": 827,
+      "throttle_response_ms": 133,
+      "exhaust_co_ppm": 390
+    },
+    "electrical": {
+      "battery_voltage_v": 12.78,
+      "battery_soh_pct": 90,
+      "alternator_output_v": 14.3,
+      "can_bus_error_count": 0
+    },
+    "chassis": {
+      "brake_pressure_bar": 106,
+      "brake_balance_pct": 63.4,
+      "steering_play_deg": 12.45,
+      "suspension_drop_mm": 5.68
+    },
+    "adas": {
+      "headlight_alignment_mrad": 2.65,
+      "abs_response_ms": 41,
+      "ecu_fault_codes": 0,
+      "adas_calibration_score": 100
+    }
+  }
+}

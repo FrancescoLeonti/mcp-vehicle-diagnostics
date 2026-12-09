@@ -1,0 +1,37 @@
+{
+  "vin": "RIQLUT000SXE939GE",
+  "model": "Lutra",
+  "serial_number": "SXE939GE",
+  "status": "PASS",
+  "inspection_date": "2025-12-19",
+  "pass_date": "2025-12-19",
+  "technician": "Technician 05",
+  "technical_parameters": {
+    "powertrain": {
+      "engine_compression_bar": 13.77,
+      "idle_rpm": 800,
+      "throttle_response_ms": 114,
+      "exhaust_co_ppm": 420
+    },
+    "electrical": {
+      "battery_voltage_v": 12.6,
+      "battery_soh_pct": 87,
+      "alternator_output_v": 13.88,
+      "can_bus_error_count": 0
+    },
+    "chassis": {
+      "brake_pressure_bar": 112,
+      "brake_balance_pct": 64.2,
+      "steering_play_deg": 4.43,
+      "suspension_drop_mm": 6.2
+    },
+    "adas": {
+      "headlight_alignment_mrad": 3.8,
+      "abs_response_ms": 71,
+      "ecu_fault_codes": 0,
+      "adas_calibration_score": 96
+    }
+  },
+  "diagnostic_notes": "All parameters within nominal range. Vehicle approved.",
+  "intervention_history": []
+}

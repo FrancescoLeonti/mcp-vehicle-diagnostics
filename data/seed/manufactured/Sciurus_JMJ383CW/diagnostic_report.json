@@ -1,0 +1,48 @@
+{
+  "vin": "RIQSCI000JMJ383CW",
+  "model": "Sciurus",
+  "serial_number": "JMJ383CW",
+  "status": "PASS",
+  "inspection_date": "2025-05-21",
+  "pass_date": "2025-05-30",
+  "technician": "Technician 02",
+  "technical_parameters": {
+    "powertrain": {
+      "engine_compression_bar": 13.76,
+      "idle_rpm": 772,
+      "throttle_response_ms": 85,
+      "exhaust_co_ppm": 309
+    },
+    "electrical": {
+      "battery_voltage_v": 12.8,
+      "battery_soh_pct": 89,
+      "alternator_output_v": 14.34,
+      "can_bus_error_count": 0
+    },
+    "chassis": {
+      "brake_pressure_bar": 107,
+      "brake_balance_pct": 61.1,
+      "steering_play_deg": 3.36,
+      "suspension_drop_mm": 3.69
+    },
+    "adas": {
+      "headlight_alignment_mrad": 5.55,
+      "abs_response_ms": 42,
+      "ecu_fault_codes": 0,
+      "adas_calibration_score": 96
+    }
+  },
+  "diagnostic_notes": "All parameters within nominal range. Vehicle approved.",
+  "intervention_history": [
+    {
+      "date": "2025-05-30",
+      "primary_area": "chassis",
+      "actions_taken": [
+        "Replace brake hose",
+        "Bleed brake circuit"
+      ],
+      "outcome": "PASS",
+      "technician_notes": "Low brake pressure, balance shifted."
+    }
+  ]
+}

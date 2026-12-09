@@ -1,0 +1,35 @@
+# Secrets and authentication state
+.env
+.env.*
+!.env.example
+credentials/
+*.pem
+*.key
+*.token
+
+# Working copy of the data: created from data/seed when the server starts
+data/work/
+data/work.partial/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Logs and local settings
+*.log
+.vscode/
+.idea/
+.claude/settings.local.json
+CLAUDE.local.md
+.DS_Store
+Thumbs.db

@@ -1,0 +1,34 @@
+[
+  {
+    "arguments": [
+      {
+        "description": "Provide as a JSON string matching the following schema: {\"type\":\"string\"}",
+        "name": "serial_number",
+        "required": true
+      }
+    ],
+    "description": "Complete diagnostic workflow for a FAIL vehicle.",
+    "name": "complete_diagnosis"
+  },
+  {
+    "arguments": [],
+    "description": "Comprehensive executive report on the fleet and sales.",
+    "name": "report_fleet"
+  },
+  {
+    "arguments": [
+      {
+        "description": "Provide as a JSON string matching the following schema: {\"type\":\"string\"}",
+        "name": "serial_a",
+        "required": true
+      },
+      {
+        "description": "Provide as a JSON string matching the following schema: {\"type\":\"string\"}",
+        "name": "serial_b",
+        "required": true
+      }
+    ],
+    "description": "Diagnostic comparison of two vehicles.",
+    "name": "vehicle_comparison"
+  }
+]

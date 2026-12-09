@@ -1,0 +1,39 @@
+{
+  "serial_number": "CRF228KV",
+  "model": "Sciurus",
+  "resolved_date": "2025-08-12",
+  "technician": "Technician 05",
+  "primary_area": "powertrain",
+  "root_cause": "low_compression",
+  "actions_taken": [
+    "Adjust valves",
+    "Repeat compression test"
+  ],
+  "outcome": "PASS",
+  "technical_parameters_at_failure": {
+    "powertrain": {
+      "engine_compression_bar": 8.88,
+      "idle_rpm": 700,
+      "throttle_response_ms": 116,
+      "exhaust_co_ppm": 376
+    },
+    "electrical": {
+      "battery_voltage_v": 12.8,
+      "battery_soh_pct": 90,
+      "alternator_output_v": 13.89,
+      "can_bus_error_count": 0
+    },
+    "chassis": {
+      "brake_pressure_bar": 108,
+      "brake_balance_pct": 61.2,
+      "steering_play_deg": 2.49,
+      "suspension_drop_mm": 6.73
+    },
+    "adas": {
+      "headlight_alignment_mrad": 3.24,
+      "abs_response_ms": 52,
+      "ecu_fault_codes": 0,
+      "adas_calibration_score": 100
+    }
+  }
+}

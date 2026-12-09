@@ -1,0 +1,37 @@
+{
+  "vin": "RIQLEP000GPG071HG",
+  "model": "Lepus",
+  "serial_number": "GPG071HG",
+  "status": "PASS",
+  "inspection_date": "2025-03-09",
+  "pass_date": "2025-03-09",
+  "technician": "Technician 04",
+  "technical_parameters": {
+    "powertrain": {
+      "engine_compression_bar": 13.58,
+      "idle_rpm": 788,
+      "throttle_response_ms": 92,
+      "exhaust_co_ppm": 376
+    },
+    "electrical": {
+      "battery_voltage_v": 12.71,
+      "battery_soh_pct": 96,
+      "alternator_output_v": 14.01,
+      "can_bus_error_count": 0
+    },
+    "chassis": {
+      "brake_pressure_bar": 113,
+      "brake_balance_pct": 63.4,
+      "steering_play_deg": 3.81,
+      "suspension_drop_mm": 4.04
+    },
+    "adas": {
+      "headlight_alignment_mrad": 7.71,
+      "abs_response_ms": 44,
+      "ecu_fault_codes": 0,
+      "adas_calibration_score": 99
+    }
+  },
+  "diagnostic_notes": "All parameters within nominal range. Vehicle approved.",
+  "intervention_history": []
+}

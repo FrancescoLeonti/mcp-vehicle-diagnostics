@@ -1,0 +1,296 @@
+{
+  "AAE932ZJ": {
+    "breakdown": {
+      "areas": [
+        {
+          "anomalies": [],
+          "area": "powertrain",
+          "status": "GREEN"
+        },
+        {
+          "anomalies": [],
+          "area": "electrical",
+          "status": "GREEN"
+        },
+        {
+          "anomalies": [],
+          "area": "chassis",
+          "status": "GREEN"
+        },
+        {
+          "anomalies": [],
+          "area": "adas",
+          "status": "GREEN"
+        }
+      ],
+      "model": "Capreolus",
+      "overall_status": "GREEN",
+      "serial_number": "AAE932ZJ"
+    },
+    "details": {
+      "diagnostic_notes": "All parameters within nominal range. Vehicle approved.",
+      "inspection_date": "2025-08-17",
+      "intervention_history": [],
+      "model": "Capreolus",
+      "pass_date": "2025-08-17",
+      "serial_number": "AAE932ZJ",
+      "status": "PASS",
+      "technical_parameters": {
+        "adas": {
+          "abs_response_ms": 47,
+          "adas_calibration_score": 100,
+          "ecu_fault_codes": 0,
+          "headlight_alignment_mrad": 1.36
+        },
+        "chassis": {
+          "brake_balance_pct": 62.1,
+          "brake_pressure_bar": 120,
+          "steering_play_deg": 3.42,
+          "suspension_drop_mm": 4.37
+        },
+        "electrical": {
+          "alternator_output_v": 14.23,
+          "battery_soh_pct": 89,
+          "battery_voltage_v": 12.5,
+          "can_bus_error_count": 0
+        },
+        "powertrain": {
+          "engine_compression_bar": 13.24,
+          "exhaust_co_ppm": 452,
+          "idle_rpm": 835,
+          "throttle_response_ms": 138
+        }
+      },
+      "technician": "Technician 05",
+      "vin": "RIQCAP000AAE932ZJ"
+    },
+    "status": {
+      "inspection_date": "2025-08-17",
+      "model": "Capreolus",
+      "serial_number": "AAE932ZJ",
+      "status": "PASS",
+      "technician": "Technician 05"
+    }
+  },
+  "GRN001AA": {
+    "breakdown": {
+      "areas": [
+        {
+          "anomalies": [],
+          "area": "powertrain",
+          "status": "GREEN"
+        },
+        {
+          "anomalies": [],
+          "area": "electrical",
+          "status": "GREEN"
+        },
+        {
+          "anomalies": [],
+          "area": "chassis",
+          "status": "GREEN"
+        },
+        {
+          "anomalies": [],
+          "area": "adas",
+          "status": "GREEN"
+        }
+      ],
+      "model": "Lepus",
+      "overall_status": "GREEN",
+      "serial_number": "GRN001AA"
+    },
+    "details": {
+      "diagnostic_notes": "All areas GREEN: ready for promotion.",
+      "inspection_date": "2026-02-21",
+      "intervention_history": [],
+      "model": "Lepus",
+      "serial_number": "GRN001AA",
+      "status": "FAIL",
+      "technical_parameters": {
+        "adas": {
+          "abs_response_ms": 64,
+          "adas_calibration_score": 98,
+          "ecu_fault_codes": 0,
+          "headlight_alignment_mrad": 8.28
+        },
+        "chassis": {
+          "brake_balance_pct": 61.6,
+          "brake_pressure_bar": 105,
+          "steering_play_deg": 3.3,
+          "suspension_drop_mm": 4.57
+        },
+        "electrical": {
+          "alternator_output_v": 14.18,
+          "battery_soh_pct": 90,
+          "battery_voltage_v": 12.54,
+          "can_bus_error_count": 0
+        },
+        "powertrain": {
+          "engine_compression_bar": 12.4,
+          "exhaust_co_ppm": 457,
+          "idle_rpm": 779,
+          "throttle_response_ms": 114
+        }
+      },
+      "technician": "Technician 02",
+      "vin": "RIQLEP000GRN001AA"
+    },
+    "status": {
+      "inspection_date": "2026-02-21",
+      "model": "Lepus",
+      "serial_number": "GRN001AA",
+      "status": "FAIL",
+      "technician": "Technician 02"
+    }
+  },
+  "LAE448LW": {
+    "breakdown": {
+      "areas": [
+        {
+          "anomalies": [],
+          "area": "powertrain",
+          "status": "GREEN"
+        },
+        {
+          "anomalies": [
+            "can_bus_error_count=3 [RED]"
+          ],
+          "area": "electrical",
+          "status": "RED"
+        },
+        {
+          "anomalies": [],
+          "area": "chassis",
+          "status": "GREEN"
+        },
+        {
+          "anomalies": [],
+          "area": "adas",
+          "status": "GREEN"
+        }
+      ],
+      "model": "Capreolus",
+      "overall_status": "RED",
+      "serial_number": "LAE448LW"
+    },
+    "details": {
+      "diagnostic_notes": "Repeated CAN bus errors.",
+      "inspection_date": "2026-02-15",
+      "intervention_history": [],
+      "model": "Capreolus",
+      "serial_number": "LAE448LW",
+      "status": "FAIL",
+      "technical_parameters": {
+        "adas": {
+          "abs_response_ms": 56,
+          "adas_calibration_score": 96,
+          "ecu_fault_codes": 0,
+          "headlight_alignment_mrad": 5.35
+        },
+        "chassis": {
+          "brake_balance_pct": 61.7,
+          "brake_pressure_bar": 117,
+          "steering_play_deg": 3.59,
+          "suspension_drop_mm": 6.4
+        },
+        "electrical": {
+          "alternator_output_v": 14.22,
+          "battery_soh_pct": 91,
+          "battery_voltage_v": 12.62,
+          "can_bus_error_count": 3
+        },
+        "powertrain": {
+          "engine_compression_bar": 12.81,
+          "exhaust_co_ppm": 328,
+          "idle_rpm": 799,
+          "throttle_response_ms": 111
+        }
+      },
+      "technician": "Technician 05",
+      "vin": "RIQCAP000LAE448LW"
+    },
+    "status": {
+      "inspection_date": "2026-02-15",
+      "model": "Capreolus",
+      "serial_number": "LAE448LW",
+      "status": "FAIL",
+      "technician": "Technician 05"
+    }
+  },
+  "YLW002BB": {
+    "breakdown": {
+      "areas": [
+        {
+          "anomalies": [],
+          "area": "powertrain",
+          "status": "GREEN"
+        },
+        {
+          "anomalies": [],
+          "area": "electrical",
+          "status": "GREEN"
+        },
+        {
+          "anomalies": [
+            "brake_pressure_bar=92 [YELLOW]",
+            "brake_balance_pct=57.0 [YELLOW]"
+          ],
+          "area": "chassis",
+          "status": "YELLOW"
+        },
+        {
+          "anomalies": [],
+          "area": "adas",
+          "status": "GREEN"
+        }
+      ],
+      "model": "Sciurus",
+      "overall_status": "YELLOW",
+      "serial_number": "YLW002BB"
+    },
+    "details": {
+      "diagnostic_notes": "Brake pressure and balance YELLOW, everything else nominal.",
+      "inspection_date": "2026-02-21",
+      "intervention_history": [],
+      "model": "Sciurus",
+      "serial_number": "YLW002BB",
+      "status": "FAIL",
+      "technical_parameters": {
+        "adas": {
+          "abs_response_ms": 62,
+          "adas_calibration_score": 98,
+          "ecu_fault_codes": 0,
+          "headlight_alignment_mrad": 5.37
+        },
+        "chassis": {
+          "brake_balance_pct": 57.0,
+          "brake_pressure_bar": 92,
+          "steering_play_deg": 4.12,
+          "suspension_drop_mm": 1.68
+        },
+        "electrical": {
+          "alternator_output_v": 13.94,
+          "battery_soh_pct": 96,
+          "battery_voltage_v": 12.54,
+          "can_bus_error_count": 0
+        },
+        "powertrain": {
+          "engine_compression_bar": 12.99,
+          "exhaust_co_ppm": 428,
+          "idle_rpm": 769,
+          "throttle_response_ms": 101
+        }
+      },
+      "technician": "Technician 04",
+      "vin": "RIQSCI000YLW002BB"
+    },
+    "status": {
+      "inspection_date": "2026-02-21",
+      "model": "Sciurus",
+      "serial_number": "YLW002BB",
+      "status": "FAIL",
+      "technician": "Technician 04"
+    }
+  }
+}

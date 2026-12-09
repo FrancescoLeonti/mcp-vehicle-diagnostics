@@ -1,0 +1,48 @@
+{
+  "vin": "RIQSCI000CRF228KV",
+  "model": "Sciurus",
+  "serial_number": "CRF228KV",
+  "status": "PASS",
+  "inspection_date": "2025-08-05",
+  "pass_date": "2025-08-12",
+  "technician": "Technician 05",
+  "technical_parameters": {
+    "powertrain": {
+      "engine_compression_bar": 12.46,
+      "idle_rpm": 767,
+      "throttle_response_ms": 122,
+      "exhaust_co_ppm": 332
+    },
+    "electrical": {
+      "battery_voltage_v": 12.56,
+      "battery_soh_pct": 90,
+      "alternator_output_v": 14.02,
+      "can_bus_error_count": 0
+    },
+    "chassis": {
+      "brake_pressure_bar": 120,
+      "brake_balance_pct": 64.1,
+      "steering_play_deg": 2.98,
+      "suspension_drop_mm": 2.49
+    },
+    "adas": {
+      "headlight_alignment_mrad": 3.66,
+      "abs_response_ms": 55,
+      "ecu_fault_codes": 0,
+      "adas_calibration_score": 96
+    }
+  },
+  "diagnostic_notes": "All parameters within nominal range. Vehicle approved.",
+  "intervention_history": [
+    {
+      "date": "2025-08-12",
+      "primary_area": "powertrain",
+      "actions_taken": [
+        "Adjust valves",
+        "Repeat compression test"
+      ],
+      "outcome": "PASS",
+      "technician_notes": "Low compression and unstable idle."
+    }
+  ]
+}

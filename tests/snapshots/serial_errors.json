@@ -1,0 +1,58 @@
+{
+  "check_conformity": {
+    "malformed": {
+      "error": "Invalid serial 'bad1'. Expected format: 3 letters + 3 digits + 2 letters (e.g. FKZ125HZ)."
+    },
+    "unknown": {
+      "error": "Vehicle 'ZZZ999ZZ' not found in Diagnostic or Manufactured folders."
+    }
+  },
+  "compare_vehicles": {
+    "malformed": {
+      "error": "Invalid serial 'bad1'. Expected format: 3 letters + 3 digits + 2 letters (e.g. FKZ125HZ)."
+    },
+    "unknown_b": {
+      "error": "Vehicle 'ZZZ999ZZ' not found in Diagnostic or Manufactured folders."
+    }
+  },
+  "find_similar_cases": {
+    "malformed": {
+      "error": "Invalid serial 'bad1'. Expected format: 3 letters + 3 digits + 2 letters (e.g. FKZ125HZ)."
+    },
+    "unknown": {
+      "error": "Vehicle 'ZZZ999ZZ' not found in Diagnostic or Manufactured folders."
+    }
+  },
+  "generate_repair_report": {
+    "malformed": {
+      "error": "Invalid serial 'bad1'. Expected format: 3 letters + 3 digits + 2 letters (e.g. FKZ125HZ)."
+    },
+    "unknown": {
+      "error": "Vehicle 'ZZZ999ZZ' not found in Diagnostic or Manufactured folders."
+    }
+  },
+  "get_area_breakdown": {
+    "malformed": {
+      "error": "Invalid serial 'bad1'. Expected format: 3 letters + 3 digits + 2 letters (e.g. FKZ125HZ)."
+    },
+    "unknown": {
+      "error": "Vehicle 'ZZZ999ZZ' not found in Diagnostic or Manufactured folders."
+    }
+  },
+  "get_diagnostic_details": {
+    "malformed": {
+      "error": "Invalid serial 'bad1'. Expected format: 3 letters + 3 digits + 2 letters (e.g. FKZ125HZ)."
+    },
+    "unknown": {
+      "error": "Vehicle 'ZZZ999ZZ' not found in Diagnostic or Manufactured folders."
+    }
+  },
+  "get_vehicle_status": {
+    "malformed": {
+      "error": "Invalid serial 'bad1'. Expected format: 3 letters + 3 digits + 2 letters (e.g. FKZ125HZ)."
+    },
+    "unknown": {
+      "error": "Vehicle 'ZZZ999ZZ' not found in Diagnostic or Manufactured folders."
+    }
+  }
+}

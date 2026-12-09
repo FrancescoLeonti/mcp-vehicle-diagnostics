@@ -1,0 +1,47 @@
+{
+  "vin": "RIQLUT000WAW498NS",
+  "model": "Lutra",
+  "serial_number": "WAW498NS",
+  "status": "PASS",
+  "inspection_date": "2025-05-19",
+  "pass_date": "2025-05-26",
+  "technician": "Technician 04",
+  "technical_parameters": {
+    "powertrain": {
+      "engine_compression_bar": 12.58,
+      "idle_rpm": 791,
+      "throttle_response_ms": 136,
+      "exhaust_co_ppm": 338
+    },
+    "electrical": {
+      "battery_voltage_v": 12.52,
+      "battery_soh_pct": 93,
+      "alternator_output_v": 13.88,
+      "can_bus_error_count": 0
+    },
+    "chassis": {
+      "brake_pressure_bar": 109,
+      "brake_balance_pct": 61.2,
+      "steering_play_deg": 1.98,
+      "suspension_drop_mm": 4.67
+    },
+    "adas": {
+      "headlight_alignment_mrad": 6.99,
+      "abs_response_ms": 51,
+      "ecu_fault_codes": 0,
+      "adas_calibration_score": 97
+    }
+  },
+  "diagnostic_notes": "All parameters within nominal range. Vehicle approved.",
+  "intervention_history": [
+    {
+      "date": "2025-05-26",
+      "primary_area": "adas",
+      "actions_taken": [
+        "Realign headlights"
+      ],
+      "outcome": "PASS",
+      "technician_notes": "Headlights out of alignment."
+    }
+  ]
+}

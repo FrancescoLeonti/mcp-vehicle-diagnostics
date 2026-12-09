@@ -1,0 +1,47 @@
+{
+  "vin": "RIQLUT000LNW992RD",
+  "model": "Lutra",
+  "serial_number": "LNW992RD",
+  "status": "PASS",
+  "inspection_date": "2026-01-20",
+  "pass_date": "2026-01-25",
+  "technician": "Technician 03",
+  "technical_parameters": {
+    "powertrain": {
+      "engine_compression_bar": 13.67,
+      "idle_rpm": 835,
+      "throttle_response_ms": 137,
+      "exhaust_co_ppm": 300
+    },
+    "electrical": {
+      "battery_voltage_v": 12.73,
+      "battery_soh_pct": 97,
+      "alternator_output_v": 14.15,
+      "can_bus_error_count": 0
+    },
+    "chassis": {
+      "brake_pressure_bar": 116,
+      "brake_balance_pct": 63.2,
+      "steering_play_deg": 4.05,
+      "suspension_drop_mm": 5.12
+    },
+    "adas": {
+      "headlight_alignment_mrad": 6.24,
+      "abs_response_ms": 64,
+      "ecu_fault_codes": 0,
+      "adas_calibration_score": 97
+    }
+  },
+  "diagnostic_notes": "All parameters within nominal range. Vehicle approved.",
+  "intervention_history": [
+    {
+      "date": "2026-01-25",
+      "primary_area": "powertrain",
+      "actions_taken": [
+        "Clean EGR valve"
+      ],
+      "outcome": "PASS",
+      "technician_notes": "High idle speed and high CO."
+    }
+  ]
+}

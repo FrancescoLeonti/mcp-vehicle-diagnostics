@@ -1,0 +1,102 @@
+[
+  {
+    "inspection_date": "2026-02-11",
+    "model": "Lepus",
+    "red_areas": 1,
+    "red_parameters": 2,
+    "serial_number": "WDL553JM",
+    "worst_area": "electrical",
+    "yellow_areas": 0,
+    "yellow_parameters": 0
+  },
+  {
+    "inspection_date": "2026-02-12",
+    "model": "Sciurus",
+    "red_areas": 1,
+    "red_parameters": 1,
+    "serial_number": "YTE779WF",
+    "worst_area": "chassis",
+    "yellow_areas": 0,
+    "yellow_parameters": 1
+  },
+  {
+    "inspection_date": "2026-02-13",
+    "model": "Martes",
+    "red_areas": 1,
+    "red_parameters": 2,
+    "serial_number": "MUW438RM",
+    "worst_area": "powertrain",
+    "yellow_areas": 0,
+    "yellow_parameters": 0
+  },
+  {
+    "inspection_date": "2026-02-14",
+    "model": "Lutra",
+    "red_areas": 1,
+    "red_parameters": 2,
+    "serial_number": "ZCU758LW",
+    "worst_area": "adas",
+    "yellow_areas": 0,
+    "yellow_parameters": 0
+  },
+  {
+    "inspection_date": "2026-02-15",
+    "model": "Capreolus",
+    "red_areas": 1,
+    "red_parameters": 1,
+    "serial_number": "LAE448LW",
+    "worst_area": "electrical",
+    "yellow_areas": 0,
+    "yellow_parameters": 0
+  },
+  {
+    "inspection_date": "2026-02-16",
+    "model": "Lepus",
+    "red_areas": 1,
+    "red_parameters": 1,
+    "serial_number": "HHC159MR",
+    "worst_area": "chassis",
+    "yellow_areas": 0,
+    "yellow_parameters": 1
+  },
+  {
+    "inspection_date": "2026-02-17",
+    "model": "Sciurus",
+    "red_areas": 1,
+    "red_parameters": 2,
+    "serial_number": "VZU774YW",
+    "worst_area": "powertrain",
+    "yellow_areas": 0,
+    "yellow_parameters": 0
+  },
+  {
+    "inspection_date": "2026-02-18",
+    "model": "Martes",
+    "red_areas": 1,
+    "red_parameters": 1,
+    "serial_number": "CGG481BS",
+    "worst_area": "adas",
+    "yellow_areas": 0,
+    "yellow_parameters": 0
+  },
+  {
+    "inspection_date": "2026-02-21",
+    "model": "Lepus",
+    "red_areas": 0,
+    "red_parameters": 0,
+    "serial_number": "GRN001AA",
+    "worst_area": null,
+    "yellow_areas": 0,
+    "yellow_parameters": 0
+  },
+  {
+    "inspection_date": "2026-02-21",
+    "model": "Sciurus",
+    "red_areas": 0,
+    "red_parameters": 0,
+    "serial_number": "YLW002BB",
+    "worst_area": "chassis",
+    "yellow_areas": 1,
+    "yellow_parameters": 2
+  }
+]

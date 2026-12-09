@@ -1,0 +1,47 @@
+{
+  "vin": "RIQMAR000YPX450HY",
+  "model": "Martes",
+  "serial_number": "YPX450HY",
+  "status": "PASS",
+  "inspection_date": "2026-01-15",
+  "pass_date": "2026-01-18",
+  "technician": "Technician 01",
+  "technical_parameters": {
+    "powertrain": {
+      "engine_compression_bar": 13.35,
+      "idle_rpm": 765,
+      "throttle_response_ms": 137,
+      "exhaust_co_ppm": 449
+    },
+    "electrical": {
+      "battery_voltage_v": 12.67,
+      "battery_soh_pct": 89,
+      "alternator_output_v": 13.87,
+      "can_bus_error_count": 0
+    },
+    "chassis": {
+      "brake_pressure_bar": 119,
+      "brake_balance_pct": 62.3,
+      "steering_play_deg": 2.15,
+      "suspension_drop_mm": 3.89
+    },
+    "adas": {
+      "headlight_alignment_mrad": 1.47,
+      "abs_response_ms": 72,
+      "ecu_fault_codes": 0,
+      "adas_calibration_score": 99
+    }
+  },
+  "diagnostic_notes": "All parameters within nominal range. Vehicle approved.",
+  "intervention_history": [
+    {
+      "date": "2026-01-18",
+      "primary_area": "chassis",
+      "actions_taken": [
+        "Replace steering rack"
+      ],
+      "outcome": "PASS",
+      "technician_notes": "Excessive steering play."
+    }
+  ]
+}

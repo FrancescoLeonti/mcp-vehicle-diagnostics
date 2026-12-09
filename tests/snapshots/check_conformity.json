@@ -1,0 +1,87 @@
+{
+  "AAE932ZJ": {
+    "advice": "Every parameter is GREEN with at least 95% probability.",
+    "confidence_level": 0.95,
+    "confirmed_green": 16,
+    "needs_attention": [],
+    "serial_number": "AAE932ZJ"
+  },
+  "GRN001AA": {
+    "advice": "Every parameter is GREEN with at least 95% probability.",
+    "confidence_level": 0.95,
+    "confirmed_green": 16,
+    "needs_attention": [],
+    "serial_number": "GRN001AA"
+  },
+  "LAE448LW": {
+    "advice": "Measure again: adas_calibration_score. Record each new reading with record_repeat_reading, up to 3 readings in all. Blocks the promotion: can_bus_error_count.",
+    "confidence_level": 0.95,
+    "confirmed_green": 14,
+    "needs_attention": [
+      {
+        "area": "electrical",
+        "parameter": "can_bus_error_count",
+        "probability_green": 0.0,
+        "probability_red": 1.0,
+        "probability_yellow": 0.0,
+        "promotion": "block",
+        "readings": 1,
+        "traffic_light": "RED",
+        "uncertainty": 0.0,
+        "value": 3.0,
+        "verdict": "RED"
+      },
+      {
+        "area": "adas",
+        "parameter": "adas_calibration_score",
+        "probability_green": 0.9452,
+        "probability_red": 0.0,
+        "probability_yellow": 0.0548,
+        "promotion": "measure",
+        "readings": 1,
+        "traffic_light": "GREEN",
+        "uncertainty": 0.625,
+        "value": 96.0,
+        "verdict": "UNCERTAIN"
+      }
+    ],
+    "serial_number": "LAE448LW"
+  },
+  "YLW002BB": {
+    "advice": "The person decides: brake_pressure_bar, brake_balance_pct. The operator or the department head confirms at the promotion.",
+    "confidence_level": 0.95,
+    "confirmed_green": 14,
+    "needs_attention": [
+      {
+        "area": "chassis",
+        "parameter": "brake_pressure_bar",
+        "probability_green": 0.0,
+        "probability_red": 0.0,
+        "probability_yellow": 1.0,
+        "promotion": "person",
+        "readings": 1,
+        "traffic_light": "YELLOW",
+        "uncertainty": 0.9375,
+        "value": 92.0,
+        "verdict": "YELLOW"
+      },
+      {
+        "area": "chassis",
+        "parameter": "brake_balance_pct",
+        "probability_green": 0.0,
+        "probability_red": 0.0,
+        "probability_yellow": 1.0,
+        "promotion": "person",
+        "readings": 1,
+        "traffic_light": "YELLOW",
+        "uncertainty": 0.3125,
+        "value": 57.0,
+        "verdict": "YELLOW"
+      }
+    ],
+    "serial_number": "YLW002BB"
+  },
+  "unknown": {
+    "error": "Vehicle 'ZZZ999ZZ' not found in Diagnostic or Manufactured folders."
+  }
+}

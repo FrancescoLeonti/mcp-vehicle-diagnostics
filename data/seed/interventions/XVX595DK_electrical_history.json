@@ -1,0 +1,38 @@
+{
+  "serial_number": "XVX595DK",
+  "model": "Sciurus",
+  "resolved_date": "2025-04-21",
+  "technician": "Technician 04",
+  "primary_area": "electrical",
+  "root_cause": "weak_battery",
+  "actions_taken": [
+    "Replace battery"
+  ],
+  "outcome": "PASS",
+  "technical_parameters_at_failure": {
+    "powertrain": {
+      "engine_compression_bar": 12.73,
+      "idle_rpm": 833,
+      "throttle_response_ms": 123,
+      "exhaust_co_ppm": 338
+    },
+    "electrical": {
+      "battery_voltage_v": 11.64,
+      "battery_soh_pct": 54,
+      "alternator_output_v": 14.29,
+      "can_bus_error_count": 0
+    },
+    "chassis": {
+      "brake_pressure_bar": 107,
+      "brake_balance_pct": 60.8,
+      "steering_play_deg": 3.97,
+      "suspension_drop_mm": 2.67
+    },
+    "adas": {
+      "headlight_alignment_mrad": 2.36,
+      "abs_response_ms": 49,
+      "ecu_fault_codes": 0,
+      "adas_calibration_score": 98
+    }
+  }
+}

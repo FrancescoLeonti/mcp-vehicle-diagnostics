@@ -1,0 +1,39 @@
+{
+  "serial_number": "JMJ383CW",
+  "model": "Sciurus",
+  "resolved_date": "2025-05-30",
+  "technician": "Technician 05",
+  "primary_area": "chassis",
+  "root_cause": "brake_fluid_leak",
+  "actions_taken": [
+    "Replace brake hose",
+    "Bleed brake circuit"
+  ],
+  "outcome": "PASS",
+  "technical_parameters_at_failure": {
+    "powertrain": {
+      "engine_compression_bar": 13.04,
+      "idle_rpm": 790,
+      "throttle_response_ms": 120,
+      "exhaust_co_ppm": 337
+    },
+    "electrical": {
+      "battery_voltage_v": 12.49,
+      "battery_soh_pct": 88,
+      "alternator_output_v": 13.96,
+      "can_bus_error_count": 0
+    },
+    "chassis": {
+      "brake_pressure_bar": 65,
+      "brake_balance_pct": 57.9,
+      "steering_play_deg": 2.59,
+      "suspension_drop_mm": 3.79
+    },
+    "adas": {
+      "headlight_alignment_mrad": 5.24,
+      "abs_response_ms": 68,
+      "ecu_fault_codes": 0,
+      "adas_calibration_score": 98
+    }
+  }
+}

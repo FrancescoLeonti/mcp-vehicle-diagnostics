@@ -1,0 +1,39 @@
+{
+  "serial_number": "AUY013US",
+  "model": "Martes",
+  "resolved_date": "2025-03-15",
+  "technician": "Technician 01",
+  "primary_area": "adas",
+  "root_cause": "abs_sensor_failure",
+  "actions_taken": [
+    "Replace ABS sensor",
+    "Clear ECU fault codes"
+  ],
+  "outcome": "PASS",
+  "technical_parameters_at_failure": {
+    "powertrain": {
+      "engine_compression_bar": 13.68,
+      "idle_rpm": 820,
+      "throttle_response_ms": 96,
+      "exhaust_co_ppm": 466
+    },
+    "electrical": {
+      "battery_voltage_v": 12.54,
+      "battery_soh_pct": 96,
+      "alternator_output_v": 14.02,
+      "can_bus_error_count": 0
+    },
+    "chassis": {
+      "brake_pressure_bar": 110,
+      "brake_balance_pct": 61.6,
+      "steering_play_deg": 2.12,
+      "suspension_drop_mm": 2.83
+    },
+    "adas": {
+      "headlight_alignment_mrad": 6.85,
+      "abs_response_ms": 115,
+      "ecu_fault_codes": 4,
+      "adas_calibration_score": 97
+    }
+  }
+}
