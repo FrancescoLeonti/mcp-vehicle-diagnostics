@@ -9,7 +9,7 @@ functions it can call, named *tools*.
 > **Invented data, no affiliation.** The brand Ferus, its models, vehicles, people and dealers
 > do not exist. The project is not connected to any real manufacturer.
 
-**Status:** work in progress, version 0.1.0. See [Limitations](#limitations).
+**Status:** version 0.1.0, a demonstration project on simulated data. See [Limitations](#limitations).
 
 ## What it does
 
@@ -23,7 +23,33 @@ functions it can call, named *tools*.
    client. A healthy vehicle is never blocked by a doubt.
 5. A vehicle that passed can be sold, once.
 
-It offers 22 tools, 5 resources, 1 resource template and 3 prompts: see [docs/tools.md](docs/tools.md).
+## Example
+
+> **You:** What is wrong with vehicle WDL553JM, and what fixed similar cases?
+
+The assistant calls `get_area_breakdown` and `find_similar_cases`. The server returns (shortened):
+
+```text
+electrical                  RED    battery_voltage_v=11.77, battery_soh_pct=51
+powertrain, chassis, adas   GREEN
+
+XVX595DK   similarity 0.99   Replace battery
+BEG620VW   similarity 0.98   Replace battery
+```
+
+## Tools and resources
+
+The server offers 22 tools, 5 resources, 1 resource template and 3 prompts.
+
+| Group | What it offers | Examples |
+|---|---|---|
+| Diagnostics | Read values and traffic lights, check the measurement uncertainty, find similar past cases, compare vehicles | `get_area_breakdown`, `check_conformity`, `find_similar_cases` |
+| Repairs | Record repairs and new measurements, move a vehicle from FAIL to PASS, write reports and notes | `log_intervention`, `update_diagnostic_parameters`, `confirm_repair_and_promote` |
+| Sales and statistics | Sell a vehicle; show revenue, customers, pass rate and common failures | `register_sale`, `sales_summary`, `fleet_stats` |
+| Resources | Read-only data: thresholds, nominal values, vehicle lists, notes | `diagnostics://config/thresholds` |
+| Prompts | Ready-made requests: full diagnosis, fleet report, comparison of two vehicles | `complete_diagnosis` |
+
+Every tool, with its arguments: [docs/tools.md](docs/tools.md).
 
 ## How it works
 
@@ -39,6 +65,15 @@ It offers 22 tools, 5 resources, 1 resource template and 3 prompts: see [docs/to
 - A repair report can also be drafted by the client's own model (MCP sampling).
 
 <br clear="all">
+
+## Design choices
+
+- **The person confirms, not the model.** Confirmation was first a tool argument, which the model
+  could set by itself. Now it is a form the client shows to the person.
+- **Similarity looks at how far a value is outside its GREEN band.** With the first method nearly
+  every pair of cases scored above 0.85, so the score separated nothing.
+- **A doubtful GREEN value is measured again.** One reading can be GREEN only by measurement error.
+  The person decides only if the doubt remains.
 
 ## Results
 
@@ -69,6 +104,12 @@ The server accepts connections from this computer only, and it is meant to be us
 [Limitations](#limitations).
 
 To connect a client, use the address `http://localhost:8001/mcp` ([.mcp.json](.mcp.json) is an example).
+With Claude Code:
+
+```bash
+claude mcp add --transport http ferus-diagnostics http://localhost:8001/mcp
+```
+
 Then follow the [walkthrough](docs/walkthrough.md).
 
 ## Data

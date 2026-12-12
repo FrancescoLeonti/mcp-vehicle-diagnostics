@@ -1,8 +1,8 @@
 """The documentation names only what the server offers, with the real arguments.
 
 docs/tools.md lists every tool and prompt as ``name(arg, optional_arg?)`` and
-every resource by its address; the README gives the totals; the walkthrough
-names tools in its second column. If the code and these files drift apart,
+every resource by its address; the README gives the totals and names some of
+them as examples; the walkthrough names tools in its second column. If the code and these files drift apart,
 these tests fail.
 """
 
@@ -22,6 +22,7 @@ WALKTHROUGH = (ROOT / "docs" / "walkthrough.md").read_text(encoding="utf-8")
 
 SIGNATURE = re.compile(r"`(\w+)\(([^)]*)\)`")
 ADDRESS = re.compile(r"^\| `(diagnostics://[^`]*)` \|", re.MULTILINE)
+README_ITEM = re.compile(r"`([a-z_]+(?:://[^`]*)?)`")
 WALKTHROUGH_TOOL = re.compile(r"^\|[^|]*\| `(\w+)`", re.MULTILINE)
 TOTALS = re.compile(
     r"(\d+) tools?, (\d+) resources?, (\d+) resource templates?,? and (\d+) prompts?"
@@ -80,6 +81,18 @@ async def test_readme_totals(client):
         len(await client.list_prompts()),
     )
     assert tuple(int(n) for n in match.groups()) == actual
+
+
+async def test_readme_names_real_items(client):
+    section = README.split("\n## Example\n", 1)[1].split("\n## How it works\n", 1)[0]
+    cited = set(README_ITEM.findall(section))
+    actual = (
+        {t.name for t in await client.list_tools()}
+        | {p.name for p in await client.list_prompts()}
+        | {str(r.uri) for r in await client.list_resources()}
+    )
+    assert cited
+    assert cited <= actual
 
 
 async def test_walkthrough_names_real_tools(client):
