@@ -31,7 +31,7 @@ annotations, so it can be careful only with the changes.
 | `record_repeat_reading(serial_number, parameter, value)` | adds | After the person confirms it in a form, saves one more reading of a GREEN value that is uncertain, up to 3 in all; the verdict is taken on their mean. The value must be inside the measurement range |
 | `confirm_repair_and_promote(serial_number, performed_action?)` | replaces | Moves a vehicle from FAIL to PASS and saves its open cases as resolved. Refused on RED; pauses on a GREEN reading that is not GREEN with 95% probability, to measure it again; on YELLOW, or still uncertain after 3 readings, the client shows the person a confirmation form |
 | `generate_repair_report(serial_number, use_sampling?)` | reads | Writes a formal report from a fixed template. With `use_sampling`, the client's language model rewrites it (MCP sampling); if the client cannot, the template report comes back with a note |
-| `log_technical_note(title, content, serial_number?)` | replaces | Saves a note. The title is also the file name: 1–100 letters A-Z or a-z, digits, `-` and `_` |
+| `log_technical_note(title, content, serial_number?)` | adds | Saves a note; a title already used is refused, whatever the case. The title is also the file name: 1–100 letters A-Z or a-z, digits, `-` and `_` |
 
 ## Sales and statistics
 

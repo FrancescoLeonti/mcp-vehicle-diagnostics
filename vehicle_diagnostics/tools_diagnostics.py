@@ -5,7 +5,6 @@ from __future__ import annotations
 import copy
 import json
 import logging
-import shutil
 from datetime import datetime
 from pathlib import Path
 from typing import Annotated, Literal
@@ -48,7 +47,13 @@ from vehicle_diagnostics.models import (
     VehicleComparison,
     VehicleStatusSummary,
 )
-from vehicle_diagnostics.storage import _file_io_lock, _find_vehicle, _load_history
+from vehicle_diagnostics.storage import (
+    _file_io_lock,
+    _find_vehicle,
+    _load_history,
+    move_to_manufactured,
+    save_json,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -629,9 +634,7 @@ def register(mcp: FastMCP) -> None:
                 a for a in actions_taken if a not in case["actions_taken"]
             ]
 
-            (folder / "diagnostic_report.json").write_text(
-                json.dumps(data, indent=2), encoding="utf-8"
-            )
+            save_json(folder / "diagnostic_report.json", data)
 
         await ctx.info(
             f"Intervention: {serial_number} | {primary_area} [{area_st.status}] | {outcome}"
@@ -814,7 +817,6 @@ def register(mcp: FastMCP) -> None:
 
         # CASE 4 — all GREEN with confidence (or confirmed by the person): promote
         today = datetime.now().date().isoformat()
-        target = storage.PROD_DIR / source.name
 
         async with _file_io_lock:
             # Interventions logged by another session meanwhile become resolved
@@ -853,35 +855,20 @@ def register(mcp: FastMCP) -> None:
             }
 
             for area, resolved in resolved_cases.items():
-                (storage.HIST_DIR / f"{serial_number}_{area}_history.json").write_text(
-                    json.dumps(resolved, indent=2), encoding="utf-8"
+                save_json(
+                    storage.HIST_DIR / f"{serial_number}_{area}_history.json", resolved
                 )
-            target.mkdir(exist_ok=True)
-            (target / "diagnostic_report.json").write_text(
-                json.dumps(data, indent=2), encoding="utf-8"
-            )
-            (target / "sales_record.json").write_text(
-                json.dumps(
-                    {
-                        "serial_number": serial_number,
-                        "sold": False,
-                        "sale_date": None,
-                        "customer_name": None,
-                        "customer_id": None,
-                        "sale_price_eur": None,
-                        "dealer": None,
-                        "warranty_years": None,
-                    },
-                    indent=2,
-                ),
-                encoding="utf-8",
-            )
-
-            (source / "diagnostic_report.json").unlink()
-            try:
-                source.rmdir()
-            except OSError:
-                shutil.rmtree(source)
+            not_sold = {
+                "serial_number": serial_number,
+                "sold": False,
+                "sale_date": None,
+                "customer_name": None,
+                "customer_id": None,
+                "sale_price_eur": None,
+                "dealer": None,
+                "warranty_years": None,
+            }
+            move_to_manufactured(source, data, not_sold)
 
         all_green = not yellow_areas and not to_person
         await ctx.info(
@@ -1056,7 +1043,7 @@ def register(mcp: FastMCP) -> None:
         )
         return report
 
-    @mcp.tool(annotations=REPLACES)
+    @mcp.tool(annotations=ADDS)
     @_handle_domain_errors
     async def log_technical_note(
         title: str,
@@ -1067,6 +1054,7 @@ def register(mcp: FastMCP) -> None:
         """
         Save a persistent technical note to a JSON file.
         Accessible via the resource diagnostics://notes/{title}.
+        A title already used is refused: an existing note is never replaced.
 
         Args:
             title: Note title, also its file name: 1 to 100 letters A-Z or a-z,
@@ -1079,19 +1067,20 @@ def register(mcp: FastMCP) -> None:
         note_file = storage.NOTES_DIR / f"{title}.json"
 
         async with _file_io_lock:
-            note_file.write_text(
-                json.dumps(
-                    {
-                        "title": title,
-                        "content": content,
-                        "serial_number": serial_number,
-                        "created_at": datetime.now().isoformat(),
-                    },
-                    indent=2,
-                    ensure_ascii=False,
-                ),
-                encoding="utf-8",
-            )
+            # Without regard to case: on Windows "Note" and "note" are the same file.
+            titles = {f.stem.lower(): f.stem for f in storage.NOTES_DIR.glob("*.json")}
+            if title.lower() in titles:
+                raise DiagnosticsError(
+                    f"A note titled '{titles[title.lower()]}' already exists and was "
+                    "not changed. Nothing was saved: choose another title."
+                )
+            note = {
+                "title": title,
+                "content": content,
+                "serial_number": serial_number,
+                "created_at": datetime.now().isoformat(),
+            }
+            save_json(note_file, note, ensure_ascii=False)
 
         await ctx.info(f"Note saved: '{title}'")
         await ctx.session.send_resource_updated("diagnostics://notes/")
@@ -1249,9 +1238,7 @@ def register(mcp: FastMCP) -> None:
                     "technician_notes": f"New measured values: {new_values}",
                 }
             )
-            (folder / "diagnostic_report.json").write_text(
-                json.dumps(data, indent=2), encoding="utf-8"
-            )
+            save_json(folder / "diagnostic_report.json", data)
 
         bd = _compute_breakdown(
             serial_number, data["technical_parameters"], data["model"]
@@ -1355,9 +1342,7 @@ def register(mcp: FastMCP) -> None:
         async with _file_io_lock:
             data = _reread_unchanged(folder, data, serial_number)
             data.setdefault("repeat_readings", {})[parameter] = [*repeats, value]
-            (folder / "diagnostic_report.json").write_text(
-                json.dumps(data, indent=2), encoding="utf-8"
-            )
+            save_json(folder / "diagnostic_report.json", data)
 
         result = _parameter_conformity(
             area, parameter, tp[area][parameter], [*repeats, value]

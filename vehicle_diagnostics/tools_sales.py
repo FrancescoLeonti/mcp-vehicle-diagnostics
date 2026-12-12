@@ -23,7 +23,7 @@ from vehicle_diagnostics.models import (
     TopCustomer,
     UnsoldVehicle,
 )
-from vehicle_diagnostics.storage import _file_io_lock, _find_vehicle
+from vehicle_diagnostics.storage import _file_io_lock, _find_vehicle, save_json
 
 # Checked when a tool is called, before it runs; the limits reach the model
 # through the tool's input schema. Text in place of a number is refused.
@@ -215,7 +215,7 @@ def register(mcp: FastMCP) -> None:
                 "dealer": dealer,
                 "warranty_years": warranty_years,
             }
-            sales_path.write_text(json.dumps(record, indent=2), encoding="utf-8")
+            save_json(sales_path, record)
 
         await ctx.info(
             f"Sale registered: {serial_number} → {customer_name} "

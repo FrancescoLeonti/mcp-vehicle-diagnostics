@@ -9,6 +9,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import os
 import shutil
 from pathlib import Path
 
@@ -48,6 +49,26 @@ def ensure_work_data() -> None:
         partial.rename(WORK_DIR)
     for d in (DIAG_DIR, PROD_DIR, HIST_DIR, NOTES_DIR):
         d.mkdir(exist_ok=True)
+    _clean_up_interrupted_saves()
+
+
+def _clean_up_interrupted_saves() -> None:
+    """Put the working copy in order if the server stopped in the middle of a save.
+
+    A ``.partial`` file or folder never took its place: what it was replacing is
+    still complete. A vehicle found in both folders had already passed: only
+    removing the old copy was missing.
+    """
+    for partial in [*WORK_DIR.rglob("*.partial")]:
+        logger.warning("Removing an interrupted save: %s", partial.name)
+        if partial.is_dir():
+            shutil.rmtree(partial)
+        else:
+            partial.unlink(missing_ok=True)
+    for old in [*DIAG_DIR.iterdir()]:
+        if (PROD_DIR / old.name / "diagnostic_report.json").exists():
+            logger.warning("Completing an interrupted promotion: %s", old.name)
+            shutil.rmtree(old)
 
 
 def reset_work_data() -> None:
@@ -65,6 +86,44 @@ _file_io_lock = asyncio.Lock()
 # All vehicle data is stored as JSON files inside named subdirectories.
 # Folder name convention: "{Model}_{SerialNumber}" (e.g. "Lepus_FKZ125HZ")
 # ---------------------------------------------------------------------------
+
+
+def save_json(path: Path, data: dict, *, ensure_ascii: bool = True) -> None:
+    """Write a data file whole or not at all.
+
+    The text goes to a ``.partial`` file next to it, which then takes its place
+    in one step. If the server stops halfway, the old file is still complete.
+    """
+    partial = path.with_name(path.name + ".partial")
+    with partial.open("w", encoding="utf-8") as f:
+        f.write(json.dumps(data, indent=2, ensure_ascii=ensure_ascii))
+        f.flush()
+        os.fsync(f.fileno())  # on the disk, not only in the system's memory
+    os.replace(partial, path)
+
+
+def move_to_manufactured(source: Path, report: dict, sales_record: dict) -> None:
+    """Move a vehicle that passed from the diagnostic to the manufactured folder.
+
+    The new folder is prepared aside and put in place in one step; only then the
+    old one is removed. See _clean_up_interrupted_saves for a stop in between.
+    """
+    ready = WORK_DIR / f"{source.name}.partial"
+    if ready.exists():
+        shutil.rmtree(ready)
+    ready.mkdir()
+    save_json(ready / "diagnostic_report.json", report)
+    save_json(ready / "sales_record.json", sales_record)
+    target = PROD_DIR / source.name
+    if target.exists():  # an earlier try could not remove the old folder
+        # Moved aside whole: half a folder here would look like a vehicle that passed.
+        aside = WORK_DIR / f"{source.name}.old.partial"
+        if aside.exists():
+            shutil.rmtree(aside)
+        target.rename(aside)
+        shutil.rmtree(aside)
+    ready.rename(target)
+    shutil.rmtree(source)
 
 
 def _find_vehicle(serial: str) -> tuple[Path, dict] | tuple[None, None]:

@@ -852,13 +852,13 @@
   },
   {
     "annotations": {
-      "destructiveHint": true,
+      "destructiveHint": false,
       "idempotentHint": null,
       "openWorldHint": false,
       "readOnlyHint": false,
       "title": null
     },
-    "description": "Save a persistent technical note to a JSON file.\nAccessible via the resource diagnostics://notes/{title}.",
+    "description": "Save a persistent technical note to a JSON file.\nAccessible via the resource diagnostics://notes/{title}.\nA title already used is refused: an existing note is never replaced.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
