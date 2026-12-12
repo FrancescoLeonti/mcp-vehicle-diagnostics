@@ -35,6 +35,7 @@ from vehicle_diagnostics.errors import (
     _handle_domain_errors,
     _validate_note_title,
 )
+from vehicle_diagnostics.labels import ADDS, READS, REPLACES
 from vehicle_diagnostics.models import (
     AreaBreakdown,
     ConformityCheck,
@@ -176,7 +177,7 @@ async def _ask_person(ctx: Context, message: str, form: type[BaseModel]) -> str 
 
 def register(mcp: FastMCP) -> None:
 
-    @mcp.tool()
+    @mcp.tool(annotations=READS)
     async def list_vehicles(
         category: Literal["diagnostic", "manufactured"] = "diagnostic",
         ctx: Context = None,
@@ -208,7 +209,7 @@ def register(mcp: FastMCP) -> None:
         await ctx.info(f"list_vehicles({category}): {len(result)} vehicles")
         return result
 
-    @mcp.tool()
+    @mcp.tool(annotations=READS)
     @_handle_domain_errors
     async def get_diagnostic_details(
         serial_number: str,
@@ -233,7 +234,7 @@ def register(mcp: FastMCP) -> None:
         await ctx.info(f"Details: {serial_number} ({data['model']}, {data['status']})")
         return data
 
-    @mcp.tool()
+    @mcp.tool(annotations=READS)
     @_handle_domain_errors
     async def get_area_breakdown(
         serial_number: str,
@@ -262,7 +263,7 @@ def register(mcp: FastMCP) -> None:
         await ctx.info(f"Breakdown {serial_number}: {bd.overall_status}")
         return bd
 
-    @mcp.tool()
+    @mcp.tool(annotations=READS)
     @_handle_domain_errors
     async def check_conformity(
         serial_number: str,
@@ -336,7 +337,7 @@ def register(mcp: FastMCP) -> None:
             advice=" ".join(parts),
         )
 
-    @mcp.tool()
+    @mcp.tool(annotations=READS)
     @_handle_domain_errors
     async def find_similar_cases(
         serial_number: str,
@@ -418,7 +419,7 @@ def register(mcp: FastMCP) -> None:
             for s, e in top
         ]
 
-    @mcp.tool()
+    @mcp.tool(annotations=READS)
     @_handle_domain_errors
     async def compare_vehicles(
         serial_a: str,
@@ -473,7 +474,7 @@ def register(mcp: FastMCP) -> None:
             serial_a=serial_a, serial_b=serial_b, differences=differences
         )
 
-    @mcp.tool()
+    @mcp.tool(annotations=READS)
     async def get_fleet_anomalies(ctx: Context = None) -> list[FleetAnomaly]:
         """
         List every vehicle in diagnostics (FAIL), most severe first: most RED
@@ -525,7 +526,7 @@ def register(mcp: FastMCP) -> None:
         await ctx.info(f"Fleet anomalies: {len(result)} vehicles")
         return result
 
-    @mcp.tool()
+    @mcp.tool(annotations=READS)
     @_handle_domain_errors
     async def get_vehicle_status(
         serial_number: str,
@@ -549,7 +550,7 @@ def register(mcp: FastMCP) -> None:
             technician=data["technician"],
         )
 
-    @mcp.tool()
+    @mcp.tool(annotations=ADDS)
     @_handle_domain_errors
     async def log_intervention(
         serial_number: str,
@@ -647,7 +648,7 @@ def register(mcp: FastMCP) -> None:
             message="Intervention registered successfully.",
         )
 
-    @mcp.tool()
+    @mcp.tool(annotations=REPLACES)
     @_handle_domain_errors
     async def confirm_repair_and_promote(
         serial_number: str,
@@ -897,7 +898,7 @@ def register(mcp: FastMCP) -> None:
             message="Vehicle successfully promoted to PASS.",
         )
 
-    @mcp.tool()
+    @mcp.tool(annotations=READS)
     @_handle_domain_errors
     async def generate_repair_report(
         serial_number: str,
@@ -1055,7 +1056,7 @@ def register(mcp: FastMCP) -> None:
         )
         return report
 
-    @mcp.tool()
+    @mcp.tool(annotations=REPLACES)
     @_handle_domain_errors
     async def log_technical_note(
         title: str,
@@ -1101,7 +1102,7 @@ def register(mcp: FastMCP) -> None:
             message="Technical note successfully saved and indexed.",
         )
 
-    @mcp.tool()
+    @mcp.tool(annotations=REPLACES)
     @_handle_domain_errors
     async def update_diagnostic_parameters(
         serial_number: str,
@@ -1263,7 +1264,7 @@ def register(mcp: FastMCP) -> None:
         await ctx.session.send_resource_updated("diagnostics://vehicles/diagnostic")
         return bd
 
-    @mcp.tool()
+    @mcp.tool(annotations=ADDS)
     @_handle_domain_errors
     async def record_repeat_reading(
         serial_number: str,

@@ -1,7 +1,7 @@
 """The documentation names only what the server offers, with the real arguments.
 
-docs/tools.md lists every tool and prompt as ``name(arg, optional_arg?)`` and
-every resource by its address; the README gives the totals and names some of
+docs/tools.md lists every tool and prompt as ``name(arg, optional_arg?)``, the
+effect of every tool and every resource by its address; the README gives the totals and names some of
 them as examples; the walkthrough names tools in its second column. If the code and these files drift apart,
 these tests fail.
 """
@@ -22,6 +22,7 @@ WALKTHROUGH = (ROOT / "docs" / "walkthrough.md").read_text(encoding="utf-8")
 
 SIGNATURE = re.compile(r"`(\w+)\(([^)]*)\)`")
 ADDRESS = re.compile(r"^\| `(diagnostics://[^`]*)` \|", re.MULTILINE)
+EFFECT = re.compile(r"^\| `(\w+)\([^)]*\)` \| (\w+) \|", re.MULTILINE)
 README_ITEM = re.compile(r"`([a-z_]+(?:://[^`]*)?)`")
 WALKTHROUGH_TOOL = re.compile(r"^\|[^|]*\| `(\w+)`", re.MULTILINE)
 TOTALS = re.compile(
@@ -54,6 +55,15 @@ async def test_tools_match_docs(client):
     }
     documented = _signatures(TOOLS_MD.split("\n## Resources\n", 1)[0])
     assert documented == actual
+
+
+async def test_effects_match_docs(client):
+    words = {(True, None): "reads", (False, False): "adds", (False, True): "replaces"}
+    actual = {
+        t.name: words[t.annotations.readOnlyHint, t.annotations.destructiveHint]
+        for t in await client.list_tools()
+    }
+    assert dict(EFFECT.findall(TOOLS_MD)) == actual
 
 
 async def test_prompts_match_docs(client):

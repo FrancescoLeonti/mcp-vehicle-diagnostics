@@ -10,6 +10,7 @@ This module builds the app and puts the pieces together:
   domain.py             thresholds, traffic light, similarity (pure logic)
   models.py             shapes of the tool answers
   errors.py             domain errors and serial number check
+  labels.py             what each tool does to the saved data
   auth.py               OAuth 2.0, consent page, registration middleware
   resources.py          MCP resources
   tools_diagnostics.py  MCP tools on single vehicles

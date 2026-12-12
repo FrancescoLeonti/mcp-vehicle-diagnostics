@@ -15,6 +15,7 @@ from vehicle_diagnostics.errors import (
     VehicleNotFoundError,
     _handle_domain_errors,
 )
+from vehicle_diagnostics.labels import READS, REPLACES
 from vehicle_diagnostics.models import (
     RevenueByModel,
     SaleRecord,
@@ -38,7 +39,7 @@ Days = Annotated[int, Field(strict=True, ge=0)]
 
 
 def register(mcp: FastMCP) -> None:
-    @mcp.tool()
+    @mcp.tool(annotations=READS)
     async def sales_summary(ctx: Context = None) -> SalesSummary:
         """
         Sales Summary: How many vehicles were sold, how many are
@@ -70,7 +71,7 @@ def register(mcp: FastMCP) -> None:
             avg_price_eur=avg,
         )
 
-    @mcp.tool()
+    @mcp.tool(annotations=READS)
     async def revenue_by_model(ctx: Context = None) -> list[RevenueByModel]:
         """
         Breakdown of revenue by vehicle model, sorted by descending revenue.
@@ -109,7 +110,7 @@ def register(mcp: FastMCP) -> None:
         await ctx.info(f"Revenue by model: {len(result)} models")
         return result
 
-    @mcp.tool()
+    @mcp.tool(annotations=READS)
     async def top_customers(
         top_k: TopK = 5,
         ctx: Context = None,
@@ -151,7 +152,7 @@ def register(mcp: FastMCP) -> None:
         await ctx.info(f"Top customers: {len(result)}")
         return result[:top_k]
 
-    @mcp.tool()
+    @mcp.tool(annotations=REPLACES)
     @_handle_domain_errors
     async def register_sale(
         serial_number: str,
@@ -224,7 +225,7 @@ def register(mcp: FastMCP) -> None:
 
         return SaleRecord(**record)
 
-    @mcp.tool()
+    @mcp.tool(annotations=READS)
     async def unsold_vehicles(
         days_threshold: Days = 30,
         ctx: Context = None,

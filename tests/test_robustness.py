@@ -4,6 +4,7 @@ Each argument of each of the 22 tools gets values of the wrong kind (text for
 numbers and the other way round, null, huge text, unknown options), while the
 other arguments stay valid. The answer must be a result or a clear error, never
 an unhandled Python exception, and an error must leave the data untouched.
+A tool labelled as read-only must leave it untouched even when it succeeds.
 """
 
 from __future__ import annotations
@@ -104,6 +105,24 @@ async def _declines(message, response_type, params, context):
 async def test_every_tool_is_covered(client):
     names = {t.name for t in await client.list_tools()}
     assert names == set(VALID)
+
+
+async def test_every_tool_declares_its_effect(client):
+    for tool in await client.list_tools():
+        label = tool.annotations
+        assert label is not None, tool.name
+        assert label.readOnlyHint is not None, tool.name
+        assert label.readOnlyHint or label.destructiveHint is not None, tool.name
+
+
+async def test_read_only_tools_change_nothing(client, work_dir):
+    readers = [t.name for t in await client.list_tools() if t.annotations.readOnlyHint]
+    assert readers
+    for name in readers:
+        before = _fingerprint(work_dir)
+        out = await call(client, name, VALID[name])
+        assert "error" not in out, name
+        assert _fingerprint(work_dir) == before, name
 
 
 @pytest.mark.parametrize("tool", sorted(VALID))

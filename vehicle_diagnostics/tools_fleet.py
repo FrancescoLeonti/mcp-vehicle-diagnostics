@@ -8,6 +8,7 @@ from datetime import date
 from fastmcp import Context, FastMCP
 
 from vehicle_diagnostics import storage
+from vehicle_diagnostics.labels import READS
 from vehicle_diagnostics.models import (
     FailAreaHeatmap,
     FleetStats,
@@ -30,7 +31,7 @@ def _days_to_pass(report: dict) -> int | None:
 
 
 def register(mcp: FastMCP) -> None:
-    @mcp.tool()
+    @mcp.tool(annotations=READS)
     async def fleet_stats(ctx: Context = None) -> FleetStats:
         """
         Complete overview of the fleet: total number of vehicles,
@@ -73,7 +74,7 @@ def register(mcp: FastMCP) -> None:
             most_common_fail_area=most_common,
         )
 
-    @mcp.tool()
+    @mcp.tool(annotations=READS)
     async def failure_area_heatmap(ctx: Context = None) -> FailAreaHeatmap:
         """
         Distribution of failures by functional area based on historical
@@ -94,7 +95,7 @@ def register(mcp: FastMCP) -> None:
             total_history_entries=len(history),
         )
 
-    @mcp.tool()
+    @mcp.tool(annotations=READS)
     async def avg_time_to_pass(
         model_filter: str | None = None,
         ctx: Context = None,
