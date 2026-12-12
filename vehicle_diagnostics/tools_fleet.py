@@ -1,19 +1,26 @@
-"""MCP tools on the whole fleet: statistics, failure areas, time to PASS."""
+"""MCP tools on the whole fleet: statistics, failure areas, time to PASS, changes."""
 
 from __future__ import annotations
 
 import json
 from datetime import date
+from typing import Annotated
 
 from fastmcp import Context, FastMCP
+from pydantic import Field
 
 from vehicle_diagnostics import storage
+from vehicle_diagnostics.change_log import read_changes
+from vehicle_diagnostics.errors import VehicleNotFoundError, _handle_domain_errors
 from vehicle_diagnostics.labels import READS
 from vehicle_diagnostics.models import (
+    Change,
     FailAreaHeatmap,
     FleetStats,
 )
-from vehicle_diagnostics.storage import _load_history
+from vehicle_diagnostics.storage import _find_vehicle, _load_history
+
+Limit = Annotated[int, Field(strict=True, ge=1, le=200)]
 
 
 def _days_to_pass(report: dict) -> int | None:
@@ -128,3 +135,29 @@ def register(mcp: FastMCP) -> None:
         }
         await ctx.info(f"Avg time to pass: {result}")
         return result
+
+    @mcp.tool(annotations=READS)
+    @_handle_domain_errors
+    async def get_change_history(
+        serial_number: str | None = None,
+        limit: Limit = 20,
+        ctx: Context = None,
+    ) -> list[Change]:
+        """
+        Changes saved by this server, newest first: when, with which tool, the
+        values before and after, whether the person confirmed them, and the
+        program that asked. The person behind the program is not known.
+
+        Examples of natural requests:
+        - "What changed on vehicle WDL553JM?"
+        - "Show me the last 5 changes"
+
+        Args:
+            serial_number: Only the changes of this vehicle. Omit for all.
+            limit: How many changes at most, from 1 to 200.
+        """
+        if serial_number is not None and _find_vehicle(serial_number)[1] is None:
+            raise VehicleNotFoundError(serial_number)
+        changes = read_changes(serial_number)[:limit]
+        await ctx.info(f"Change history: {len(changes)} changes")
+        return [Change(**c) for c in changes]

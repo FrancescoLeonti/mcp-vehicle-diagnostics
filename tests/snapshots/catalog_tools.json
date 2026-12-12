@@ -553,6 +553,116 @@
       "readOnlyHint": true,
       "title": null
     },
+    "description": "Changes saved by this server, newest first: when, with which tool, the\nvalues before and after, whether the person confirmed them, and the\nprogram that asked. The person behind the program is not known.\n\nExamples of natural requests:\n- \"What changed on vehicle WDL553JM?\"\n- \"Show me the last 5 changes\"",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "limit": {
+          "default": 20,
+          "description": "How many changes at most, from 1 to 200.",
+          "maximum": 200,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "serial_number": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Only the changes of this vehicle. Omit for all."
+        }
+      },
+      "type": "object"
+    },
+    "name": "get_change_history",
+    "outputSchema": {
+      "properties": {
+        "result": {
+          "items": {
+            "properties": {
+              "after": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "before": {
+                "anyOf": [
+                  {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Values replaced; None if only added"
+              },
+              "confirmed_by_person": {
+                "description": "True if the person confirmed it in a form; False if no form was needed",
+                "type": "boolean"
+              },
+              "program": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Program that asked, as it declares itself; not the person"
+              },
+              "serial_number": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "time": {
+                "description": "When it was saved, with the time zone",
+                "type": "string"
+              },
+              "tool": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "time",
+              "tool",
+              "serial_number",
+              "before",
+              "after",
+              "confirmed_by_person",
+              "program"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "result"
+      ],
+      "type": "object",
+      "x-fastmcp-wrap-result": true
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": null,
+      "idempotentHint": null,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": null
+    },
     "description": "Returns a complete diagnostic report for a vehicle, including\nall 16 technical parameters grouped by category (powertrain, electrical,\nchassis, ADAS), the current status, and service history.\n\nExamples of natural language requests:\n- “Tell me everything about vehicle ABC123DE”\n- “Show me the technical parameters of vehicle XYZ789AB”\n- “How is vehicle ABC123DE doing?”",
     "inputSchema": {
       "additionalProperties": false,

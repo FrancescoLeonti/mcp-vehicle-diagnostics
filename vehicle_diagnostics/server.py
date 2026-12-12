@@ -7,6 +7,7 @@ no affiliation with any real manufacturer.
 This module builds the app and puts the pieces together:
 
   storage.py            data folders, working copy, vehicle lookup
+  change_log.py         one line for every change saved
   domain.py             thresholds, traffic light, similarity (pure logic)
   models.py             shapes of the tool answers
   errors.py             domain errors and serial number check

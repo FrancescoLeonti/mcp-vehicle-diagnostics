@@ -23,7 +23,7 @@ def _dump(items, fields):
 
 async def test_tools(client):
     tools = await client.list_tools()
-    assert len(tools) == 22
+    assert len(tools) == 23
     check_snapshot(
         "catalog_tools",
         _dump(

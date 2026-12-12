@@ -87,10 +87,14 @@ def _switch_off_at(patch: pytest.MonkeyPatch, step: int) -> list[int]:
 
 
 def _data(work: Path) -> dict[str, dict]:
-    """Content of every file, without the time a note was written. Fails on half a file."""
+    """Content of every file, without the time a note was written. Fails on half a file.
+
+    The change log is left out: a stop right after a save can leave it without the
+    last line, or with half of it. See test_change_log.py.
+    """
     data = {}
     for path in work.rglob("*"):
-        if path.is_file():
+        if path.is_file() and path.name != "changes.jsonl":
             content = json.loads(path.read_text(encoding="utf-8"))
             content.pop("created_at", None)
             data[path.relative_to(work).as_posix()] = content

@@ -154,6 +154,20 @@ class InterventionResult(BaseModel):
     message: str
 
 
+class Change(BaseModel):
+    time: str = Field(description="When it was saved, with the time zone")
+    tool: str
+    serial_number: str | None
+    before: dict | None = Field(description="Values replaced; None if only added")
+    after: dict
+    confirmed_by_person: bool = Field(
+        description="True if the person confirmed it in a form; False if no form was needed"
+    )
+    program: str | None = Field(
+        description="Program that asked, as it declares itself; not the person"
+    )
+
+
 class NoteResult(BaseModel):
     title: str
     associated_serial: str | None

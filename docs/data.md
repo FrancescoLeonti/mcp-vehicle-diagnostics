@@ -22,6 +22,24 @@ All the data comes from `scripts/generate_dataset.py`. Everything is invented.
   reading; the promotion and `check_conformity` decide on the mean. A new value after a
   repair clears them.
 
+## Change log
+
+`data/work/changes.jsonl` has one line for every change the server saved; nothing removes a line
+except `--reset-data`, which starts the whole working copy again. A request that was refused, or
+not confirmed, leaves no line.
+
+| Field | Content |
+|---|---|
+| `time` | When it was saved, with the time zone |
+| `tool`, `serial_number` | What was called, on which vehicle (`null` for a note about no vehicle) |
+| `before`, `after` | The values replaced and the new ones; `before` is `null` when something was only added |
+| `confirmed_by_person` | `true` if the person confirmed it in a form, `false` if no form was needed |
+| `program` | Name and version the client declares. The person is not known |
+
+The line is written right after the change: if the server stops exactly in between, that line is
+missing. A sale is logged with the customer's code and the price, without the name; a note with its
+title, without the text; a repair without the technician's notes.
+
 ## Thresholds
 
 | Area | Parameter | GREEN | YELLOW range |

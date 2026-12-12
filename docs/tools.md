@@ -1,7 +1,7 @@
 # Tools, resources, prompts and routes
 
 `?` marks an optional argument. A number given as text (`"3"` instead of `3`) is refused;
-`top_k` is at least 1 and `days_threshold` at least 0. Free text has a maximum length: a
+`top_k` is at least 1, `days_threshold` at least 0 and `limit` from 1 to 200. Free text has a maximum length: a
 note 10,000 characters, `technician_notes` and `performed_action` 1,000, `actions_taken` 20
 items of up to 200 characters.
 
@@ -21,6 +21,7 @@ annotations, so it can be careful only with the changes.
 | `get_fleet_anomalies()` | reads | Vehicles in diagnostic, most severe first: how many parameters and areas are RED or YELLOW |
 | `find_similar_cases(serial_number, top_k?)` | reads | Past cases with the same abnormal parameters: cosine similarity on how far each value lies outside its GREEN band ([evaluation](similarity-evaluation.md)). Only cases scoring above 0 |
 | `compare_vehicles(serial_a, serial_b)` | reads | Difference between two vehicles, parameter by parameter |
+| `get_change_history(serial_number?, limit?)` | reads | Changes saved by the server, newest first (20 if `limit` is not given): when, which tool, values before and after, whether the person confirmed them, which program asked ([format](data.md#change-log)) |
 
 ## Repairs
 

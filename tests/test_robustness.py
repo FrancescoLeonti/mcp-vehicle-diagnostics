@@ -1,6 +1,6 @@
 """Wrong arguments on every tool: a clear refusal, never a crash, nothing written.
 
-Each argument of each of the 22 tools gets values of the wrong kind (text for
+Each argument of each of the 23 tools gets values of the wrong kind (text for
 numbers and the other way round, null, huge text, unknown options), while the
 other arguments stay valid. The answer must be a result or a clear error, never
 an unhandled Python exception, and an error must leave the data untouched.
@@ -31,6 +31,7 @@ VALID: dict[str, dict] = {
     "get_fleet_anomalies": {},
     "find_similar_cases": {"serial_number": RED, "top_k": 3},
     "compare_vehicles": {"serial_a": RED, "serial_b": OTHER},
+    "get_change_history": {"serial_number": RED, "limit": 5},
     "log_intervention": {
         "serial_number": RED,
         "primary_area": "electrical",

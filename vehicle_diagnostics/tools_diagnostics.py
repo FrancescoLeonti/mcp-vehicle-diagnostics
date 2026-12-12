@@ -14,6 +14,7 @@ from fastmcp.exceptions import McpError
 from pydantic import BaseModel, Field, StrictFloat, StrictInt
 
 from vehicle_diagnostics import storage
+from vehicle_diagnostics.change_log import record_change
 from vehicle_diagnostics.domain import (
     CONFIDENCE_LEVEL,
     MAX_READINGS,
@@ -635,6 +636,17 @@ def register(mcp: FastMCP) -> None:
             ]
 
             save_json(folder / "diagnostic_report.json", data)
+            record_change(
+                ctx,
+                "log_intervention",
+                serial_number,
+                before=None,
+                after={
+                    "primary_area": primary_area,
+                    "actions_taken": actions_taken,
+                    "outcome": outcome,
+                },
+            )
 
         await ctx.info(
             f"Intervention: {serial_number} | {primary_area} [{area_st.status}] | {outcome}"
@@ -869,8 +881,16 @@ def register(mcp: FastMCP) -> None:
                 "warranty_years": None,
             }
             move_to_manufactured(source, data, not_sold)
+            all_green = not yellow_areas and not to_person
+            record_change(
+                ctx,
+                "confirm_repair_and_promote",
+                serial_number,
+                before={"status": "FAIL"},
+                after={"status": "PASS", "resolved_cases": list(resolved_cases)},
+                confirmed=not all_green,  # otherwise no form was needed
+            )
 
-        all_green = not yellow_areas and not to_person
         await ctx.info(
             f"Promoted to PASS: {serial_number} (all_green={all_green}, "
             f"resolved cases: {', '.join(resolved_cases) or 'none'})"
@@ -1081,6 +1101,13 @@ def register(mcp: FastMCP) -> None:
                 "created_at": datetime.now().isoformat(),
             }
             save_json(note_file, note, ensure_ascii=False)
+            record_change(
+                ctx,
+                "log_technical_note",
+                serial_number,
+                before=None,
+                after={"note": title},
+            )
 
         await ctx.info(f"Note saved: '{title}'")
         await ctx.session.send_resource_updated("diagnostics://notes/")
@@ -1221,6 +1248,7 @@ def register(mcp: FastMCP) -> None:
 
         async with _file_io_lock:
             data = _reread_unchanged(folder, data, serial_number)
+            old_values = {k: data["technical_parameters"][area][k] for k in new_values}
             data["technical_parameters"][area].update(new_values)
             # After a repair the new value replaces the old reading and its repeats.
             repeats = data.get("repeat_readings", {})
@@ -1239,6 +1267,14 @@ def register(mcp: FastMCP) -> None:
                 }
             )
             save_json(folder / "diagnostic_report.json", data)
+            record_change(
+                ctx,
+                "update_diagnostic_parameters",
+                serial_number,
+                before=old_values,
+                after=new_values,
+                confirmed=True,
+            )
 
         bd = _compute_breakdown(
             serial_number, data["technical_parameters"], data["model"]
@@ -1343,6 +1379,15 @@ def register(mcp: FastMCP) -> None:
             data = _reread_unchanged(folder, data, serial_number)
             data.setdefault("repeat_readings", {})[parameter] = [*repeats, value]
             save_json(folder / "diagnostic_report.json", data)
+            readings = [tp[area][parameter], *repeats]
+            record_change(
+                ctx,
+                "record_repeat_reading",
+                serial_number,
+                before={parameter: readings},
+                after={parameter: [*readings, value]},
+                confirmed=True,
+            )
 
         result = _parameter_conformity(
             area, parameter, tp[area][parameter], [*repeats, value]

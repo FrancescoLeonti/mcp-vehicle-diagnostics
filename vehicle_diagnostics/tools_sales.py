@@ -10,6 +10,7 @@ from fastmcp import Context, FastMCP
 from pydantic import Field
 
 from vehicle_diagnostics import storage
+from vehicle_diagnostics.change_log import record_change
 from vehicle_diagnostics.errors import (
     DiagnosticsError,
     VehicleNotFoundError,
@@ -216,6 +217,19 @@ def register(mcp: FastMCP) -> None:
                 "warranty_years": warranty_years,
             }
             save_json(sales_path, record)
+            # The customer's name stays only in the sale.
+            record_change(
+                ctx,
+                "register_sale",
+                serial_number,
+                before={"sold": False},
+                after={
+                    "sold": True,
+                    "customer_id": customer_id,
+                    "sale_price_eur": sale_price_eur,
+                    "dealer": dealer,
+                },
+            )
 
         await ctx.info(
             f"Sale registered: {serial_number} → {customer_name} "

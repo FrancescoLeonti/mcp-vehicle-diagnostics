@@ -39,11 +39,11 @@ BEG620VW   similarity 0.98   Replace battery
 
 ## Tools and resources
 
-The server offers 22 tools, 5 resources, 1 resource template and 3 prompts.
+The server offers 23 tools, 5 resources, 1 resource template and 3 prompts.
 
 | Group | What it offers | Examples |
 |---|---|---|
-| Diagnostics | Read values and traffic lights, check the measurement uncertainty, find similar past cases, compare vehicles | `get_area_breakdown`, `check_conformity`, `find_similar_cases` |
+| Diagnostics | Read values and traffic lights, check the measurement uncertainty, find similar past cases, compare vehicles, see what changed | `get_area_breakdown`, `check_conformity`, `find_similar_cases`, `get_change_history` |
 | Repairs | Record repairs and new measurements, move a vehicle from FAIL to PASS, write reports and notes | `log_intervention`, `update_diagnostic_parameters`, `confirm_repair_and_promote` |
 | Sales and statistics | Sell a vehicle; show revenue, customers, pass rate and common failures | `register_sale`, `sales_summary`, `fleet_stats` |
 | Resources | Read-only data: thresholds, nominal values, vehicle lists, notes | `diagnostics://config/thresholds` |
@@ -174,6 +174,9 @@ The tests record the current behaviour: an intended change shows up as a changed
   YELLOW or uncertain values are confirmed in a form the client shows to the person. The Claude Code panel
   in VS Code does not show the form and answers in the person's place: the server saves nothing and says
   so. With a client that cannot show the form, none of these actions can be done.
+- **The change log names the program, not the person.** Every saved change leaves a line with the values
+  before and after ([format](docs/data.md#change-log)), but the password is the same for everyone and the
+  program's name is the one it declares. The log is a file: who can use this computer can edit it.
 - **No report written by the client's model with Claude Code.** Claude Code does not support MCP sampling,
   so `generate_repair_report` with `use_sampling` returns the template report with a note saying why.
   Sampling is tested only with the test client.
