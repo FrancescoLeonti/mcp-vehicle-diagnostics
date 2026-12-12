@@ -1,0 +1,18 @@
+%% Source of how-it-works.png, shown in the README.
+%% After a change, draw it again with Mermaid: default theme, white background.
+%%{init: {"theme": "default", "flowchart": {"wrappingWidth": 300, "rankSpacing": 32, "nodeSpacing": 40}}}%%
+flowchart TB
+  P([<b>Person</b>])
+  A[<b>AI assistant</b><br/>the MCP client]
+  S[<b>Ferus MCP server</b><br/>diagnostics, repairs,<br/>sales and statistics]
+  W[(<b>Vehicle data</b><br/>data/work)]
+  P -- "1 · asks in<br/>plain words" --> A
+  A -- "2 · calls<br/>a tool" --> S
+  S -- "3 · reads and saves" --> W
+  S -- "4 · returns<br/>the result" --> A
+  A -- "5 · answers" --> P
+  S -. "only if needed:<br/>asks to confirm" .-> P
+  classDef box fill:#ECECFF,stroke:#9370DB,color:#222
+  classDef server fill:#FFFFDE,stroke:#AAAA33,color:#222
+  class P,A,W box
+  class S server

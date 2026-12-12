@@ -27,27 +27,18 @@ It offers 22 tools, 5 resources, 1 resource template and 3 prompts: see [docs/to
 
 ## How it works
 
-```mermaid
-flowchart LR
-  P([Person]) --> C[MCP client, e.g. Claude Code]
-  C -- "HTTP, localhost:8001/mcp" --> G
-  subgraph S[Ferus MCP server]
-    G[Local-only check + optional sign-in] --> T[22 tools: diagnostics 14, fleet 3, sales 5]
-    G --> R[5 resources + 1 template]
-    G --> PR[3 prompts]
-  end
-  SEED[(data/seed)] -- copy at first start --> W[(data/work)]
-  T -- read / write --> W
-  R -- read --> W
-  T -. confirmation form .-> C
-  T -. report draft .-> C
-```
+<img src="docs/figures/how-it-works.png" width="310" align="left" hspace="20" alt="Diagram. 1: the person asks the AI assistant in plain words. 2: the assistant calls a tool of the Ferus MCP server. 3: the server reads and saves the vehicle data. 4: it returns the result to the assistant. 5: the assistant answers. Only if needed, the server asks the person to confirm.">
 
+- The assistant turns a request into tool calls. The server does the checks and the calculations,
+  and returns the result.
 - Every request is checked first: it must come from this computer. If `MCP_AUTH_TOKEN` is set, the
   client must also sign in once on a consent page.
 - The tools read and write the working copy of the data; the resources only read it.
-- Two arrows go back to the client. A confirmation form asks the person before new measured values,
-  repeat readings or a doubtful promotion are saved (MCP elicitation). A repair report can be drafted by the client's own model (MCP sampling).
+- The dotted arrow is a form shown by the client: the person confirms new measured values, repeat
+  readings and doubtful promotions before they are saved (MCP elicitation).
+- A repair report can also be drafted by the client's own model (MCP sampling).
+
+<br clear="all">
 
 ## Results
 
