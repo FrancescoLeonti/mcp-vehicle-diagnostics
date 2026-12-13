@@ -61,7 +61,7 @@ def _half_written(fd: int) -> None:
 
 
 def _half_deleted(folder: Path) -> None:
-    next(f for f in sorted(Path(folder).iterdir()) if f.is_file()).unlink()
+    next(f for f in sorted(Path(folder).rglob("*")) if f.is_file()).unlink()
 
 
 def _switch_off_at(patch: pytest.MonkeyPatch, step: int) -> list[int]:
@@ -99,12 +99,6 @@ def _data(work: Path) -> dict[str, dict]:
             content.pop("created_at", None)
             data[path.relative_to(work).as_posix()] = content
     return data
-
-
-def _without_cases(data: dict[str, dict]) -> dict[str, dict]:
-    """A promotion saves its resolved cases first: a stop can leave them there, and
-    promoting again writes the same ones."""
-    return {k: v for k, v in data.items() if not k.startswith("interventions/")}
 
 
 def _start_server() -> Client:
@@ -148,10 +142,7 @@ async def test_a_stop_never_damages_the_data(
 
         async with _start_server() as c:
             found = _data(work)
-            assert _without_cases(found) in (
-                _without_cases(before),
-                _without_cases(after),
-            ), step
+            assert found in (before, after), step
             folders = [
                 folder
                 for base in (storage.DIAG_DIR, storage.PROD_DIR)
@@ -164,10 +155,77 @@ async def test_a_stop_never_damages_the_data(
                     if "serial_number" in valid:
                         valid["serial_number"] = OTHER
                     await _call_without_error(c, t.name, valid)
-            if _without_cases(found) == _without_cases(before):
+            if found == before:
                 await _call_without_error(c, tool, args)  # the person tries again
             assert _data(work) == after, step
     assert step > 2  # at least the write and the swap were interrupted
+
+
+async def test_a_promotion_succeeds_while_the_old_folder_is_in_use(
+    work_dir, monkeypatch
+):
+    """Another program has the old report open: Windows refuses to remove it. The
+    vehicle used to stay FAIL, and what was saved on it was lost at the next start."""
+    real = shutil.rmtree
+
+    def refused(folder, *args, **kwargs):
+        if Path(folder).parent == storage.DIAG_DIR:
+            raise PermissionError("in use by another program")
+        real(folder, *args, **kwargs)
+
+    vehicle = {"serial_number": YELLOW}
+    change = {
+        "area": "chassis",
+        "new_values": {"brake_pressure_bar": 105},
+    } | vehicle
+    with monkeypatch.context() as patch:
+        patch.setattr(shutil, "rmtree", refused)
+        async with _start_server() as c:
+            await _call_without_error(c, "confirm_repair_and_promote", vehicle)
+            assert len([*work_dir.glob(f"*/*_{YELLOW}")]) == 2
+            after = _data(work_dir)
+        async with _start_server() as c:  # still in use: the server starts all the same
+            status = await call(c, "get_vehicle_status", vehicle)
+            assert status["status"] == "PASS"
+            again = await call(c, "confirm_repair_and_promote", vehicle)
+            assert "already PASS" in again["error"]
+            assert "error" in await call(c, "update_diagnostic_parameters", change)
+            assert len((await call(c, "get_change_history", vehicle))["result"]) == 1
+        assert _data(work_dir) == after
+
+    storage.ensure_work_data()  # no longer in use
+    [folder] = work_dir.glob(f"*/*_{YELLOW}")
+    assert folder.parent == storage.PROD_DIR
+
+
+def test_a_restore_is_whole_or_not_at_all(work_dir, monkeypatch):
+    storage.ensure_work_data()
+    seed = _data(work_dir)
+    (work_dir / "notes" / "mine.json").write_text("{}")
+    before = _data(work_dir)
+
+    def in_use(*args):
+        raise PermissionError("in use by another program")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(Path, "rename", in_use)
+        with pytest.raises(PermissionError):
+            storage.reset_work_data()
+    storage.ensure_work_data()
+    assert _data(work_dir) == before
+
+    for step in count(1):
+        with monkeypatch.context() as patch:
+            reached = _switch_off_at(patch, step)
+            try:
+                storage.reset_work_data()
+            except SwitchedOff:
+                pass
+        storage.ensure_work_data()  # the next start
+        assert _data(work_dir) in (before, seed), step
+        if len(reached) < step:
+            break
+    assert _data(work_dir) == seed
 
 
 async def test_a_note_is_never_replaced(client, work_dir):

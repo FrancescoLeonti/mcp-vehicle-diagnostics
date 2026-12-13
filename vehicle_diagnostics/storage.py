@@ -57,7 +57,8 @@ def _clean_up_interrupted_saves() -> None:
 
     A ``.partial`` file or folder never took its place: what it was replacing is
     still complete. A vehicle found in both folders had already passed: only
-    removing the old copy was missing.
+    removing the old copy was missing. A resolved case of a vehicle that has not
+    passed was saved too early: the promotion writes it again.
     """
     for partial in [*WORK_DIR.rglob("*.partial")]:
         logger.warning("Removing an interrupted save: %s", partial.name)
@@ -65,16 +66,43 @@ def _clean_up_interrupted_saves() -> None:
             shutil.rmtree(partial)
         else:
             partial.unlink(missing_ok=True)
-    for old in [*DIAG_DIR.iterdir()]:
-        if (PROD_DIR / old.name / "diagnostic_report.json").exists():
-            logger.warning("Completing an interrupted promotion: %s", old.name)
-            shutil.rmtree(old)
+    for folder in [*DIAG_DIR.iterdir()]:
+        if (PROD_DIR / folder.name / "diagnostic_report.json").exists():
+            logger.warning("Completing an interrupted promotion: %s", folder.name)
+            _remove_old_copy(folder)
+            continue
+        serial = folder.name.rsplit("_", 1)[-1]
+        for case in [*HIST_DIR.glob(f"{serial}_*_history.json")]:
+            logger.warning(
+                "Removing the case of an unfinished promotion: %s", case.name
+            )
+            case.unlink()
+
+
+def _remove_old_copy(folder: Path) -> None:
+    """Remove from the diagnostic folder a vehicle that is already in manufactured.
+
+    If another program is using it, it stays until the next start. The vehicle has
+    passed all the same: the tools on one vehicle look in manufactured first. The
+    lists and counts of the fleet show it twice until then.
+    """
+    try:
+        shutil.rmtree(folder)
+    except OSError as exc:
+        logger.warning("Old copy of %s not removed yet: %s", folder.name, exc)
 
 
 def reset_work_data() -> None:
-    """Throw away the working copy and start again from the seed data."""
+    """Throw away the working copy and start again from the seed data.
+
+    The old copy is first moved aside in one step, where ensure_work_data removes
+    it: half of it can never be mistaken for a complete one.
+    """
     if WORK_DIR.exists():
-        shutil.rmtree(WORK_DIR)
+        partial = WORK_DIR.with_name("work.partial")
+        if partial.exists():
+            shutil.rmtree(partial)
+        WORK_DIR.rename(partial)
     ensure_work_data()
 
 
@@ -114,20 +142,14 @@ def move_to_manufactured(source: Path, report: dict, sales_record: dict) -> None
     ready.mkdir()
     save_json(ready / "diagnostic_report.json", report)
     save_json(ready / "sales_record.json", sales_record)
-    target = PROD_DIR / source.name
-    if target.exists():  # an earlier try could not remove the old folder
-        # Moved aside whole: half a folder here would look like a vehicle that passed.
-        aside = WORK_DIR / f"{source.name}.old.partial"
-        if aside.exists():
-            shutil.rmtree(aside)
-        target.rename(aside)
-        shutil.rmtree(aside)
-    ready.rename(target)
-    shutil.rmtree(source)
+    ready.rename(PROD_DIR / source.name)
+    _remove_old_copy(source)
 
 
 def _find_vehicle(serial: str) -> tuple[Path, dict] | tuple[None, None]:
-    """Search the diagnostic and manufactured folders for a vehicle by serial number.
+    """Search the manufactured and diagnostic folders for a vehicle by serial number.
+
+    Manufactured first: a vehicle in both has passed (see _remove_old_copy).
 
     Returns (folder_path, parsed_json) on success, (None, None) if not found.
     Folders are named "Model_Serial": the serial must equal the part after the
@@ -135,7 +157,7 @@ def _find_vehicle(serial: str) -> tuple[Path, dict] | tuple[None, None]:
     """
     if not serial:
         return None, None
-    for base in (DIAG_DIR, PROD_DIR):
+    for base in (PROD_DIR, DIAG_DIR):
         for folder in base.iterdir():
             if folder.is_dir() and folder.name.rsplit("_", 1)[-1] == serial:
                 f = folder / "diagnostic_report.json"

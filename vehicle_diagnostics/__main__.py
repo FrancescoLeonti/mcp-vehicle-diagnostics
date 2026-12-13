@@ -6,12 +6,24 @@ from __future__ import annotations
 
 import logging
 import os
+import socket
 
 import click
 
 # The server is used from this computer only (README, Limitations): it listens
 # here, and LocalOnlyMiddleware refuses requests addressed to anything else.
 HOST = "127.0.0.1"
+
+
+def _hold_port(port: int) -> socket.socket:
+    """Take the port, or stop here: a second server must not touch the data of the first."""
+    try:
+        return socket.create_server((HOST, port))
+    except OSError as exc:
+        raise click.ClickException(
+            f"Port {port} is not available: another server may be running. Stop it, "
+            "or choose another port with --port. The working data was not changed."
+        ) from exc
 
 
 @click.command()
@@ -48,11 +60,11 @@ def main(port: int | None, verbose: int, reset_data: bool) -> None:
         reset_work_data,
     )
 
-    if reset_data:
-        reset_work_data()
-        click.echo("Working data restored from data/seed")
-
-    mcp = build_app()
+    with _hold_port(effective_port):  # released for uvicorn once the data is ready
+        if reset_data:
+            reset_work_data()
+            click.echo("Working data restored from data/seed")
+        mcp = build_app()
     app = mcp.http_app(path="/mcp", stateless_http=False)
     app.add_middleware(
         CORSMiddleware,

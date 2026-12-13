@@ -710,11 +710,9 @@ def register(mcp: FastMCP) -> None:
             performed_action: Optional description of the last action performed,
                 up to 1,000 characters.
         """
-        source = next(storage.DIAG_DIR.glob(f"*_{serial_number}"), None)
-        if not source:
-            promoted = next(storage.PROD_DIR.glob(f"*_{serial_number}"), None)
-            if not promoted:
-                raise VehicleNotFoundError(serial_number)
+        # Manufactured first: a vehicle in both folders has passed.
+        promoted = next(storage.PROD_DIR.glob(f"*_{serial_number}"), None)
+        if promoted:
             pass_date = json.loads(
                 (promoted / "diagnostic_report.json").read_text(encoding="utf-8")
             ).get("pass_date")
@@ -722,6 +720,9 @@ def register(mcp: FastMCP) -> None:
             raise DiagnosticsError(
                 f"Vehicle {serial_number} is already PASS{when}: nothing to promote."
             )
+        source = next(storage.DIAG_DIR.glob(f"*_{serial_number}"), None)
+        if not source:
+            raise VehicleNotFoundError(serial_number)
 
         data = json.loads(
             (source / "diagnostic_report.json").read_text(encoding="utf-8")

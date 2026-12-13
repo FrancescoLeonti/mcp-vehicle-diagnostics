@@ -4,15 +4,18 @@ from __future__ import annotations
 
 import json
 import os
+import socket
 import subprocess
 import sys
+from contextlib import nullcontext
 from pathlib import Path
 
 import pytest
 from starlette.testclient import TestClient
 
 from helpers import check_snapshot
-from vehicle_diagnostics import __version__, auth, server
+from vehicle_diagnostics import __main__ as command_line
+from vehicle_diagnostics import __version__, auth, server, storage
 from vehicle_diagnostics.__main__ import main as cli_main
 
 
@@ -147,7 +150,7 @@ def test_command_line_defaults():
     assert defaults == {"port": None, "verbose": 0, "reset_data": False}
 
 
-def test_server_listens_on_this_computer_only(monkeypatch):
+def test_server_listens_on_this_computer_only(monkeypatch, work_dir):
     result, listened = _start_without_serving(monkeypatch, [])
     assert result.exit_code == 0, result.output
     assert listened["host"] == "127.0.0.1"
@@ -155,16 +158,10 @@ def test_server_listens_on_this_computer_only(monkeypatch):
     assert result.exit_code == 2 and "No such option: --host" in result.output
 
 
-def test_startup_messages_are_plain_ascii(monkeypatch):
+def test_startup_messages_are_plain_ascii(monkeypatch, work_dir):
     """A Windows console or log file may not encode '→': the server used to crash
     on start when its output was not a terminal."""
-    import dotenv
-    import uvicorn
-    from click.testing import CliRunner
-
-    monkeypatch.setattr(dotenv, "load_dotenv", lambda *a, **k: None)
-    monkeypatch.setattr(uvicorn, "run", lambda *a, **k: None)
-    result = CliRunner().invoke(cli_main, [])
+    result, _ = _start_without_serving(monkeypatch, [])
     assert result.exit_code == 0, result.output
     assert "Ferus Diagnostics Server at http://127.0.0.1:8001/mcp" in result.output
     result.output.encode("ascii")
@@ -178,10 +175,57 @@ def _start_without_serving(monkeypatch, args: list[str]):
     listened = {}
     monkeypatch.setattr(dotenv, "load_dotenv", lambda *a, **k: None)
     monkeypatch.setattr(uvicorn, "run", lambda app, **k: listened.update(k, app=app))
+    # These tests must pass also while a real server is using the port.
+    monkeypatch.setattr(command_line, "_hold_port", lambda port: nullcontext())
     return CliRunner().invoke(cli_main, args), listened
 
 
-def test_port_option_reaches_the_sign_in_links(monkeypatch):
+@pytest.mark.parametrize("options", [[], ["--reset-data"]])
+def test_a_second_server_does_not_touch_the_data(monkeypatch, work_dir, options):
+    """The port used to be checked last: a second start restored the data of the
+    server already running, then failed."""
+    import dotenv
+    from click.testing import CliRunner
+
+    storage.ensure_work_data()
+    (work_dir / "changes.jsonl").write_text("the first server's log")
+    saving = work_dir / "notes" / "note.json.partial"
+    saving.write_text("the first server is saving this")
+    before = {p: p.stat().st_mtime_ns for p in work_dir.rglob("*") if p.is_file()}
+
+    monkeypatch.setattr(dotenv, "load_dotenv", lambda *a, **k: None)
+    monkeypatch.setenv("MCP_PORT", "8001")  # put back at the end: main changes it
+    with socket.create_server(("127.0.0.1", 0)) as first:
+        port = first.getsockname()[1]
+        result = CliRunner().invoke(cli_main, ["--port", str(port), *options])
+    assert result.exit_code == 1
+    assert f"Port {port} is not available" in result.output
+    after = {p: p.stat().st_mtime_ns for p in work_dir.rglob("*") if p.is_file()}
+    assert after == before
+
+
+def test_the_port_is_free_again_when_the_server_starts(monkeypatch, work_dir):
+    import dotenv
+    import uvicorn
+    from click.testing import CliRunner
+
+    with socket.create_server(("127.0.0.1", 0)) as s:
+        port = s.getsockname()[1]
+    listened = []
+
+    def listen(app, host, port, **kwargs):
+        with socket.create_server((host, port)):
+            listened.append(port)
+
+    monkeypatch.setattr(dotenv, "load_dotenv", lambda *a, **k: None)
+    monkeypatch.setattr(uvicorn, "run", listen)
+    monkeypatch.setenv("MCP_PORT", "8001")
+    result = CliRunner().invoke(cli_main, ["--port", str(port)])
+    assert result.exit_code == 0, result.output
+    assert listened == [port]
+
+
+def test_port_option_reaches_the_sign_in_links(monkeypatch, work_dir):
     """--port used to be ignored by the sign-in links, which kept MCP_PORT."""
     monkeypatch.setenv("MCP_PORT", "8009")
     result, listened = _start_without_serving(monkeypatch, ["--port", "8002"])
@@ -190,7 +234,7 @@ def test_port_option_reaches_the_sign_in_links(monkeypatch):
     assert os.environ["MCP_PORT"] == "8002"  # read by auth.py when it is imported
 
 
-def test_server_refuses_requests_not_addressed_to_this_computer(monkeypatch):
+def test_server_refuses_requests_not_addressed_to_this_computer(monkeypatch, work_dir):
     from vehicle_diagnostics.local_only import LocalOnlyMiddleware
 
     result, listened = _start_without_serving(monkeypatch, [])
