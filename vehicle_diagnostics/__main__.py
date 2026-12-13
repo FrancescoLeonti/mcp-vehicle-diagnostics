@@ -15,14 +15,25 @@ import click
 HOST = "127.0.0.1"
 
 
+def _choose_port(option: int | None) -> int:
+    """The port of --port, else of MCP_PORT, else 8001. A wrong one stops here,
+    before the server module is imported and builds the sign-in links with it."""
+    wanted = (os.getenv("MCP_PORT") or "8001") if option is None else str(option)
+    try:
+        port = int(wanted)
+    except ValueError:
+        port = 0
+    if not 1 <= port <= 65535:
+        raise click.ClickException(
+            f"Port {wanted} does not exist: choose one from 1 to 65535."
+        )
+    return port
+
+
 def _hold_port(port: int) -> socket.socket:
     """Take the port, or stop here: a second server must not touch the data of the first."""
     try:
         return socket.create_server((HOST, port))
-    except OverflowError as exc:
-        raise click.ClickException(
-            f"Port {port} does not exist: choose one from 1 to 65535."
-        ) from exc
     except OSError as exc:
         raise click.ClickException(
             f"Port {port} is not available: another server may be running. Stop it, "
@@ -47,7 +58,7 @@ def main(port: int | None, verbose: int, reset_data: bool) -> None:
 
     load_dotenv()
 
-    effective_port = port or int(os.getenv("MCP_PORT", "8001"))
+    effective_port = _choose_port(port)
     # The sign-in links are built when the server module is imported: they must
     # carry the port the server really listens on, including one set by --port.
     os.environ["MCP_PORT"] = str(effective_port)

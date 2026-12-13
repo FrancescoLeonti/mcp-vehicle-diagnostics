@@ -37,21 +37,25 @@ def test_routes_without_auth(http):
         assert (response.status_code, response.text) == (404, "MCP auth disabled.")
 
 
-def _run_auth_probe(tmp_path: Path, **settings: str) -> dict:
-    """Runs auth_probe.py in a child process with a fake password."""
+def _run_with_password(tmp_path: Path, args: list[str], **settings: str):
+    """Runs Python in a child process with a fake password."""
     env = {k: v for k, v in os.environ.items() if not k.startswith("MCP_")}
     env["MCP_AUTH_TOKEN"] = "probe-password"
     env["MCP_OAUTH_STATE_PATH"] = str(tmp_path / "oauth_state.json")
     env.update(settings)
-    probe = Path(__file__).with_name("auth_probe.py")
-    done = subprocess.run(
-        [sys.executable, str(probe), str(tmp_path)],
+    return subprocess.run(
+        [sys.executable, *args],
         check=False,
         capture_output=True,
         text=True,
         env=env,
         timeout=120,
     )
+
+
+def _run_auth_probe(tmp_path: Path, **settings: str) -> dict:
+    probe = Path(__file__).with_name("auth_probe.py")
+    done = _run_with_password(tmp_path, [str(probe), str(tmp_path)], **settings)
     assert done.returncode == 0, done.stderr[-2000:]
     return json.loads(done.stdout.strip().splitlines()[-1])
 
@@ -204,20 +208,44 @@ def test_a_second_server_does_not_touch_the_data(monkeypatch, work_dir, options)
     assert after == before
 
 
-@pytest.mark.parametrize("port", ["70000", "-1"])
+@pytest.mark.parametrize(
+    ("args", "setting", "refused"),
+    [
+        (["--port", "70000"], "8001", "70000"),
+        (["--port", "-1"], "8001", "-1"),
+        (["--port", "0"], "8001", "0"),  # used to start on 8001 without a word
+        ([], "65536", "65536"),
+        ([], "0", "0"),
+        ([], "abc", "abc"),
+    ],
+)
 def test_a_port_that_does_not_exist_is_refused_with_a_message(
-    monkeypatch, work_dir, port
+    monkeypatch, work_dir, args, setting, refused
 ):
-    import dotenv
-    from click.testing import CliRunner
-
-    monkeypatch.setattr(dotenv, "load_dotenv", lambda *a, **k: None)
-    monkeypatch.setenv("MCP_PORT", "8001")
-    for args in (["--port", port], []):  # the option, then the setting it left
-        result = CliRunner().invoke(cli_main, args)
-        assert result.exit_code == 1
-        assert f"Port {port} does not exist" in result.output
+    monkeypatch.setenv("MCP_PORT", setting)
+    result, listened = _start_without_serving(monkeypatch, args)
+    assert result.exit_code == 1
+    assert f"Port {refused} does not exist" in result.output
+    assert not listened
     assert not work_dir.exists()
+
+
+def test_a_wrong_port_is_refused_also_with_a_password(tmp_path: Path):
+    """The sign-in links are built with the port when the server is imported: the
+    MCP library used to stop there, with a Python error."""
+    done = _run_with_password(
+        tmp_path, ["-m", "vehicle_diagnostics", "--port", "70000"]
+    )
+    assert done.returncode == 1
+    assert "Port 70000 does not exist" in done.stderr
+    assert "Traceback" not in done.stderr
+
+
+def test_an_empty_port_setting_means_the_default(monkeypatch, work_dir):
+    monkeypatch.setenv("MCP_PORT", "")
+    result, listened = _start_without_serving(monkeypatch, [])
+    assert result.exit_code == 0, result.output
+    assert listened["port"] == 8001
 
 
 def test_the_port_is_free_again_when_the_server_starts(monkeypatch, work_dir):
