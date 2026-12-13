@@ -19,6 +19,10 @@ def _hold_port(port: int) -> socket.socket:
     """Take the port, or stop here: a second server must not touch the data of the first."""
     try:
         return socket.create_server((HOST, port))
+    except OverflowError as exc:
+        raise click.ClickException(
+            f"Port {port} does not exist: choose one from 1 to 65535."
+        ) from exc
     except OSError as exc:
         raise click.ClickException(
             f"Port {port} is not available: another server may be running. Stop it, "

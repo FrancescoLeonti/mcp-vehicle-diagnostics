@@ -151,11 +151,15 @@ def _reread_unchanged(folder: Path, before: dict, serial_number: str) -> dict:
 
     While a form is open another session can write to the same vehicle. What it
     added (an intervention, an open case) is kept, because the change is applied
-    to the data read now. If what the person confirmed changed, nothing is saved.
+    to the data read now. If what the person confirmed changed, or the vehicle is
+    now in another folder because it passed, nothing is saved.
     """
-    path = folder / "diagnostic_report.json"
-    now = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
-    if now is None or any(now.get(f) != before.get(f) for f in CONFIRMED_FIELDS):
+    found, now = _find_vehicle(serial_number)
+    if (
+        now is None
+        or found != folder
+        or any(now.get(f) != before.get(f) for f in CONFIRMED_FIELDS)
+    ):
         raise DiagnosticsError(
             f"Vehicle {serial_number} changed while waiting for the person. Nothing "
             "was saved: run the tool again, so the person sees the current data."

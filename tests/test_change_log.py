@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import codecs
 import logging
 from datetime import datetime
 
@@ -181,6 +182,16 @@ async def test_a_line_that_is_not_a_change_is_skipped(app, work_dir, line):
             f.write(line + "\n")
         assert len(await _history(client)) == 1
         assert len(await _history(client, serial_number=RED)) == 1
+
+
+async def test_a_log_saved_again_by_an_editor_keeps_its_first_line(app, work_dir):
+    """Some Windows editors put an invisible mark (BOM) at the start of the file."""
+    log = work_dir / "changes.jsonl"
+    async with Client(app, elicitation_handler=_accepts) as client:
+        await _save(client, "log_intervention", VALID["log_intervention"])
+        log.write_bytes(codecs.BOM_UTF8 + log.read_bytes())
+        await _save(client, "register_sale", VALID["register_sale"])
+        assert len(await _history(client)) == 2
 
 
 async def test_a_saved_change_is_not_reported_as_failed(app, work_dir, caplog):

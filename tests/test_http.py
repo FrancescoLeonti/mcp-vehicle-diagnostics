@@ -204,6 +204,22 @@ def test_a_second_server_does_not_touch_the_data(monkeypatch, work_dir, options)
     assert after == before
 
 
+@pytest.mark.parametrize("port", ["70000", "-1"])
+def test_a_port_that_does_not_exist_is_refused_with_a_message(
+    monkeypatch, work_dir, port
+):
+    import dotenv
+    from click.testing import CliRunner
+
+    monkeypatch.setattr(dotenv, "load_dotenv", lambda *a, **k: None)
+    monkeypatch.setenv("MCP_PORT", "8001")
+    for args in (["--port", port], []):  # the option, then the setting it left
+        result = CliRunner().invoke(cli_main, args)
+        assert result.exit_code == 1
+        assert f"Port {port} does not exist" in result.output
+    assert not work_dir.exists()
+
+
 def test_the_port_is_free_again_when_the_server_starts(monkeypatch, work_dir):
     import dotenv
     import uvicorn

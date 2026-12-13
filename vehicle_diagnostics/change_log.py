@@ -10,6 +10,7 @@ for everyone, and the program's name is the one it declares.
 
 from __future__ import annotations
 
+import codecs
 import json
 import logging
 import os
@@ -84,7 +85,9 @@ def read_changes(serial_number: str | None = None) -> list[Change]:
     if not _path().exists():
         return []
     changes = []
-    for number, line in enumerate(_path().read_bytes().splitlines(), start=1):
+    # Some editors put an invisible mark (BOM) at the start of a file they save.
+    log = _path().read_bytes().removeprefix(codecs.BOM_UTF8)
+    for number, line in enumerate(log.splitlines(), start=1):
         try:
             change = Change.model_validate_json(line)
         except ValueError:
