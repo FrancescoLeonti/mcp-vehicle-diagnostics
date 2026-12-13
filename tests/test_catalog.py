@@ -11,6 +11,7 @@ import re
 import pytest
 
 from helpers import check_snapshot
+from vehicle_diagnostics import __version__
 
 pytestmark = pytest.mark.anyio
 
@@ -19,6 +20,15 @@ def _dump(items, fields):
     rows = [item.model_dump(mode="json", by_alias=True) for item in items]
     rows = [{k: row.get(k) for k in fields} for row in rows]
     return sorted(rows, key=lambda r: r[fields[0]])
+
+
+async def test_the_server_introduces_itself_with_its_own_version(client):
+    """It used to show the version of fastmcp."""
+    server_info = client.initialize_result.serverInfo
+    assert (server_info.name, server_info.version) == (
+        "Ferus Vehicle Diagnostics",
+        __version__,
+    )
 
 
 async def test_tools(client):

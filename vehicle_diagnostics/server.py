@@ -91,6 +91,7 @@ def build_app() -> FastMCP:
     log_refusals_on_one_line()
     mcp = FastMCP(
         "Ferus Vehicle Diagnostics",
+        version=__version__,  # without it, clients see the version of fastmcp
         instructions=(
             "MCP server for the diagnostics of Ferus vehicles (fictional brand, invented data). "
             "Vehicle serial numbers consist of 3 letters + 3 digits + 2 letters (e.g., FKZ125HZ). "
