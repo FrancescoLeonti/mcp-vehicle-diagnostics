@@ -9,7 +9,7 @@ functions it can call, named *tools*.
 > **Invented data, no affiliation.** The brand Ferus, its models, vehicles, people and dealers
 > do not exist. The project is not connected to any real manufacturer.
 
-**Status:** version 0.1.0, a demonstration project on simulated data. See [Limitations](#limitations).
+**Status:** version 1.0.0, a demonstration project on simulated data. See [Limitations](#limitations).
 
 ## What it does
 
@@ -191,7 +191,7 @@ integration runs all of these on Linux and Windows with Python 3.12, and on Linu
 
 ## How I used AI
 
-The project was already complete as my course work. For version 0.1.0 I improved it
+The project was already complete as my course work. For version 1.0.0 I improved it
 with the help of an AI assistant (Claude Code, by Anthropic) for writing and reviewing
 code and text. The original design, the choices behind every improvement and their
 reasons are my own.

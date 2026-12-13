@@ -1,7 +1,7 @@
 """The documentation names only what the server offers, with the real arguments.
 
 docs/tools.md lists every tool and prompt as ``name(arg, optional_arg?)``, the
-effect of every tool and every resource by its address; the README gives the totals and names some of
+effect of every tool and every resource by its address; the README gives the version and the totals, and names some of
 them as examples; the walkthrough names tools in its second column. If the code and these files drift apart,
 these tests fail.
 """
@@ -12,6 +12,8 @@ import re
 from pathlib import Path
 
 import pytest
+
+from vehicle_diagnostics import __version__
 
 pytestmark = pytest.mark.anyio
 
@@ -79,6 +81,12 @@ async def test_resources_match_docs(client):
     templates = await client.list_resource_templates()
     actual = {str(r.uri) for r in resources} | {t.uriTemplate for t in templates}
     assert set(ADDRESS.findall(_section("Resources"))) == actual
+
+
+def test_readme_states_the_version():
+    stated = re.findall(r"\bversion (\d+\.\d+\.\d+)", README)
+    assert stated
+    assert set(stated) == {__version__}
 
 
 async def test_readme_totals(client):
