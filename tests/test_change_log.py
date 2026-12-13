@@ -172,6 +172,17 @@ async def test_half_a_line_does_not_hide_the_others(app, work_dir):
     assert tools == ["register_sale", "log_intervention"]
 
 
+@pytest.mark.parametrize("line", ["[]", "5", "{}", '{"tool": "register_sale"}'])
+async def test_a_line_that_is_not_a_change_is_skipped(app, work_dir, line):
+    """The file can be edited by hand: one wrong line used to stop the whole tool."""
+    async with Client(app, elicitation_handler=_accepts) as client:
+        await _save(client, "log_intervention", VALID["log_intervention"])
+        with (work_dir / "changes.jsonl").open("a", encoding="utf-8") as f:
+            f.write(line + "\n")
+        assert len(await _history(client)) == 1
+        assert len(await _history(client, serial_number=RED)) == 1
+
+
 async def test_a_saved_change_is_not_reported_as_failed(app, work_dir, caplog):
     """The change is already saved when the line is written: if the disk refuses
     the line, the answer stays true and the server log has the line."""

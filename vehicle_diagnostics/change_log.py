@@ -21,6 +21,7 @@ from typing import Any
 from fastmcp import Context
 
 from vehicle_diagnostics import storage
+from vehicle_diagnostics.models import Change
 
 logger = logging.getLogger(__name__)
 
@@ -76,17 +77,19 @@ def record_change(
         logger.error("Change saved but not logged (%s): %s", exc, line.strip())
 
 
-def read_changes(serial_number: str | None = None) -> list[dict]:
-    """Every line, newest first; those of one vehicle if its serial is given."""
+def read_changes(serial_number: str | None = None) -> list[Change]:
+    """Every line, newest first; those of one vehicle if its serial is given.
+
+    A line that is not a change (cut short, or edited by hand) is skipped."""
     if not _path().exists():
         return []
     changes = []
     for number, line in enumerate(_path().read_bytes().splitlines(), start=1):
         try:
-            change = json.loads(line)
+            change = Change.model_validate_json(line)
         except ValueError:
             logger.warning("Skipping unreadable line %d of the change log", number)
             continue
-        if serial_number is None or change["serial_number"] == serial_number:
+        if serial_number is None or change.serial_number == serial_number:
             changes.append(change)
     return changes[::-1]

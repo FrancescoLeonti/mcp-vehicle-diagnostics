@@ -846,7 +846,16 @@ async def test_note_roundtrip(client, work_dir):
 
 @pytest.mark.parametrize(
     "title",
-    ["../escaped", "..\\escaped", "sub/note", "C:escaped", "with space", "", "a" * 101],
+    [
+        "../escaped",
+        "..\\escaped",
+        "sub/note",
+        "C:escaped",
+        "with.dot",
+        "with space",
+        "",
+        "a" * 101,
+    ],
 )
 async def test_note_title_must_be_a_plain_name(client, work_dir, title):
     """#2: a title that is not a plain file name is refused and nothing is written."""

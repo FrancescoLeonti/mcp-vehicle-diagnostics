@@ -161,4 +161,4 @@ def register(mcp: FastMCP) -> None:
             raise VehicleNotFoundError(serial_number)
         changes = read_changes(serial_number)[:limit]
         await ctx.info(f"Change history: {len(changes)} changes")
-        return [Change(**c) for c in changes]
+        return changes

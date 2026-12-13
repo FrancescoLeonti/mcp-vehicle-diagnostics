@@ -36,9 +36,12 @@ not confirmed, leaves no line.
 | `confirmed_by_person` | `true` if the person confirmed it in a form, `false` if no form was needed |
 | `program` | Name and version the client declares. The person is not known |
 
-The line is written right after the change: if the server stops exactly in between, that line is
-missing. A sale is logged with the customer's code and the price, without the name; a note with its
-title, without the text; a repair without the technician's notes.
+The line is written right after the change. It is missing if the server stops exactly in between, or
+if the file cannot be written: then the change stays saved and the line goes to the server's own log.
+A line that is not a change, for example edited by hand, is skipped.
+
+A sale is logged with the customer's code and the price, without the name; a note with its title,
+without the text; a repair without the technician's notes.
 
 ## Thresholds
 
