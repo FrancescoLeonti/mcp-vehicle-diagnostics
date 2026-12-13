@@ -91,6 +91,8 @@ Measured on simulated vehicles; each script regenerates its numbers.
 You need Python 3.12 or newer and [uv](https://docs.astral.sh/uv/).
 
 ```bash
+git clone https://github.com/FrancescoLeonti/mcp-vehicle-diagnostics.git
+cd mcp-vehicle-diagnostics
 uv sync
 cp .env.example .env        # then choose a password for MCP_AUTH_TOKEN
 uv run mcp-server -v
@@ -98,7 +100,7 @@ curl http://localhost:8001/health
 ```
 
 The server keeps its terminal busy: run `curl` in a second one. In the Windows Command Prompt,
-use `copy` instead of `cp`.
+use `copy` instead of `cp`; in PowerShell, use `curl.exe` instead of `curl`.
 
 The server accepts connections from this computer only, and it is meant to be used from it: see
 [Limitations](#limitations).
@@ -109,6 +111,9 @@ With Claude Code:
 ```bash
 claude mcp add --transport http ferus-diagnostics http://localhost:8001/mcp
 ```
+
+If you set a password, open `/mcp` in Claude Code, choose `ferus-diagnostics` and authenticate: the
+consent page opens in the browser.
 
 Then follow the [walkthrough](docs/walkthrough.md).
 
