@@ -7,9 +7,10 @@ import json
 import logging
 from datetime import datetime
 from pathlib import Path
-from typing import Annotated, Literal
+from typing import Annotated, Literal, cast
 
 from fastmcp import Context, FastMCP
+from fastmcp.dependencies import CurrentContext
 from fastmcp.exceptions import McpError
 from pydantic import BaseModel, Field, StrictFloat, StrictInt
 
@@ -48,6 +49,7 @@ from vehicle_diagnostics.models import (
     VehicleComparison,
     VehicleStatusSummary,
 )
+from vehicle_diagnostics.resources import tell_changed
 from vehicle_diagnostics.storage import (
     _file_io_lock,
     _find_vehicle,
@@ -75,7 +77,13 @@ SAMPLING_SYSTEM_PROMPT = (
 )
 
 
-class YellowConfirmation(BaseModel):
+class Confirmation(BaseModel):
+    """What every form asks: a box the person ticks. Each form says what it means."""
+
+    confirm: bool = False
+
+
+class YellowConfirmation(Confirmation):
     """Form the client shows to the person before a YELLOW or uncertain promotion."""
 
     confirm: bool = Field(
@@ -84,7 +92,7 @@ class YellowConfirmation(BaseModel):
     )
 
 
-class RepeatReadingConfirmation(BaseModel):
+class RepeatReadingConfirmation(Confirmation):
     """Form the client shows to the person before a repeat reading is saved."""
 
     confirm: bool = Field(
@@ -112,7 +120,7 @@ def _conformity_lines(checks: list[ParameterConformity]) -> str:
     )
 
 
-class MeasurementConfirmation(BaseModel):
+class MeasurementConfirmation(Confirmation):
     """Form the client shows to the person before new measured values are saved."""
 
     confirm: bool = Field(
@@ -155,7 +163,9 @@ def _reread_unchanged(folder: Path, before: dict, serial_number: str) -> dict:
     return now
 
 
-async def _ask_person(ctx: Context, message: str, form: type[BaseModel]) -> str | None:
+async def _ask_person(
+    ctx: Context, message: str, form: type[Confirmation]
+) -> str | None:
     """Ask the person through a form the client shows (MCP elicitation).
 
     Returns "confirmed", or a key of NOT_CONFIRMED, or None if the client
@@ -163,13 +173,14 @@ async def _ask_person(ctx: Context, message: str, form: type[BaseModel]) -> str 
     argument can stand in for it. The answer is also written to the server log.
     """
     try:
-        result = await ctx.elicit(message=message, response_type=form)
+        # mypy sees only the first form of elicit that fastmcp declares, without a type.
+        result = await ctx.elicit(message=message, response_type=form)  # type: ignore[arg-type]
     except McpError as exc:
         await ctx.warning(f"Confirmation form not available: {exc}")
         logger.warning("Confirmation form: not available (%s)", exc)
         return None
     if result.action == "accept":
-        answer = "confirmed" if result.data.confirm else "unchecked"
+        answer = "confirmed" if cast(Confirmation, result.data).confirm else "unchecked"
     else:
         answer = result.action
     # Not confirmed is shown even without -v: it is what to check first.
@@ -186,7 +197,7 @@ def register(mcp: FastMCP) -> None:
     @mcp.tool(annotations=READS)
     async def list_vehicles(
         category: Literal["diagnostic", "manufactured"] = "diagnostic",
-        ctx: Context = None,
+        ctx: Context = CurrentContext(),
     ) -> list[dict]:
         """
         List vehicles by category.
@@ -219,7 +230,7 @@ def register(mcp: FastMCP) -> None:
     @_handle_domain_errors
     async def get_diagnostic_details(
         serial_number: str,
-        ctx: Context = None,
+        ctx: Context = CurrentContext(),
     ) -> dict:
         """
         Returns a complete diagnostic report for a vehicle, including
@@ -244,7 +255,7 @@ def register(mcp: FastMCP) -> None:
     @_handle_domain_errors
     async def get_area_breakdown(
         serial_number: str,
-        ctx: Context = None,
+        ctx: Context = CurrentContext(),
     ) -> AreaBreakdown:
         """
         Analyze the vehicle's four functional areas (powertrain, electrical,
@@ -273,7 +284,7 @@ def register(mcp: FastMCP) -> None:
     @_handle_domain_errors
     async def check_conformity(
         serial_number: str,
-        ctx: Context = None,
+        ctx: Context = CurrentContext(),
     ) -> ConformityCheck:
         """
         Tell how far the traffic light can be trusted. Every reading has a
@@ -348,7 +359,7 @@ def register(mcp: FastMCP) -> None:
     async def find_similar_cases(
         serial_number: str,
         top_k: TopK = 3,
-        ctx: Context = None,
+        ctx: Context = CurrentContext(),
     ) -> list[SimilarCase]:
         """
         Compare the vehicle's abnormal parameters with all previously resolved
@@ -430,7 +441,7 @@ def register(mcp: FastMCP) -> None:
     async def compare_vehicles(
         serial_a: str,
         serial_b: str,
-        ctx: Context = None,
+        ctx: Context = CurrentContext(),
     ) -> VehicleComparison:
         """
         Parameter-by-parameter comparison between two vehicles.
@@ -481,7 +492,9 @@ def register(mcp: FastMCP) -> None:
         )
 
     @mcp.tool(annotations=READS)
-    async def get_fleet_anomalies(ctx: Context = None) -> list[FleetAnomaly]:
+    async def get_fleet_anomalies(
+        ctx: Context = CurrentContext(),
+    ) -> list[FleetAnomaly]:
         """
         List every vehicle in diagnostics (FAIL), most severe first: most RED
         parameters, then most YELLOW parameters. For each vehicle, how many of
@@ -515,7 +528,6 @@ def register(mcp: FastMCP) -> None:
                     2 if a.status == "RED" else 1 if a.status == "YELLOW" else 0
                 ),
             )
-            worst = None if worst.status == "GREEN" else worst.area
             result.append(
                 FleetAnomaly(
                     serial_number=data["serial_number"],
@@ -525,7 +537,7 @@ def register(mcp: FastMCP) -> None:
                     yellow_parameters=lights.count("YELLOW"),
                     red_areas=sum(a.status == "RED" for a in areas),
                     yellow_areas=sum(a.status == "YELLOW" for a in areas),
-                    worst_area=worst,
+                    worst_area=None if worst.status == "GREEN" else worst.area,
                 )
             )
         result.sort(key=lambda x: (-x.red_parameters, -x.yellow_parameters))
@@ -536,7 +548,7 @@ def register(mcp: FastMCP) -> None:
     @_handle_domain_errors
     async def get_vehicle_status(
         serial_number: str,
-        ctx: Context = None,
+        ctx: Context = CurrentContext(),
     ) -> VehicleStatusSummary:
         """
         Vehicle summary: model, status, inspection date, technician.
@@ -564,7 +576,7 @@ def register(mcp: FastMCP) -> None:
         actions_taken: Actions | None = None,
         outcome: Literal["PASS", "PARTIAL", "OPEN"] = "OPEN",
         technician_notes: ShortText = "",
-        ctx: Context = None,
+        ctx: Context = CurrentContext(),
     ) -> InterventionResult:
         """
         Record a technical service call on a vehicle undergoing diagnostics.
@@ -594,7 +606,7 @@ def register(mcp: FastMCP) -> None:
         # Read and write under one lock: no other write can fall in between.
         async with _file_io_lock:
             folder, data = _find_vehicle(serial_number)
-            if not data:
+            if folder is None or not data:
                 raise VehicleNotFoundError(serial_number)
 
             if data["status"] != "FAIL":
@@ -651,7 +663,7 @@ def register(mcp: FastMCP) -> None:
         await ctx.info(
             f"Intervention: {serial_number} | {primary_area} [{area_st.status}] | {outcome}"
         )
-        await ctx.session.send_resource_updated("diagnostics://vehicles/diagnostic")
+        await tell_changed(ctx, "diagnostics://vehicles/diagnostic")
 
         return InterventionResult(
             serial_number=serial_number,
@@ -668,7 +680,7 @@ def register(mcp: FastMCP) -> None:
     async def confirm_repair_and_promote(
         serial_number: str,
         performed_action: ShortText = "",
-        ctx: Context = None,
+        ctx: Context = CurrentContext(),
     ) -> PromotionResult:
         """
         Attempts to promote a vehicle from FAIL to PASS by moving it to
@@ -895,8 +907,8 @@ def register(mcp: FastMCP) -> None:
             f"Promoted to PASS: {serial_number} (all_green={all_green}, "
             f"resolved cases: {', '.join(resolved_cases) or 'none'})"
         )
-        await ctx.session.send_resource_updated("diagnostics://vehicles/diagnostic")
-        await ctx.session.send_resource_updated("diagnostics://vehicles/manufactured")
+        await tell_changed(ctx, "diagnostics://vehicles/diagnostic")
+        await tell_changed(ctx, "diagnostics://vehicles/manufactured")
 
         return PromotionResult(
             success=True,
@@ -910,7 +922,7 @@ def register(mcp: FastMCP) -> None:
     async def generate_repair_report(
         serial_number: str,
         use_sampling: bool = False,
-        ctx: Context = None,
+        ctx: Context = CurrentContext(),
     ) -> str:
         """
         Generate a formal repair report.
@@ -1032,8 +1044,9 @@ def register(mcp: FastMCP) -> None:
         )
 
         if use_sampling:
+            written = None
             try:
-                written = await ctx.sample(
+                answer = await ctx.sample(
                     "Rewrite this repair report as a formal report for a quality "
                     "manager: executive summary, anomalies by area, interventions "
                     "and their effect, final recommendation. Use only the facts "
@@ -1041,21 +1054,23 @@ def register(mcp: FastMCP) -> None:
                     system_prompt=SAMPLING_SYSTEM_PROMPT,
                     max_tokens=1024,
                 )
+                written = answer.text
+                problem = "the model answered without any text"
             except (ValueError, McpError) as exc:
                 # ValueError: the client does not offer sampling.
                 # McpError: the client refused the request or its model failed.
-                await ctx.warning(f"Sampling unavailable: {type(exc).__name__}: {exc}")
-                report = (
-                    "NOTE: the client could not write this report "
-                    f"({type(exc).__name__}: {exc}). "
-                    "This is the standard template report.\n\n" + report
-                )
-            else:
+                problem = f"{type(exc).__name__}: {exc}"
+            if written and written.strip():
                 await ctx.report_progress(progress=3, total=3)
                 await ctx.info(
                     f"Report for {serial_number} written by the client model"
                 )
-                return written.text
+                return written
+            await ctx.warning(f"Sampling unavailable: {problem}")
+            report = (
+                f"NOTE: the client could not write this report ({problem}). "
+                "This is the standard template report.\n\n" + report
+            )
 
         await ctx.report_progress(progress=3, total=3)
         await ctx.info(
@@ -1069,7 +1084,7 @@ def register(mcp: FastMCP) -> None:
         title: str,
         content: NoteText,
         serial_number: str | None = None,
-        ctx: Context = None,
+        ctx: Context = CurrentContext(),
     ) -> NoteResult:
         """
         Save a persistent technical note to a JSON file.
@@ -1110,8 +1125,8 @@ def register(mcp: FastMCP) -> None:
             )
 
         await ctx.info(f"Note saved: '{title}'")
-        await ctx.session.send_resource_updated("diagnostics://notes/")
-        await ctx.session.send_resource_updated(f"diagnostics://notes/{title}")
+        await tell_changed(ctx, "diagnostics://notes/")
+        await tell_changed(ctx, f"diagnostics://notes/{title}")
         return NoteResult(
             title=title,
             associated_serial=serial_number,
@@ -1124,7 +1139,7 @@ def register(mcp: FastMCP) -> None:
         serial_number: str,
         area: Literal["powertrain", "electrical", "chassis", "adas"],
         new_values: dict[str, Measurement],
-        ctx: Context = None,
+        ctx: Context = CurrentContext(),
     ) -> AreaBreakdown:
         """
         Update a vehicle's technical parameters after a physical repair
@@ -1175,7 +1190,7 @@ def register(mcp: FastMCP) -> None:
           ecu_fault_codes 0–10, adas_calibration_score 50–100
         """
         folder, data = _find_vehicle(serial_number)
-        if not data:
+        if folder is None or not data:
             raise VehicleNotFoundError(serial_number)
         if data["status"] != "FAIL":
             raise DiagnosticsError(
@@ -1284,7 +1299,7 @@ def register(mcp: FastMCP) -> None:
         await ctx.info(
             f"Parameters updated: {serial_number} | {area} → {new_area_status.status}"
         )
-        await ctx.session.send_resource_updated("diagnostics://vehicles/diagnostic")
+        await tell_changed(ctx, "diagnostics://vehicles/diagnostic")
         return bd
 
     @mcp.tool(annotations=ADDS)
@@ -1293,7 +1308,7 @@ def register(mcp: FastMCP) -> None:
         serial_number: str,
         parameter: str,
         value: RepeatReading,
-        ctx: Context = None,
+        ctx: Context = CurrentContext(),
     ) -> ParameterConformity:
         """
         Record a repeat reading of a parameter whose GREEN reading is uncertain,
@@ -1324,7 +1339,7 @@ def register(mcp: FastMCP) -> None:
                 range (listed in update_diagnostic_parameters).
         """
         folder, data = _find_vehicle(serial_number)
-        if not data:
+        if folder is None or not data:
             raise VehicleNotFoundError(serial_number)
         if data["status"] != "FAIL":
             raise DiagnosticsError(
@@ -1396,5 +1411,5 @@ def register(mcp: FastMCP) -> None:
             f"Repeat reading: {serial_number} | {parameter} → {result.verdict} "
             f"({result.readings} readings)"
         )
-        await ctx.session.send_resource_updated("diagnostics://vehicles/diagnostic")
+        await tell_changed(ctx, "diagnostics://vehicles/diagnostic")
         return result

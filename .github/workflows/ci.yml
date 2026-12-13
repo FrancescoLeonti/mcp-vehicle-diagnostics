@@ -11,7 +11,18 @@ permissions:
 # commit cannot. The comment gives the release the SHA belongs to.
 jobs:
   checks:
-    runs-on: ubuntu-latest
+    name: checks (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false  # a failure in one combination does not hide the others
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: "3.12"  # the oldest version the README promises
+          - os: windows-latest
+            python: "3.12"
+          - os: ubuntu-latest
+            python: "3.14"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -20,7 +31,7 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.13.12"
-          python-version: "3.12"
+          python-version: ${{ matrix.python }}
 
       - name: Install
         run: uv sync --locked
@@ -30,6 +41,9 @@ jobs:
 
       - name: Format
         run: uv run ruff format --check .
+
+      - name: Types
+        run: uv run mypy
 
       - name: Tests
         run: uv run pytest -q

@@ -182,12 +182,12 @@ if _MCP_AUTH_ENABLED := bool(os.getenv("MCP_AUTH_TOKEN")):
                     if c.client_id:
                         self.clients[c.client_id] = c
                 for tdata in data.get("refresh_tokens", {}).values():
-                    t = RefreshToken.model_validate(tdata)
-                    self.refresh_tokens[t.token] = t
+                    refresh = RefreshToken.model_validate(tdata)
+                    self.refresh_tokens[refresh.token] = refresh
                 for tdata in data.get("access_tokens", {}).values():
-                    t = AccessToken.model_validate(tdata)
-                    if t.expires_at is None or t.expires_at > now:
-                        self.access_tokens[t.token] = t
+                    access = AccessToken.model_validate(tdata)
+                    if access.expires_at is None or access.expires_at > now:
+                        self.access_tokens[access.token] = access
                 self._access_to_refresh_map.update(data.get("access_to_refresh", {}))
                 self._refresh_to_access_map.update(data.get("refresh_to_access", {}))
                 logger.info(
@@ -354,6 +354,10 @@ def register_consent_routes(mcp: FastMCP) -> None:
             if _wrong_attempts[key] >= MAX_ATTEMPTS_PER_REQUEST:
                 del _wrong_attempts[key]
                 redirect_url = _oauth_provider.deny(key, "Too many wrong passwords")
+                if redirect_url is None:
+                    return Response(
+                        _CONSENT_EXPIRED, media_type="text/html", status_code=400
+                    )
                 return RedirectResponse(redirect_url, status_code=302)
             client, params = item
             client_name = client.client_name or client.client_id or "MCP Client"

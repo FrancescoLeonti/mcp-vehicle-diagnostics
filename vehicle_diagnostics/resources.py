@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import json
 
-from fastmcp import FastMCP
+from fastmcp import Context, FastMCP
+from pydantic import AnyUrl
 
 from vehicle_diagnostics import storage
 from vehicle_diagnostics.domain import THRESHOLDS, _crossable
@@ -36,6 +37,11 @@ BENCHMARK_AREAS: dict[str, list[str]] = {
         "adas_calibration_score",
     ],
 }
+
+
+async def tell_changed(ctx: Context, address: str) -> None:
+    """Tell the client that a resource it may have open is no longer up to date."""
+    await ctx.session.send_resource_updated(AnyUrl(address))
 
 
 def _green_band(key: str) -> str:

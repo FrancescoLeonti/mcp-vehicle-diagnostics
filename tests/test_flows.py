@@ -8,6 +8,7 @@ from datetime import date
 import pytest
 from fastmcp import Client
 from fastmcp.client.elicitation import ElicitResult
+from mcp.types import CreateMessageResult, ImageContent, TextContent
 
 from helpers import call
 
@@ -663,6 +664,32 @@ async def test_report_when_the_client_model_fails(app):
         )
     assert out["result"].startswith("NOTE: the client could not write this report (")
     assert "model offline" in out["result"]
+    assert out["result"].endswith(template)
+
+
+@pytest.mark.parametrize(
+    "content",
+    [
+        TextContent(type="text", text="  "),
+        ImageContent(type="image", data="aW1hZ2U=", mimeType="image/png"),
+    ],
+    ids=["blank text", "only an image"],
+)
+async def test_report_when_the_client_model_writes_no_text(app, content):
+    """An answer without text gave an internal error, or an empty report."""
+
+    async def wordless(messages, params, context):
+        return CreateMessageResult(role="assistant", content=content, model="test")
+
+    async with Client(app, sampling_handler=wordless) as c:
+        template = await _template_report(c)
+        out = await call(
+            c, "generate_repair_report", {"serial_number": RED, "use_sampling": True}
+        )
+    assert out["result"].startswith(
+        "NOTE: the client could not write this report (the model answered without "
+        "any text)."
+    )
     assert out["result"].endswith(template)
 
 

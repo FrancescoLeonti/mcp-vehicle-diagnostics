@@ -151,9 +151,11 @@ tests/                 automatic tests
 uv run pytest                 # tests, on a temporary copy of the starting data
 uv run ruff check .           # lint
 uv run ruff format --check .  # formatting
+uv run mypy                   # types
 ```
 
-The tests record the current behaviour: an intended change shows up as a changed test.
+The tests record the current behaviour: an intended change shows up as a changed test. Continuous
+integration runs all of these on Linux and Windows with Python 3.12, and on Linux with Python 3.14.
 
 ## Limitations
 

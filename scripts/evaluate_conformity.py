@@ -36,11 +36,13 @@ the rules behave, not how a real workshop performs.
 from __future__ import annotations
 
 import argparse
+import io
 import math
 import random
 import statistics
 import sys
 from pathlib import Path
+from typing import Any
 
 from generate_dataset import FAULTS, parameters
 
@@ -131,7 +133,9 @@ def near_limits(seed: int) -> dict[str, dict]:
     """Per rule: outcome counts by true band, readings, and points for the figure."""
     rng = random.Random(seed)
     streams = _streams(seed, rng)
-    out = {r: {"by_band": _empty(), "readings": 0, "n": 0, "points": []} for r in RULES}
+    out: dict[str, dict[str, Any]] = {
+        r: {"by_band": _empty(), "readings": 0, "n": 0, "points": []} for r in RULES
+    }
     for key, kind, limit in LIMITS:
         u = UNCERTAINTY[key]
         # +1 when moving up goes inside (a lower limit), -1 when it goes outside
@@ -324,7 +328,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Evaluate the guarded verdicts.")
     parser.add_argument("--no-figure", action="store_true")
     args = parser.parse_args()
-    sys.stdout.reconfigure(encoding="utf-8")  # the Windows console default lacks ±
+    if isinstance(sys.stdout, io.TextIOWrapper):
+        sys.stdout.reconfigure(encoding="utf-8")  # the Windows default lacks ±
 
     text, near = report(EVAL_SEEDS)
     print(text)

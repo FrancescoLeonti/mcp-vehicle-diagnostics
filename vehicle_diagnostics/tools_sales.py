@@ -4,9 +4,10 @@ from __future__ import annotations
 
 import json
 from datetime import datetime
-from typing import Annotated
+from typing import Annotated, Any
 
 from fastmcp import Context, FastMCP
+from fastmcp.dependencies import CurrentContext
 from pydantic import Field
 
 from vehicle_diagnostics import storage
@@ -24,6 +25,7 @@ from vehicle_diagnostics.models import (
     TopCustomer,
     UnsoldVehicle,
 )
+from vehicle_diagnostics.resources import tell_changed
 from vehicle_diagnostics.storage import _file_io_lock, _find_vehicle, save_json
 
 # Checked when a tool is called, before it runs; the limits reach the model
@@ -41,7 +43,7 @@ Days = Annotated[int, Field(strict=True, ge=0)]
 
 def register(mcp: FastMCP) -> None:
     @mcp.tool(annotations=READS)
-    async def sales_summary(ctx: Context = None) -> SalesSummary:
+    async def sales_summary(ctx: Context = CurrentContext()) -> SalesSummary:
         """
         Sales Summary: How many vehicles were sold, how many are
         still available, total revenue, and average price per vehicle.
@@ -73,7 +75,7 @@ def register(mcp: FastMCP) -> None:
         )
 
     @mcp.tool(annotations=READS)
-    async def revenue_by_model(ctx: Context = None) -> list[RevenueByModel]:
+    async def revenue_by_model(ctx: Context = CurrentContext()) -> list[RevenueByModel]:
         """
         Breakdown of revenue by vehicle model, sorted by descending revenue.
         """
@@ -114,7 +116,7 @@ def register(mcp: FastMCP) -> None:
     @mcp.tool(annotations=READS)
     async def top_customers(
         top_k: TopK = 5,
-        ctx: Context = None,
+        ctx: Context = CurrentContext(),
     ) -> list[TopCustomer]:
         """
         Sort customers by number of purchases and total spending.
@@ -162,7 +164,7 @@ def register(mcp: FastMCP) -> None:
         sale_price_eur: Price,
         dealer: Name,
         warranty_years: WarrantyYears = 3,
-        ctx: Context = None,
+        ctx: Context = CurrentContext(),
     ) -> SaleRecord:
         """
         Register the sale of a vehicle that has passed diagnostics.
@@ -187,7 +189,7 @@ def register(mcp: FastMCP) -> None:
         # Read and write under one lock: a vehicle can never be sold twice.
         async with _file_io_lock:
             folder, data = _find_vehicle(serial_number)
-            if not data:
+            if folder is None or not data:
                 raise VehicleNotFoundError(serial_number)
             if data["status"] != "PASS":
                 raise DiagnosticsError(
@@ -206,7 +208,7 @@ def register(mcp: FastMCP) -> None:
                     )
 
             today = datetime.now().date().isoformat()
-            record = {
+            record: dict[str, Any] = {
                 "serial_number": serial_number,
                 "sold": True,
                 "sale_date": today,
@@ -235,14 +237,14 @@ def register(mcp: FastMCP) -> None:
             f"Sale registered: {serial_number} → {customer_name} "
             f"| €{sale_price_eur} | {dealer}"
         )
-        await ctx.session.send_resource_updated("diagnostics://vehicles/manufactured")
+        await tell_changed(ctx, "diagnostics://vehicles/manufactured")
 
         return SaleRecord(**record)
 
     @mcp.tool(annotations=READS)
     async def unsold_vehicles(
         days_threshold: Days = 30,
-        ctx: Context = None,
+        ctx: Context = CurrentContext(),
     ) -> list[UnsoldVehicle]:
         """
         List PASS vehicles that have not been sold within the given number

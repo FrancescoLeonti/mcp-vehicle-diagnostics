@@ -38,6 +38,7 @@ def main(port: int | None, verbose: int, reset_data: bool) -> None:
 
     import uvicorn
     from starlette.middleware.cors import CORSMiddleware
+    from starlette.types import ASGIApp
 
     from vehicle_diagnostics.local_only import LocalOnlyMiddleware
     from vehicle_diagnostics.server import (
@@ -60,15 +61,16 @@ def main(port: int | None, verbose: int, reset_data: bool) -> None:
         allow_headers=["Authorization", "Content-Type", "mcp-session-id"],
         expose_headers=["mcp-session-id"],
     )
+    served: ASGIApp = app
     if _MCP_AUTH_ENABLED:
-        app = _RegistrationCompatMiddleware(app)
+        served = _RegistrationCompatMiddleware(served)
         click.echo("OAuth 2.0 enabled - first connection opens /oauth/consent")
     else:
         click.echo("WARNING: MCP_AUTH_TOKEN not set - server is open")
-    app = LocalOnlyMiddleware(app)  # outermost: checked before anything else
+    served = LocalOnlyMiddleware(served)  # outermost: checked before anything else
 
     click.echo(f"Ferus Diagnostics Server at http://{HOST}:{effective_port}/mcp")
-    uvicorn.run(app, host=HOST, port=effective_port, log_level=None)
+    uvicorn.run(served, host=HOST, port=effective_port, log_level=None)
 
 
 if __name__ == "__main__":

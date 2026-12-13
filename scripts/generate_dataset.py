@@ -22,6 +22,7 @@ import shutil
 import sys
 from dataclasses import dataclass
 from datetime import date, timedelta
+from typing import Any
 
 from vehicle_diagnostics.domain import TechnicalParametersVector, _area_status
 from vehicle_diagnostics.storage import SEED_DIR
@@ -260,7 +261,7 @@ class Builder:
         history: list[dict],
         passed_on: date | None = None,
     ) -> None:
-        report = {
+        report: dict[str, Any] = {
             "vin": f"{VIN_PREFIX}{model[:3].upper()}000{serial}",
             "model": model,
             "serial_number": serial,

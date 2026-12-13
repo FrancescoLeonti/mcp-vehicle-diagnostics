@@ -22,6 +22,7 @@ and can have more than one cause.
 from __future__ import annotations
 
 import argparse
+import io
 import math
 import random
 import statistics
@@ -117,7 +118,8 @@ def make_world(seed: int) -> World:
 
 def history_of(world: World, size: str) -> list[Case]:
     """The first n cases of each cause: the small history is part of the large one."""
-    n, seen, out = HISTORY_PER_CAUSE[size], {}, []
+    n, out = HISTORY_PER_CAUSE[size], []
+    seen: dict[str, int] = {}
     for case in world.history:
         seen[case.cause] = seen.get(case.cause, 0) + 1
         if seen[case.cause] <= n:
@@ -213,7 +215,11 @@ class Result:
 
 def evaluate(method: Method, history: list[Case], queries: list[Case]) -> Result:
     hist = [(c.cause, method.vector(c.tp)) for c in history]
-    hits, same, different, confusions, above_pairs = 0, [], [], {}, {}
+    hits = 0
+    same: list[float] = []
+    different: list[float] = []
+    confusions: dict[tuple[str, str], int] = {}
+    above_pairs: dict[tuple[str, str], int] = {}
     for query in queries:
         q = method.vector(query.tp)
         scored = [(method.score(q, h), cause) for cause, h in hist]
@@ -226,7 +232,7 @@ def evaluate(method: Method, history: list[Case], queries: list[Case]) -> Result
         for score, cause in scored:
             (same if cause == query.cause else different).append(score)
             if method.cosine and cause != query.cause and score >= OLD_THRESHOLD:
-                pair = tuple(sorted((query.cause, cause)))
+                pair = (min(query.cause, cause), max(query.cause, cause))
                 above_pairs[pair] = above_pairs.get(pair, 0) + 1
     above = below = None
     if method.cosine:
@@ -271,12 +277,11 @@ def run(seeds: list[int]) -> dict[tuple[str, str, str], list[Result]]:
 
 
 def _pct(values: list[float | None]) -> str:
-    if values[0] is None:
+    known = [v for v in values if v is not None]
+    if not known:
         return "—"
-    mean, sd = (
-        statistics.fmean(values),
-        statistics.stdev(values) if len(values) > 1 else 0,
-    )
+    mean = statistics.fmean(known)
+    sd = statistics.stdev(known) if len(known) > 1 else 0
     return f"{100 * mean:.1f} ± {100 * sd:.1f}"
 
 
@@ -428,7 +433,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Evaluate the similar-case search.")
     parser.add_argument("--no-figure", action="store_true")
     args = parser.parse_args()
-    sys.stdout.reconfigure(encoding="utf-8")  # the Windows console default lacks ≥ ±
+    if isinstance(sys.stdout, io.TextIOWrapper):
+        sys.stdout.reconfigure(encoding="utf-8")  # the Windows default lacks ≥ ±
 
     results = run(EVAL_SEEDS)
     labels = {m.name: m.label for m in methods(make_world(EVAL_SEEDS[0]))}

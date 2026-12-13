@@ -7,6 +7,7 @@ from datetime import date
 from typing import Annotated
 
 from fastmcp import Context, FastMCP
+from fastmcp.dependencies import CurrentContext
 from pydantic import Field
 
 from vehicle_diagnostics import storage
@@ -39,7 +40,7 @@ def _days_to_pass(report: dict) -> int | None:
 
 def register(mcp: FastMCP) -> None:
     @mcp.tool(annotations=READS)
-    async def fleet_stats(ctx: Context = None) -> FleetStats:
+    async def fleet_stats(ctx: Context = CurrentContext()) -> FleetStats:
         """
         Complete overview of the fleet: total number of vehicles,
         number in diagnostics, number tested, success rate,
@@ -60,7 +61,7 @@ def register(mcp: FastMCP) -> None:
         for e in history:
             a = e.get("primary_area", "unknown")
             area_c[a] = area_c.get(a, 0) + 1
-        most_common = max(area_c, key=area_c.get) if area_c else "N/A"
+        most_common = max(area_c, key=lambda a: area_c[a]) if area_c else "N/A"
 
         days = []
         for folder in storage.PROD_DIR.iterdir():
@@ -82,7 +83,7 @@ def register(mcp: FastMCP) -> None:
         )
 
     @mcp.tool(annotations=READS)
-    async def failure_area_heatmap(ctx: Context = None) -> FailAreaHeatmap:
+    async def failure_area_heatmap(ctx: Context = CurrentContext()) -> FailAreaHeatmap:
         """
         Distribution of failures by functional area based on historical
         maintenance records. Identifies the most problematic area in the production process.
@@ -105,7 +106,7 @@ def register(mcp: FastMCP) -> None:
     @mcp.tool(annotations=READS)
     async def avg_time_to_pass(
         model_filter: str | None = None,
-        ctx: Context = None,
+        ctx: Context = CurrentContext(),
     ) -> dict:
         """
         Average days from the inspection (inspection_date) to the promotion to
@@ -141,7 +142,7 @@ def register(mcp: FastMCP) -> None:
     async def get_change_history(
         serial_number: str | None = None,
         limit: Limit = 20,
-        ctx: Context = None,
+        ctx: Context = CurrentContext(),
     ) -> list[Change]:
         """
         Changes saved by this server, newest first: when, with which tool, the

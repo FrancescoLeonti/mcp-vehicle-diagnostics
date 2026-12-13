@@ -34,12 +34,24 @@ filterwarnings = [
 target-version = "py312"
 line-length = 88
 
+[tool.ruff.lint.flake8-bugbear]
+# fastmcp fills in this default at every call: it is not a value shared between calls.
+extend-immutable-calls = ["fastmcp.dependencies.CurrentContext"]
+
 [tool.ruff.lint.isort]
 known-first-party = ["vehicle_diagnostics", "helpers"]
+
+[tool.mypy]
+files = ["vehicle_diagnostics", "scripts"]
+python_version = "3.12"
+check_untyped_defs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
 
 [dependency-groups]
 dev = [
     "matplotlib>=3.11.2",
+    "mypy>=2.4.1",
     "pytest>=9.2.0",
     "ruff>=0.17.6",
 ]

@@ -7,6 +7,8 @@ from typing import Literal
 
 from vehicle_diagnostics.models import AreaBreakdown, AreaStatus, ParameterConformity
 
+Light = Literal["GREEN", "YELLOW", "RED"]
+
 # ---------------------------------------------------------------------------
 # UTILITY FUNCTIONS & DOMAIN CLASSES
 # ---------------------------------------------------------------------------
@@ -57,7 +59,7 @@ NORM_RANGES: list[tuple] = [
 ]
 
 
-def _traffic_light(key: str, val: float) -> str:
+def _traffic_light(key: str, val: float) -> Light:
     """Return GREEN / YELLOW / RED for a single parameter value.
 
     Unknown keys default to GREEN to avoid false positives on
@@ -79,7 +81,8 @@ def _area_status(area_name: str, params: dict) -> AreaStatus:
     The area status equals the worst status among its parameters:
     any RED parameter makes the area RED; otherwise any YELLOW makes it YELLOW.
     """
-    anomalies, worst = [], "GREEN"
+    anomalies: list[str] = []
+    worst: Light = "GREEN"
     for key, val in params.items():
         light = _traffic_light(key, val)
         if light == "RED":
@@ -178,7 +181,7 @@ EXACT_COUNTERS = {"can_bus_error_count", "ecu_fault_codes"}  # a count has no er
 TEST_UNCERTAINTY_RATIO = 4
 CONFIDENCE_LEVEL = 0.95
 MAX_READINGS = 3  # the stored reading and up to 2 repeat readings
-BANDS = ("GREEN", "YELLOW", "RED")
+BANDS: tuple[Light, Light, Light] = ("GREEN", "YELLOW", "RED")
 
 
 def _measured_value(key: str, value: object) -> int | float:
@@ -258,12 +261,13 @@ def _band_probabilities(
     u = UNCERTAINTY[key] if uncertainty is None else uncertainty
     if u == 0:
         light = _traffic_light(key, val)
-        return tuple(1.0 if band == light else 0.0 for band in BANDS)
+        green, yellow, red = (1.0 if band == light else 0.0 for band in BANDS)
+        return green, yellow, red
 
     def inside(lo: float, hi: float) -> float:
-        lo, hi = _crossable(key, lo), _crossable(key, hi)
-        below_hi = 1.0 if hi is None else _normal_cdf((hi - val) / u)
-        below_lo = 0.0 if lo is None else _normal_cdf((lo - val) / u)
+        low, high = _crossable(key, lo), _crossable(key, hi)
+        below_hi = 1.0 if high is None else _normal_cdf((high - val) / u)
+        below_lo = 0.0 if low is None else _normal_cdf((low - val) / u)
         return below_hi - below_lo
 
     g_lo, g_hi, y_lo, y_hi = THRESHOLDS[key]
